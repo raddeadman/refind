@@ -89,6 +89,7 @@ export const getListMyMatchesUrl = (params?: ListMyMatchesParams,) => {
 }
 
 /**
+ * itemId narrows the list to one of my own items (the item's "Possible matches" screen).
  * @summary Matches for my own items, best first
  */
 export const listMyMatches = async (params?: ListMyMatchesParams, options?: Parameters<typeof apiFetch>[1]): Promise<listMyMatchesResponseSuccess> => {

@@ -18,9 +18,12 @@ Page = Annotated[int, Query(ge=1)]
 
 
 @router.get("/mine", response_model=MatchPage, summary="Matches for my own items, best first")
-async def list_my_matches(user: CurrentUser, status: MatchStatus | None = None, page: Page = 1,
+async def list_my_matches(user: CurrentUser, status: MatchStatus | None = None,
+                          itemId: PydanticObjectId | None = None, page: Page = 1,
                           pageSize: PageSize = 20) -> MatchPage:
-    return await match_service.list_matches(user, status=status, mine=True, page=page, page_size=pageSize)
+    """itemId narrows the list to one of my own items (the item's "Possible matches" screen)."""
+    return await match_service.list_matches(user, status=status, mine=True, item_id=itemId,
+                                            page=page, page_size=pageSize)
 
 
 @router.get("", response_model=MatchPage, summary="All matches (officer)")
