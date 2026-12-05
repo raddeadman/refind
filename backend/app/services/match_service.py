@@ -55,11 +55,16 @@ async def to_out(match: Match, user: User, items: dict[PydanticObjectId, Item] |
 
 
 async def list_matches(
-    user: User, *, status: MatchStatus | None = None, mine: bool = True, page: int = 1, page_size: int = 20
+    user: User, *, status: MatchStatus | None = None, mine: bool = True,
+    item_id: PydanticObjectId | None = None, page: int = 1, page_size: int = 20
 ) -> MatchPage:
     query: dict[str, Any] = {}
     if mine or user.role not in STAFF:
-        my_items = [d["_id"] async for d in Item.get_pymongo_collection().find({"reporterId": user.id}, {"_id": 1})]
+        # item_id only narrows the caller's own items: someone else's item gives an empty page.
+        owned: dict[str, Any] = {"reporterId": user.id}
+        if item_id is not None:
+            owned["_id"] = item_id
+        my_items = [d["_id"] async for d in Item.get_pymongo_collection().find(owned, {"_id": 1})]
         query["$or"] = [{"lostItemId": {"$in": my_items}}, {"foundItemId": {"$in": my_items}}]
     if status is not None:
         query["status"] = status.value
