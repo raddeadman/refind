@@ -6,6 +6,8 @@
  * OpenAPI spec version: 0.1.0
  */
 
+export * from './accountStatusUpdate';
+export * from './accountStatusUpdateStatus';
 export * from './archiveRequest';
 export * from './attributes';
 export * from './attributesIn';
@@ -42,6 +44,7 @@ export * from './listMyClaimsParams';
 export * from './listMyItemsParams';
 export * from './listMyMatchesParams';
 export * from './listNotificationsParams';
+export * from './listUsersParams';
 export * from './location';
 export * from './locationBuilding';
 export * from './locationIn';
@@ -66,9 +69,11 @@ export * from './registerRequest';
 export * from './resendRequest';
 export * from './reviewNote';
 export * from './role';
+export * from './roleUpdate';
 export * from './statusChange';
 export * from './token';
 export * from './userOut';
+export * from './userPage';
 export * from './userStatus';
 export * from './validationError';
 export * from './validationErrorCtx';

@@ -10,7 +10,7 @@ from starlette.middleware.sessions import SessionMiddleware
 from . import db
 from .config import get_settings
 from .errors import ServiceError
-from .routers import auth, categories, claims, health, items, matches
+from .routers import auth, categories, claims, health, items, matches, users
 from .services import rate_limit
 
 
@@ -74,6 +74,7 @@ def create_app() -> FastAPI:
     app.include_router(matches.notifications_router)
     app.include_router(claims.router)
     app.include_router(claims.questions_router)
+    app.include_router(users.router)
     return app
 
 

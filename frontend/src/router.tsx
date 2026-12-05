@@ -2,6 +2,7 @@ import { createBrowserRouter } from 'react-router'
 
 import { AppLayout } from '@/components/layout/app-layout'
 import { RequireAuth } from '@/components/require-auth'
+import { AdminUsersPage } from '@/pages/admin-users'
 import { AuthCallbackPage } from '@/pages/auth-callback'
 import { CategoriesPage } from '@/pages/categories'
 import { HomePage } from '@/pages/home'
@@ -74,7 +75,7 @@ export const router = createBrowserRouter([
       },
       {
         path: 'admin/users',
-        element: <RequireAuth roles={['admin']}><PlaceholderPage title="Manage users & roles" owner="Abdullah" milestone="M7" /></RequireAuth>,
+        element: <RequireAuth roles={['admin']}><AdminUsersPage /></RequireAuth>,
       },
 
       { path: '*', element: <NotFoundPage /> },
