@@ -2301,6 +2301,79 @@
           }
         }
       }
+    },
+    "/api/stats": {
+      "get": {
+        "tags": [
+          "statistics"
+        ],
+        "summary": "Items per category per month, return rate, busiest buildings, reporting delay (officer)",
+        "description": "By the item's date, both ends included. Default: the last 12 calendar months.",
+        "operationId": "get_statistics",
+        "security": [
+          {
+            "OAuth2PasswordBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "dateFrom",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Datefrom"
+            }
+          },
+          {
+            "name": "dateTo",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Dateto"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Statistics"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
     }
   },
   "components": {
@@ -2537,6 +2610,24 @@
         ],
         "title": "Body_upload_item_photos"
       },
+      "BuildingCount": {
+        "properties": {
+          "building": {
+            "type": "string",
+            "title": "Building"
+          },
+          "lost": {
+            "type": "integer",
+            "title": "Lost"
+          }
+        },
+        "type": "object",
+        "required": [
+          "building",
+          "lost"
+        ],
+        "title": "BuildingCount"
+      },
       "Category": {
         "properties": {
           "_id": {
@@ -2611,6 +2702,37 @@
           "name"
         ],
         "title": "CategoryCreate"
+      },
+      "CategoryMonth": {
+        "properties": {
+          "month": {
+            "type": "string",
+            "title": "Month",
+            "examples": [
+              "2026-11"
+            ]
+          },
+          "category": {
+            "type": "string",
+            "title": "Category"
+          },
+          "lost": {
+            "type": "integer",
+            "title": "Lost"
+          },
+          "found": {
+            "type": "integer",
+            "title": "Found"
+          }
+        },
+        "type": "object",
+        "required": [
+          "month",
+          "category",
+          "lost",
+          "found"
+        ],
+        "title": "CategoryMonth"
       },
       "CategoryUpdate": {
         "properties": {
@@ -2947,6 +3069,47 @@
         ],
         "title": "ClaimantOut",
         "description": "Contact details, shown only to officers for the handover (\u00a75.1)."
+      },
+      "DelayBucket": {
+        "properties": {
+          "label": {
+            "type": "string",
+            "title": "Label"
+          },
+          "minDays": {
+            "type": "integer",
+            "title": "Mindays"
+          },
+          "maxDays": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Maxdays",
+            "description": "Exclusive; null for the last bucket"
+          },
+          "lost": {
+            "type": "integer",
+            "title": "Lost"
+          },
+          "found": {
+            "type": "integer",
+            "title": "Found"
+          }
+        },
+        "type": "object",
+        "required": [
+          "label",
+          "minDays",
+          "maxDays",
+          "lost",
+          "found"
+        ],
+        "title": "DelayBucket"
       },
       "HTTPValidationError": {
         "properties": {
@@ -4042,6 +4205,67 @@
         ],
         "title": "ResendRequest"
       },
+      "ReturnRate": {
+        "properties": {
+          "found": {
+            "type": "integer",
+            "title": "Found"
+          },
+          "returned": {
+            "type": "integer",
+            "title": "Returned"
+          },
+          "rate": {
+            "type": "number",
+            "title": "Rate",
+            "description": "returned / found, 0 to 1"
+          },
+          "byMonth": {
+            "items": {
+              "$ref": "#/components/schemas/ReturnRateMonth"
+            },
+            "type": "array",
+            "title": "Bymonth"
+          }
+        },
+        "type": "object",
+        "required": [
+          "found",
+          "returned",
+          "rate",
+          "byMonth"
+        ],
+        "title": "ReturnRate"
+      },
+      "ReturnRateMonth": {
+        "properties": {
+          "month": {
+            "type": "string",
+            "title": "Month"
+          },
+          "found": {
+            "type": "integer",
+            "title": "Found"
+          },
+          "returned": {
+            "type": "integer",
+            "title": "Returned"
+          },
+          "rate": {
+            "type": "number",
+            "title": "Rate",
+            "description": "returned / found, 0 to 1"
+          }
+        },
+        "type": "object",
+        "required": [
+          "month",
+          "found",
+          "returned",
+          "rate"
+        ],
+        "title": "ReturnRateMonth"
+      },
       "ReviewNote": {
         "properties": {
           "note": {
@@ -4087,6 +4311,56 @@
         ],
         "title": "RoleUpdate",
         "description": "currentRole is the role the admin saw; if it changed since, the update is a 409."
+      },
+      "Statistics": {
+        "properties": {
+          "dateFrom": {
+            "type": "string",
+            "format": "date",
+            "title": "Datefrom"
+          },
+          "dateTo": {
+            "type": "string",
+            "format": "date",
+            "title": "Dateto"
+          },
+          "itemsPerCategoryMonth": {
+            "items": {
+              "$ref": "#/components/schemas/CategoryMonth"
+            },
+            "type": "array",
+            "title": "Itemspercategorymonth"
+          },
+          "returnRate": {
+            "$ref": "#/components/schemas/ReturnRate"
+          },
+          "busiestBuildings": {
+            "items": {
+              "$ref": "#/components/schemas/BuildingCount"
+            },
+            "type": "array",
+            "title": "Busiestbuildings",
+            "description": "Lost reports per building, top 10"
+          },
+          "reportingDelay": {
+            "items": {
+              "$ref": "#/components/schemas/DelayBucket"
+            },
+            "type": "array",
+            "title": "Reportingdelay",
+            "description": "Days from the item's date to its report"
+          }
+        },
+        "type": "object",
+        "required": [
+          "dateFrom",
+          "dateTo",
+          "itemsPerCategoryMonth",
+          "returnRate",
+          "busiestBuildings",
+          "reportingDelay"
+        ],
+        "title": "Statistics"
       },
       "StatusChange": {
         "properties": {

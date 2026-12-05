@@ -57,9 +57,14 @@ export function UserMenu() {
           <Link to="/notifications">Notifications</Link>
         </DropdownMenuItem>
         {(user.role === 'officer' || user.role === 'admin') && (
-          <DropdownMenuItem asChild>
-            <Link to="/officer/claims">Claim review queue</Link>
-          </DropdownMenuItem>
+          <>
+            <DropdownMenuItem asChild>
+              <Link to="/officer/claims">Claim review queue</Link>
+            </DropdownMenuItem>
+            <DropdownMenuItem asChild>
+              <Link to="/officer/statistics">Statistics</Link>
+            </DropdownMenuItem>
+          </>
         )}
         {user.role === 'admin' && (
           <>

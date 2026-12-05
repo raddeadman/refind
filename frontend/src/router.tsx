@@ -14,6 +14,7 @@ import { PlaceholderPage } from '@/pages/placeholder'
 import { RegisterPage } from '@/pages/register'
 import { ReportPage } from '@/pages/report'
 import { SearchPage } from '@/pages/search'
+import { StatisticsPage } from '@/pages/statistics'
 import { VerifyEmailPage } from '@/pages/verify-email'
 
 const staff = ['officer', 'admin'] as const
@@ -72,6 +73,10 @@ export const router = createBrowserRouter([
       {
         path: 'notifications',
         element: <RequireAuth><NotificationsPage /></RequireAuth>,
+      },
+      {
+        path: 'officer/statistics',
+        element: <RequireAuth roles={[...staff]}><StatisticsPage /></RequireAuth>,
       },
       {
         path: 'admin/users',
