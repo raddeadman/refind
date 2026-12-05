@@ -5,3 +5,4 @@ export * from './health/health';
 export * from './items/items';
 export * from './matches/matches';
 export * from './notifications/notifications';
+export * from './users/users';
