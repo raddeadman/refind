@@ -58,6 +58,7 @@ ENDPOINTS = [
     Endpoint("My notifications", "GET", lambda w: "/api/notifications", (401, 200, 200, 200)),
     Endpoint("Create a category", "POST", lambda w: "/api/categories", (401, 403, 403, 201),
              body=lambda w: {"code": "keys", "name": "Keys"}),
+    Endpoint("Statistics reports", "GET", lambda w: "/api/stats", (401, 403, 200, 200)),
     Endpoint("List users", "GET", lambda w: "/api/users", (401, 403, 403, 200)),
     Endpoint("Change a user's role", "PATCH", lambda w: f"/api/users/{w['owner'].id}/role", (401, 403, 403, 200),
              body=lambda w: {"role": "officer", "currentRole": "user"}),
