@@ -1,0 +1,19 @@
+== ReFind backup and restore drill (Atlas / MONGO_BACKUP_URI), 2026-11-24 15:09 UTC
+-- 1. mongodump --gzip --db refind -> backups/refind-20261124T150924Z.archive.gz
+   size: 58K
+-- 2. mongorestore into refind_restore (--nsFrom 'refind.*' --nsTo 'refind_restore.*' --drop)
+-- 3. document counts
+   collection                 refind refind_restore
+   auditLogs                      70         70
+   categories                     15         15
+   claims                         16         16
+   itemSecrets                   300        300
+   items                         600        600
+   matches                        20         20
+   notifications                  31         31
+   rateLimitCounters               0          0
+   rateLimitWindows                0          0
+   users                         150        150
+-- 4. retention: delete dumps older than 14 days
+== done in 50 s
+OK: every collection has the same number of documents
