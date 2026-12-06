@@ -17,6 +17,7 @@ mongosh "$URI" db/warehouse_fact.js   # monthly fact table (month x category x b
 | `crud_demo.js` | CRUD demonstration; tags and deletes its own documents, so it can be re-run |
 | `explain_indexes.js` | Index evidence; no index is dropped (the "before" run uses `hint({ $natural: 1 })`) |
 | `warehouse_fact.js` | Read-only aggregation; uncomment `$merge` to materialise `refind_dw.factItemsMonthly` |
+| `explain_stats_output.txt` | Index evidence for `GET /api/stats` (§4.5): run `python -m scripts.explain_stats` from `backend/` |
 | `*_output.txt` | Output of the three scripts on the seed data |
 
 ## Backup and restore (§5.5)
