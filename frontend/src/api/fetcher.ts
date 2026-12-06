@@ -42,3 +42,20 @@ export function errorMessage(error: unknown, fallback = 'Something went wrong. P
   if (error instanceof TypeError) return 'Cannot reach the server. Is the API running?'
   return fallback
 }
+
+/**
+ * Binary responses (photos) with the same JWT and errors as apiFetch.
+ * An <img src> cannot send the Authorization header, so photos are loaded
+ * as a blob and shown through an object URL.
+ */
+export async function apiBlob(url: string, signal?: AbortSignal): Promise<Blob> {
+  const headers = new Headers()
+  const token = getToken()
+  if (token) headers.set('Authorization', `Bearer ${token}`)
+  const response = await fetch(url, { headers, signal })
+  if (!response.ok) {
+    const body = await response.json().catch(() => null)
+    throw new ApiError(response.status, body?.detail ?? body)
+  }
+  return response.blob()
+}
