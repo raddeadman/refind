@@ -18,7 +18,6 @@ import {
   type ItemFull,
   type ItemMember,
   type ItemPublic,
-  type ItemStatus,
   type ListItemsBuilding,
   type ListItemsParams,
 } from '@/api/generated/model'
@@ -30,25 +29,13 @@ import { Input } from '@/components/ui/input'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { Skeleton } from '@/components/ui/skeleton'
 import { useAuth } from '@/lib/auth-context'
+import { formatDate, STATUS_LABEL } from '@/lib/items'
 
 const PAGE_SIZE = 12
 const ALL = 'all' // Radix Select does not allow an empty value
 const BUILDINGS = Object.values(LocationBuilding)
 
 type Item = ItemPublic | ItemMember | ItemFull
-
-const STATUS_LABEL: Record<ItemStatus, string> = {
-  open: 'Open',
-  matched: 'Possible match',
-  claimed: 'Claimed',
-  returned: 'Returned',
-  archived: 'Archived',
-}
-
-function formatDate(iso: string) {
-  // Stored as midnight UTC: format in UTC so the day does not shift.
-  return new Date(iso).toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' })
-}
 
 export function SearchPage() {
   const { user } = useAuth()
@@ -228,7 +215,9 @@ function ItemCard({ item, categoryName }: { item: Item; categoryName: (code: str
     <Card>
       <CardHeader>
         <CardTitle className="flex items-start justify-between gap-2">
-          <span>{item.title}</span>
+          <Link to={`/items/${item.id}`} className="hover:underline">
+            {item.title}
+          </Link>
           <Badge variant={item.status === 'open' ? 'secondary' : 'outline'}>{STATUS_LABEL[item.status]}</Badge>
         </CardTitle>
         <CardDescription className="flex flex-wrap items-center gap-x-3 gap-y-1">
