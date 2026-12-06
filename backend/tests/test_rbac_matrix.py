@@ -58,6 +58,11 @@ ENDPOINTS = [
     Endpoint("My notifications", "GET", lambda w: "/api/notifications", (401, 200, 200, 200)),
     Endpoint("Create a category", "POST", lambda w: "/api/categories", (401, 403, 403, 201),
              body=lambda w: {"code": "keys", "name": "Keys"}),
+    Endpoint("List users", "GET", lambda w: "/api/users", (401, 403, 403, 200)),
+    Endpoint("Change a user's role", "PATCH", lambda w: f"/api/users/{w['owner'].id}/role", (401, 403, 403, 200),
+             body=lambda w: {"role": "officer", "currentRole": "user"}),
+    Endpoint("Disable an account", "PATCH", lambda w: f"/api/users/{w['owner'].id}/status", (401, 403, 403, 200),
+             body=lambda w: {"status": "disabled", "currentStatus": "active"}),
 ]
 
 RESULTS: dict[tuple[str, str], int] = {}
@@ -71,7 +76,8 @@ def write_matrix():
     rows = ["| Endpoint | Method and path | " + " | ".join(r.capitalize() for r in ROLES) + " |",
             "| --- | --- | " + " | ".join("---" for _ in ROLES) + " |"]
     for e in ENDPOINTS:
-        path = e.path({"found": _Id("{itemId}"), "match": _Id("{matchId}"), "claim": _Id("{claimId}")})
+        path = e.path({"found": _Id("{itemId}"), "match": _Id("{matchId}"), "claim": _Id("{claimId}"),
+                        "owner": _Id("{userId}")})
         rows.append(f"| {e.label} | `{e.method} {path}` | " + " | ".join(str(RESULTS[(e.label, r)]) for r in ROLES)
                     + " |")
     OUT.parent.mkdir(parents=True, exist_ok=True)
@@ -101,7 +107,7 @@ async def world(make_user):
     match = await Match(lostItemId=lost.id, foundItemId=found.id, score=80).insert()
     claim = await Claim(itemId=found.id, claimantId=owner, matchId=match.id,
                         answers=[ClaimAnswer(question="Name on the card?", answer="Ahmed")]).insert()
-    return {"found": found, "lost": lost, "match": match, "claim": claim}
+    return {"found": found, "lost": lost, "match": match, "claim": claim, "owner": owner}
 
 
 @pytest.mark.parametrize("role", ROLES)

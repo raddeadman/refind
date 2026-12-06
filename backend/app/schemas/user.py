@@ -1,10 +1,12 @@
 from datetime import datetime
+from typing import Literal
 
 from beanie import PydanticObjectId
 from pydantic import BaseModel
 
 from ..models import Profile, User
 from ..models.common import Role, UserStatus
+from .base import StrictModel
 
 
 class UserOut(BaseModel):
@@ -29,3 +31,24 @@ class UserOut(BaseModel):
             hasPassword=user.passwordHash is not None,
             googleLinked=user.googleSub is not None,
         )
+
+
+class UserPage(BaseModel):
+    items: list[UserOut]
+    total: int
+    page: int
+    pageSize: int
+
+
+class RoleUpdate(StrictModel):
+    """currentRole is the role the admin saw; if it changed since, the update is a 409."""
+
+    role: Role
+    currentRole: Role
+
+
+class AccountStatusUpdate(StrictModel):
+    """disabled blocks the account at once; active re-enables it. currentStatus as for RoleUpdate."""
+
+    status: Literal[UserStatus.active, UserStatus.disabled]
+    currentStatus: UserStatus
