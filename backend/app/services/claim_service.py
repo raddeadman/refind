@@ -212,8 +212,12 @@ async def _page(query: dict[str, Any], sort: str, viewer: User, page: int, page_
                      pageSize=page_size)
 
 
-async def list_mine(user: User, page: int = 1, page_size: int = 20) -> ClaimPage:
-    return await _page(_by_claimant(user.id), "-submittedAt", user, page, page_size)
+async def list_mine(user: User, page: int = 1, page_size: int = 20,
+                    item_id: PydanticObjectId | None = None) -> ClaimPage:
+    query = _by_claimant(user.id)
+    if item_id is not None:
+        query["itemId"] = item_id  # at most one: item_claimant_unique
+    return await _page(query, "-submittedAt", user, page, page_size)
 
 
 async def review_queue(officer: User, status: ClaimStatus = ClaimStatus.pending, page: int = 1,
