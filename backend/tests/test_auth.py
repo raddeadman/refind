@@ -4,6 +4,7 @@ from datetime import timedelta
 
 import pytest
 
+from app.config import get_settings
 from app.errors import Forbidden
 from app.models import AuditLog, User
 from app.models.common import Role, UserStatus, utcnow
@@ -12,7 +13,7 @@ from app.services.auth_service import GoogleProfile
 
 from .conftest import auth
 
-DOMAIN = "university.edu"
+DOMAIN = get_settings().allowed_email_domains[0]
 NEW_USER = {"name": "Sara Ali", "email": f"sara@{DOMAIN}", "password": "correct-horse", "studentId": "F2300001"}
 
 

@@ -27,7 +27,7 @@ class Settings(BaseSettings):
     jwt_secret: str = "change-me"
     jwt_algorithm: str = "HS256"
     jwt_expire_minutes: int = 60
-    allowed_email_domains: list[str] = ["university.edu"]
+    allowed_email_domains: list[str] = ["aubh.edu.bh"]
     smtp_host: str = "localhost"
     smtp_port: int = 1025
     enable_scheduler: bool = True
