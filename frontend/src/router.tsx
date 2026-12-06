@@ -5,6 +5,9 @@ import { RequireAuth } from '@/components/require-auth'
 import { AdminUsersPage } from '@/pages/admin-users'
 import { AuthCallbackPage } from '@/pages/auth-callback'
 import { CategoriesPage } from '@/pages/categories'
+import { ClaimPage } from '@/pages/claim'
+import { ClaimReviewPage } from '@/pages/claim-review'
+import { HandoverPage } from '@/pages/handover'
 import { HomePage } from '@/pages/home'
 import { LoginPage } from '@/pages/login'
 import { MatchesPage } from '@/pages/matches'
@@ -34,15 +37,15 @@ export const router = createBrowserRouter([
       { path: 'auth/callback', element: <AuthCallbackPage /> },
       {
         path: 'items/:id/claim',
-        element: <RequireAuth><PlaceholderPage title="Claim this item" owner="Habib" milestone="M5" /></RequireAuth>,
+        element: <RequireAuth><ClaimPage /></RequireAuth>,
       },
       {
         path: 'officer/claims',
-        element: <RequireAuth roles={[...staff]}><PlaceholderPage title="Claim review queue" owner="Habib" milestone="M5" /></RequireAuth>,
+        element: <RequireAuth roles={[...staff]}><ClaimReviewPage /></RequireAuth>,
       },
       {
         path: 'officer/claims/:id/handover',
-        element: <RequireAuth roles={[...staff]}><PlaceholderPage title="Record handover" owner="Habib" milestone="M5" /></RequireAuth>,
+        element: <RequireAuth roles={[...staff]}><HandoverPage /></RequireAuth>,
       },
 
       // Faisal – items
