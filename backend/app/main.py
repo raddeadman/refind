@@ -13,7 +13,7 @@ from starlette.middleware.sessions import SessionMiddleware
 from . import db
 from .config import get_settings
 from .errors import ServiceError
-from .routers import auth, categories, claims, health, items, matches, users
+from .routers import auth, categories, claims, health, items, matches, stats, users
 from .services import item_service, rate_limit
 
 log = logging.getLogger("refind")
@@ -99,6 +99,7 @@ def create_app() -> FastAPI:
     app.include_router(claims.router)
     app.include_router(claims.questions_router)
     app.include_router(users.router)
+    app.include_router(stats.router)
     return app
 
 
