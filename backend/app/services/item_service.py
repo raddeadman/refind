@@ -6,7 +6,7 @@ Owner: Faisal. Visibility rules live here, in one place:
     (lost reports are private), as the public or member view.
 """
 
-from datetime import datetime
+from datetime import datetime, timedelta
 from typing import Any, Literal
 
 from beanie import PydanticObjectId
@@ -15,8 +15,8 @@ from pymongo.asynchronous.client_session import AsyncClientSession
 
 from ..db import run_in_transaction
 from ..errors import Conflict, Forbidden, InvalidInput, NotFound
-from ..models import Category, Item, ItemSecret, StatusChange, User, VerificationQuestion
-from ..models.common import ItemStatus, ItemType, Role
+from ..models import Category, Claim, Item, ItemSecret, StatusChange, User, VerificationQuestion
+from ..models.common import ClaimStatus, ItemStatus, ItemType, Role, utcnow
 from ..schemas.item import ItemCreate, ItemPage, ItemPublic, ItemUpdate, midnight_utc, view_of
 from ..security import hash_secret
 from . import audit_service, matching_service
@@ -253,3 +253,61 @@ async def archive(item_id: PydanticObjectId, user: User, note: str | None = None
         return await get_item(item_id, session)
 
     return await run_in_transaction(txn)
+
+
+# ------------------------------------------------------------ archive job
+# Added by Abdullah (M4, §4.5) for the daily scheduler in main.py.
+
+STALE_AFTER_DAYS = 60
+ARCHIVE_BATCH = 200
+
+
+async def archive_stale(now: datetime | None = None) -> int:
+    """Archive open/matched items whose date is more than 60 days ago. Returns how many.
+
+    Safe to run twice: the filter only takes open/matched items, and each
+    update repeats the status it read, so an item archived by a parallel
+    run (or changed by a user meanwhile) is skipped, not archived twice.
+    Items with a claim still under review (pending/locked) are left alone,
+    so an officer's decision on them is not pulled out from under them.
+    Uses the status_date index. Each batch is one transaction: every
+    item's change and its audit entry (actor None = system) commit together.
+    """
+    cutoff = (now or utcnow()) - timedelta(days=STALE_AFTER_DAYS)
+    stale = {"status": {"$in": [s.value for s in VISIBLE]}, "date": {"$lt": cutoff}}
+    skipped: list[PydanticObjectId] = []  # changed by someone else between read and update
+    total = 0
+
+    async def txn(session: AsyncClientSession) -> tuple[int, list[PydanticObjectId] | None]:
+        # Retried as a whole on transient errors, so it keeps no state of its own.
+        in_review = await Claim.get_pymongo_collection().distinct(
+            "itemId", {"status": {"$in": [ClaimStatus.pending.value, ClaimStatus.locked.value]}}, session=session
+        )
+        batch = await Item.get_pymongo_collection().find(
+            {**stale, "_id": {"$nin": in_review + skipped}}, {"_id": 1, "status": 1}, session=session
+        ).limit(ARCHIVE_BATCH).to_list()
+        archived, lost_race = 0, []
+        for doc in batch:
+            change = StatusChange(status=ItemStatus.archived, by=None,
+                                  note=f"Archived automatically after {STALE_AFTER_DAYS} days")
+            result = await Item.get_pymongo_collection().update_one(
+                {"_id": doc["_id"], "status": doc["status"]},
+                {"$set": {"status": ItemStatus.archived.value},
+                 "$push": {"statusHistory": change.model_dump()},
+                 "$inc": {"version": 1}},
+                session=session,
+            )
+            if result.modified_count == 0:
+                lost_race.append(doc["_id"])
+                continue
+            await audit_service.log(None, "item.archive_stale", "items", doc["_id"],
+                                    {"from": doc["status"], "olderThanDays": STALE_AFTER_DAYS}, session=session)
+            archived += 1
+        return archived, lost_race if batch else None
+
+    while True:
+        archived, lost_race = await run_in_transaction(txn)
+        if lost_race is None:  # nothing left to archive
+            return total
+        total += archived
+        skipped.extend(lost_race)
