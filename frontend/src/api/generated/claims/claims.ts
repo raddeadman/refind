@@ -196,7 +196,7 @@ export const getListMyClaimsUrl = (params?: ListMyClaimsParams,) => {
 }
 
 /**
- * @summary My claims, newest first
+ * @summary My claims, newest first (itemId: only my claim on that item)
  */
 export const listMyClaims = async (params?: ListMyClaimsParams, options?: Parameters<typeof apiFetch>[1]): Promise<listMyClaimsResponseSuccess> => {
 
@@ -267,7 +267,7 @@ export function useListMyClaims<TData = Awaited<ReturnType<typeof listMyClaims>>
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
 /**
- * @summary My claims, newest first
+ * @summary My claims, newest first (itemId: only my claim on that item)
  */
 
 export function useListMyClaims<TData = Awaited<ReturnType<typeof listMyClaims>>, TError = HTTPValidationError>(

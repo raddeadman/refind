@@ -29,9 +29,10 @@ async def create_claim(data: ClaimCreate, user: ActiveUser) -> ClaimOut:
     return await claim_service.to_out(await claim_service.submit(data, user), user)
 
 
-@router.get("/mine", response_model=ClaimPage, summary="My claims, newest first")
-async def list_my_claims(user: CurrentUser, page: Page = 1, pageSize: PageSize = 20) -> ClaimPage:
-    return await claim_service.list_mine(user, page, pageSize)
+@router.get("/mine", response_model=ClaimPage, summary="My claims, newest first (itemId: only my claim on that item)")
+async def list_my_claims(user: CurrentUser, itemId: PydanticObjectId | None = None,
+                         page: Page = 1, pageSize: PageSize = 20) -> ClaimPage:
+    return await claim_service.list_mine(user, page, pageSize, item_id=itemId)
 
 
 @router.get("/review", response_model=ClaimPage, summary="Officer queue, oldest first")
