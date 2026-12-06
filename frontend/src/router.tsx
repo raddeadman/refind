@@ -6,7 +6,9 @@ import { AuthCallbackPage } from '@/pages/auth-callback'
 import { CategoriesPage } from '@/pages/categories'
 import { HomePage } from '@/pages/home'
 import { LoginPage } from '@/pages/login'
+import { MatchesPage } from '@/pages/matches'
 import { NotFoundPage } from '@/pages/not-found'
+import { NotificationsPage } from '@/pages/notifications'
 import { PlaceholderPage } from '@/pages/placeholder'
 import { RegisterPage } from '@/pages/register'
 import { ReportPage } from '@/pages/report'
@@ -60,11 +62,15 @@ export const router = createBrowserRouter([
       // Abdullah – matching & admin
       {
         path: 'items/:id/matches',
-        element: <RequireAuth><PlaceholderPage title="Possible matches" owner="Abdullah" milestone="M4" /></RequireAuth>,
+        element: <RequireAuth><MatchesPage /></RequireAuth>,
+      },
+      {
+        path: 'matches',
+        element: <RequireAuth><MatchesPage /></RequireAuth>,
       },
       {
         path: 'notifications',
-        element: <RequireAuth><PlaceholderPage title="Notifications" owner="Abdullah" milestone="M4" /></RequireAuth>,
+        element: <RequireAuth><NotificationsPage /></RequireAuth>,
       },
       {
         path: 'admin/users',

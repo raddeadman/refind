@@ -105,3 +105,18 @@ async def test_mark_all_read(client, make_user):
     response = await client.post("/api/notifications/read-all", headers=auth(owner))
     assert response.json() == {"updated": 3}
     assert (await client.get("/api/notifications", headers=auth(owner))).json()["unread"] == 0
+
+
+async def test_my_matches_filtered_by_item(client, make_user):
+    owner, finder, officer, found, lost, match = await pair(client, make_user)
+    other_lost = await report(client, owner, LOST)
+    assert (await client.get("/api/matches/mine", headers=auth(owner))).json()["total"] == 2
+
+    page = (await client.get(f"/api/matches/mine?itemId={lost['id']}", headers=auth(owner))).json()
+    assert page["total"] == 1 and page["items"][0]["lostItemId"] == lost["id"]
+    # The finder sees the same match through their found item, but nobody can
+    # list matches through an item they did not report.
+    assert (await client.get(f"/api/matches/mine?itemId={found['id']}", headers=auth(finder))).json()["total"] == 2
+    assert (await client.get(f"/api/matches/mine?itemId={other_lost['id']}", headers=auth(finder))).json()["total"] == 0
+    assert (await client.get(f"/api/matches/mine?itemId={lost['id']}")).status_code == 401
+    assert (await client.get("/api/matches/mine?itemId=nope", headers=auth(owner))).status_code == 422
