@@ -44,7 +44,7 @@ async def test_jsonschema_rejects_unknown_building():
 async def test_api_account_cannot_remove_validators():
     with pytest.raises(OperationFailure) as exc:
         await get_db().command("collMod", "users", validator={})
-    assert exc.value.code == 13  # Unauthorized
+    assert exc.value.code in (13, 8000)  # Unauthorized; AtlasError on Atlas
 
 
 async def test_email_is_unique(make_user):
