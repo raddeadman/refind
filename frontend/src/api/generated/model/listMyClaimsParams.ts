@@ -5,8 +5,10 @@
  * Smart Lost & Found platform with automatic matching and claim verification.
  * OpenAPI spec version: 0.1.0
  */
+import type { PydanticObjectId } from './pydanticObjectId';
 
 export type ListMyClaimsParams = {
+itemId?: PydanticObjectId | null;
 /**
  * @minimum 1
  */

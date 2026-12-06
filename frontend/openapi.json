@@ -1605,7 +1605,7 @@
         "tags": [
           "claims"
         ],
-        "summary": "My claims, newest first",
+        "summary": "My claims, newest first (itemId: only my claim on that item)",
         "operationId": "list_my_claims",
         "security": [
           {
@@ -1613,6 +1613,22 @@
           }
         ],
         "parameters": [
+          {
+            "name": "itemId",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/PydanticObjectId"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Itemid"
+            }
+          },
           {
             "name": "page",
             "in": "query",
