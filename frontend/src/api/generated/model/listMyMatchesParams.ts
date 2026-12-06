@@ -6,9 +6,11 @@
  * OpenAPI spec version: 0.1.0
  */
 import type { MatchStatus } from './matchStatus';
+import type { PydanticObjectId } from './pydanticObjectId';
 
 export type ListMyMatchesParams = {
 status?: MatchStatus | null;
+itemId?: PydanticObjectId | null;
 /**
  * @minimum 1
  */
