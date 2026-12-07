@@ -141,7 +141,7 @@ async def submit(data: ClaimCreate, user: User) -> Claim:
         left = MAX_ATTEMPTS - attempts
         if left <= 0:
             raise Forbidden("Wrong answers. The claim is now locked; please visit the Lost & Found desk")
-        raise WrongAnswers(f"The answers do not match. {left} attempt(s) left")
+        raise WrongAnswers(f"The answers do not match. {left} {'attempt' if left == 1 else 'attempts'} left")
 
     answers = [ClaimAnswer(question=q.question, answer=a.strip())
                for a, q in zip(data.answers, secret.verification)]

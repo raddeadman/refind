@@ -239,7 +239,7 @@ function ClaimState({ claim }: { claim: ClaimOut }) {
     withdrawn: {
       icon: <XCircleIcon />,
       title: 'Withdrawn',
-      text: 'You withdrew this claim.',
+      text: 'You withdrew this claim, so you cannot claim this item again.',
       destructive: false,
     },
   }[claim.status]

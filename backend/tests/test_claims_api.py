@@ -67,8 +67,9 @@ async def test_correct_answers_go_to_officer_queue(client, make_user, found):
 async def test_third_wrong_answer_locks_the_claim(client, make_user, found):
     user, officer = await make_user(), await make_user(Role.officer)
     first = await claim(client, user, found, WRONG)
-    assert first.status_code == 400 and "2 attempt(s) left" in first.json()["detail"]
-    assert (await claim(client, user, found, WRONG)).status_code == 400
+    assert first.status_code == 400 and "2 attempts left" in first.json()["detail"]
+    second = await claim(client, user, found, WRONG)
+    assert second.status_code == 400 and "1 attempt left" in second.json()["detail"]
     third = await claim(client, user, found, WRONG)
     assert third.status_code == 403 and "locked" in third.json()["detail"]
 
