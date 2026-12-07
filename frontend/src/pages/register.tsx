@@ -54,7 +54,7 @@ export function RegisterPage() {
   }
 
   return (
-    <AuthCard title="Create your account" description="Only university email addresses can sign up">
+    <AuthCard title="Create your account" description="Only AUBH email addresses (@aubh.edu.bh) can sign up">
       <form onSubmit={onSubmit}>
         <FieldGroup>
           {register.error && (

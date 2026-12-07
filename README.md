@@ -18,7 +18,7 @@ cd backend
 ../.venv/bin/python -m pytest              # tests run against refind_test
 ```
 
-Seed logins: `admin@university.edu`, `officer1@university.edu` … `officer4@…`, `student001@…`; password `Password123!`.
+Seed logins: `admin@aubh.edu.bh`, `officer1@aubh.edu.bh` … `officer4@…`, `student001@…`; password `Password123!`.
 
 MongoDB Compass: `mongodb://root:<MONGO_ROOT_PASSWORD>@localhost:27017/?directConnection=true`. MailHog inbox: http://localhost:8025.
 

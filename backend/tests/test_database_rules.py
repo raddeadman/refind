@@ -28,7 +28,7 @@ async def test_jsonschema_rejects_plaintext_password():
     # A raw insert that bypasses Pydantic is still stopped by the database.
     with pytest.raises(WriteError) as exc:
         await User.get_pymongo_collection().insert_one(
-            {"name": "x", "email": "x@university.edu", "passwordHash": "hunter2",
+            {"name": "x", "email": "x@aubh.edu.bh", "passwordHash": "hunter2",
              "role": "user", "status": "active", "createdAt": datetime.now(UTC)}
         )
     assert exc.value.code == 121  # DocumentValidationFailure
@@ -48,9 +48,9 @@ async def test_api_account_cannot_remove_validators():
 
 
 async def test_email_is_unique(make_user):
-    await make_user(email="dup@university.edu")
+    await make_user(email="dup@aubh.edu.bh")
     with pytest.raises(DuplicateKeyError):
-        await make_user(email="DUP@university.edu")  # stored lower-case
+        await make_user(email="DUP@aubh.edu.bh")  # stored lower-case
 
 
 def test_item_date_cannot_be_after_submission():
