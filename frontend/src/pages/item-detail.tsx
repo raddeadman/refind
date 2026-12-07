@@ -198,7 +198,8 @@ export function ItemDetailPage() {
         <Card size="sm">
           <CardHeader>
             <CardTitle>History</CardTitle>
-            <CardDescription>Version {full.version}</CardDescription>
+            {/* The version only matters when checking edits, which is an admin's job. */}
+            {user?.role === 'admin' && <CardDescription>Version {full.version}</CardDescription>}
           </CardHeader>
           <CardContent>
             <ol className="space-y-2 text-sm">
