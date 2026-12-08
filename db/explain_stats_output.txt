@@ -1,10 +1,10 @@
-GET /api/stats, 2026-01-01 to 2026-12-05; items in collection: 600
+GET /api/stats, 2026-01-01 to 2026-12-08; items in collection: 600
 
 pipeline           returned   keys   docs   ms  plan
-category_month          600    600      0    1  PROJECTION_COVERED > IXSCAN(type_category_status_date)
-return_rate             300    301      0    0  PROJECTION_COVERED > IXSCAN(type_category_status_date)
-busiest_buildings       300    300    300    0  PROJECTION_DEFAULT > FETCH > IXSCAN(type_category_status_date)
-reporting_delay         600    600    600    1  PROJECTION_DEFAULT > FETCH > IXSCAN(type_category_status_date)
+category_month           45    600      0    2  GROUP > PROJECTION_COVERED > IXSCAN(type_category_status_date)
+return_rate               3    301      0    1  GROUP > PROJECTION_COVERED > IXSCAN(type_category_status_date)
+busiest_buildings         9    300    300    1  GROUP > FETCH > IXSCAN(type_category_status_date)
+reporting_delay         600    600    600    4  PROJECTION_DEFAULT > FETCH > IXSCAN(type_category_status_date)
 
 returned/keys/docs are for the $match stage (rows fed into $group/$bucket).
 PROJECTION_COVERED with docs 0: answered from type_category_status_date alone.

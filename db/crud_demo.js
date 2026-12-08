@@ -36,7 +36,7 @@ step("C1 items.insertMany - one found and one lost report", "db.items.insertMany
       attributes: { color: "black", brand: "Fossil" }, description: `${TAG}: leather wallet`,
       location: { building: "Library", floor: "Ground floor", area: "Main entrance", details: "On the bench" },
       date: midnight(daysAgo(1)), approxTime: "14:30", timeSubmitted: now, photoIds: [], status: "open",
-      reporterId: officer._id, heldAt: "Security office, Building 5", version: 1,
+      reporterId: officer._id, heldAt: "Security office", version: 1,
       statusHistory: [{ status: "open", at: now, by: officer._id }],
     },
     {

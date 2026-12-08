@@ -1,7 +1,7 @@
 [
   {
     "_id": {
-      "$oid": "6ae5ff58bbc67cdfa7936655"
+      "$oid": "6b185cba49f1157c56c8b3f7"
     },
     "code": "wallets",
     "name": "Wallets & purses",
@@ -12,7 +12,7 @@
   },
   {
     "_id": {
-      "$oid": "6ae5ff58bbc67cdfa7936656"
+      "$oid": "6b185cba49f1157c56c8b3f8"
     },
     "code": "phones",
     "name": "Phones",
@@ -23,7 +23,7 @@
   },
   {
     "_id": {
-      "$oid": "6ae5ff58bbc67cdfa7936657"
+      "$oid": "6b185cba49f1157c56c8b3f9"
     },
     "code": "keys",
     "name": "Keys",
@@ -34,7 +34,7 @@
   },
   {
     "_id": {
-      "$oid": "6ae5ff58bbc67cdfa7936658"
+      "$oid": "6b185cba49f1157c56c8b3fa"
     },
     "code": "id-cards",
     "name": "ID & university cards",
@@ -45,7 +45,7 @@
   },
   {
     "_id": {
-      "$oid": "6ae5ff58bbc67cdfa7936659"
+      "$oid": "6b185cba49f1157c56c8b3fb"
     },
     "code": "bags",
     "name": "Bags & backpacks",
@@ -56,7 +56,7 @@
   },
   {
     "_id": {
-      "$oid": "6ae5ff58bbc67cdfa793665a"
+      "$oid": "6b185cba49f1157c56c8b3fc"
     },
     "code": "laptops",
     "name": "Laptops & tablets",
@@ -67,7 +67,7 @@
   },
   {
     "_id": {
-      "$oid": "6ae5ff58bbc67cdfa793665b"
+      "$oid": "6b185cba49f1157c56c8b3fd"
     },
     "code": "headphones",
     "name": "Headphones & earbuds",
@@ -78,7 +78,7 @@
   },
   {
     "_id": {
-      "$oid": "6ae5ff58bbc67cdfa793665c"
+      "$oid": "6b185cba49f1157c56c8b3fe"
     },
     "code": "glasses",
     "name": "Glasses",
@@ -89,7 +89,7 @@
   },
   {
     "_id": {
-      "$oid": "6ae5ff58bbc67cdfa793665d"
+      "$oid": "6b185cba49f1157c56c8b3ff"
     },
     "code": "bottles",
     "name": "Water bottles & cups",
@@ -100,7 +100,7 @@
   },
   {
     "_id": {
-      "$oid": "6ae5ff58bbc67cdfa793665e"
+      "$oid": "6b185cba49f1157c56c8b400"
     },
     "code": "clothing",
     "name": "Clothing",
@@ -111,7 +111,7 @@
   },
   {
     "_id": {
-      "$oid": "6ae5ff58bbc67cdfa793665f"
+      "$oid": "6b185cba49f1157c56c8b401"
     },
     "code": "jewelry",
     "name": "Jewelry",
@@ -122,7 +122,7 @@
   },
   {
     "_id": {
-      "$oid": "6ae5ff58bbc67cdfa7936660"
+      "$oid": "6b185cba49f1157c56c8b402"
     },
     "code": "books",
     "name": "Books & notebooks",
@@ -133,7 +133,7 @@
   },
   {
     "_id": {
-      "$oid": "6ae5ff58bbc67cdfa7936661"
+      "$oid": "6b185cba49f1157c56c8b403"
     },
     "code": "umbrellas",
     "name": "Umbrellas",
@@ -144,7 +144,7 @@
   },
   {
     "_id": {
-      "$oid": "6ae5ff58bbc67cdfa7936662"
+      "$oid": "6b185cba49f1157c56c8b404"
     },
     "code": "chargers",
     "name": "Chargers & cables",
@@ -155,7 +155,7 @@
   },
   {
     "_id": {
-      "$oid": "6ae5ff58bbc67cdfa7936663"
+      "$oid": "6b185cba49f1157c56c8b405"
     },
     "code": "watches",
     "name": "Watches",
