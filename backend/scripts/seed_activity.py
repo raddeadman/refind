@@ -34,6 +34,8 @@ from app.models.common import (
     NotificationType,
 )
 
+from .seed_answers import answers_for
+
 N_CONFIRMED = 6  # approved claims linked to a match; the first 3 are handed over
 N_SUGGESTED = 10  # open suggestions; the first 5 have a pending claim
 N_DISMISSED = 4
@@ -60,7 +62,7 @@ def _later(start: datetime, now: datetime, max_hours: int = 72) -> datetime:
 
 
 def _answers(category_questions: list[str], item: Item, correct: bool) -> list[ClaimAnswer]:
-    guesses = [item.attributes.color or "black", "blue sticker"] if correct else ["no idea", "maybe red"]
+    guesses = answers_for(item) if correct else ["no idea", "maybe red"]
     return [ClaimAnswer(question=q, answer=a) for q, a in zip(category_questions, guesses)]
 
 

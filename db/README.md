@@ -17,6 +17,7 @@ mongosh "$URI" db/warehouse_fact.js   # monthly fact table (month x category x b
 | `crud_demo.js` | CRUD demonstration; tags and deletes its own documents, so it can be re-run |
 | `explain_indexes.js` | Index evidence; no index is dropped (the "before" run uses `hint({ $natural: 1 })`) |
 | `warehouse_fact.js` | Read-only aggregation; uncomment `$merge` to materialise `refind_dw.factItemsMonthly` |
+| `explain_stats_output.txt` | Index evidence for `GET /api/stats` (§4.5): run `python -m scripts.explain_stats` from `backend/` |
 | `*_output.txt` | Output of the three scripts on the seed data |
 
 ## Backup and restore (§5.5)
@@ -32,3 +33,23 @@ Dumps `refind` with `mongodump --gzip` into `backups/` (git-ignored), restores i
 - No MongoDB tools installed? The script runs them in the `refind-mongo` container, or in a temporary `mongo:7.0` container for Atlas.
 
 Output of the drill on the seed data: `docs/evidence/backup_restore_output.txt`.
+
+### Nightly backup
+
+`db/nightly_backup.sh` runs the same drill for cron: one run at a time (a second one exits straight away), output appended to `backups/logs/backup-<date>.log`, logs kept 30 days (`LOG_RETENTION_DAYS`), and a non-zero exit if the drill fails. Each night therefore leaves a dump that has been restored and counted, and dumps older than 14 days are removed.
+
+Install it on the machine that keeps the backups (Linux, macOS, or WSL with systemd or `sudo service cron start`):
+
+```bash
+db/nightly_backup.sh --cron-line   # prints: 30 2 * * * /path/to/refind/db/nightly_backup.sh
+crontab -e                         # paste that line, save
+crontab -l                         # check it is there
+```
+
+02:30 is before the 03:00 archive job, so the dump has the night's state before any items are archived. To be mailed on failure, put `MAILTO=you@example.edu` above the line (needs a local mail setup); otherwise read the log:
+
+```bash
+tail -n 25 backups/logs/backup-$(date -u +%Y%m%d).log   # ends with "exit 0" on success
+```
+
+The connection is the same as the drill's: `MONGO_BACKUP_URI` in `.env` for Atlas (the machine's IP must be on the cluster's Network Access list), the local docker-compose database otherwise.

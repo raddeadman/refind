@@ -36,6 +36,7 @@ from app.models.common import BUILDINGS, ItemStatus, ItemType, Role, UserStatus
 from app.security import hash_password, normalise_answer
 
 from .seed_activity import make_activity
+from .seed_answers import answers_for
 
 SEED_PASSWORD = "Password123!"
 N_USERS = 150
@@ -94,8 +95,6 @@ CATEGORIES: dict[str, tuple[str, list[str], list[str], list[str]]] = {
                 ["What colour is the strap?", "What is the watch face showing?"]),
 }
 
-# Possible answers for every default question (keeps the bcrypt work small).
-GENERIC_ANSWERS = ["blue sticker", "a pen", "two", "three", "silver", "gold", "leather", "cartoon cat", "family photo"]
 
 
 class HashCache:
@@ -178,7 +177,7 @@ def make_item(item_type: ItemType, reporter: User, now: datetime) -> Item:
 
 def make_secret(item: Item, hash_answer: HashCache) -> ItemSecret:
     questions = CATEGORIES[item.category][3]
-    answers = [item.attributes.color or random.choice(COLORS), random.choice(FIRST_NAMES + GENERIC_ANSWERS)]
+    answers = answers_for(item)
     return ItemSecret(
         itemId=item.id,
         verification=[
@@ -211,19 +210,19 @@ async def seed(db_name: str, reset: bool) -> None:
         now = datetime.now(UTC)
         hash_answer = HashCache()
         items: list[Item] = []
-        secrets: list[ItemSecret] = []
         for i in range(N_ITEMS):
             if i % 2 == 0:
                 items.append(make_item(ItemType.lost, random.choice(students), now))
             else:
                 # Most found items are handed to the security desk and logged by an officer.
                 reporter = random.choice(officers) if random.random() < 0.7 else random.choice(students)
-                item = make_item(ItemType.found, reporter, now)
-                items.append(item)
-                secrets.append(make_secret(item, hash_answer))
+                items.append(make_item(ItemType.found, reporter, now))
 
         questions = {code: c[3] for code, c in CATEGORIES.items()}
         activity = make_activity(items, users, questions, now)
+        # After make_activity: it gives matched found items the lost item's colour,
+        # title and building, and the answers are taken from the final item.
+        secrets = [make_secret(item, hash_answer) for item in items if item.type == ItemType.found]
 
         # Found items and their secrets go in together, as one transaction (§3).
         async def txn(session):

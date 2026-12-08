@@ -141,7 +141,7 @@ async def submit(data: ClaimCreate, user: User) -> Claim:
         left = MAX_ATTEMPTS - attempts
         if left <= 0:
             raise Forbidden("Wrong answers. The claim is now locked; please visit the Lost & Found desk")
-        raise WrongAnswers(f"The answers do not match. {left} attempt(s) left")
+        raise WrongAnswers(f"The answers do not match. {left} {'attempt' if left == 1 else 'attempts'} left")
 
     answers = [ClaimAnswer(question=q.question, answer=a.strip())
                for a, q in zip(data.answers, secret.verification)]
@@ -212,8 +212,12 @@ async def _page(query: dict[str, Any], sort: str, viewer: User, page: int, page_
                      pageSize=page_size)
 
 
-async def list_mine(user: User, page: int = 1, page_size: int = 20) -> ClaimPage:
-    return await _page(_by_claimant(user.id), "-submittedAt", user, page, page_size)
+async def list_mine(user: User, page: int = 1, page_size: int = 20,
+                    item_id: PydanticObjectId | None = None) -> ClaimPage:
+    query = _by_claimant(user.id)
+    if item_id is not None:
+        query["itemId"] = item_id  # at most one: item_claimant_unique
+    return await _page(query, "-submittedAt", user, page, page_size)
 
 
 async def review_queue(officer: User, status: ClaimStatus = ClaimStatus.pending, page: int = 1,

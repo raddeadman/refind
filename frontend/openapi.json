@@ -1142,6 +1142,7 @@
           "matches"
         ],
         "summary": "Matches for my own items, best first",
+        "description": "itemId narrows the list to one of my own items (the item's \"Possible matches\" screen).",
         "operationId": "list_my_matches",
         "security": [
           {
@@ -1163,6 +1164,22 @@
                 }
               ],
               "title": "Status"
+            }
+          },
+          {
+            "name": "itemId",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/PydanticObjectId"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Itemid"
             }
           },
           {
@@ -1588,7 +1605,7 @@
         "tags": [
           "claims"
         ],
-        "summary": "My claims, newest first",
+        "summary": "My claims, newest first (itemId: only my claim on that item)",
         "operationId": "list_my_claims",
         "security": [
           {
@@ -1596,6 +1613,22 @@
           }
         ],
         "parameters": [
+          {
+            "name": "itemId",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/PydanticObjectId"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Itemid"
+            }
+          },
           {
             "name": "page",
             "in": "query",
@@ -2062,10 +2095,328 @@
           }
         }
       }
+    },
+    "/api/users": {
+      "get": {
+        "tags": [
+          "users"
+        ],
+        "summary": "List and search users (admin)",
+        "operationId": "list_users",
+        "security": [
+          {
+            "OAuth2PasswordBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 100
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Q"
+            }
+          },
+          {
+            "name": "role",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/Role"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Role"
+            }
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/UserStatus"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Status"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 1,
+              "title": "Page"
+            }
+          },
+          {
+            "name": "pageSize",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 50,
+              "minimum": 1,
+              "default": 20,
+              "title": "Pagesize"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UserPage"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/users/{user_id}/role": {
+      "patch": {
+        "tags": [
+          "users"
+        ],
+        "summary": "Change a user's role (admin, not yourself)",
+        "operationId": "change_user_role",
+        "security": [
+          {
+            "OAuth2PasswordBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "user_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/PydanticObjectId"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RoleUpdate"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UserOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/users/{user_id}/status": {
+      "patch": {
+        "tags": [
+          "users"
+        ],
+        "summary": "Disable or enable an account (admin, not yourself)",
+        "operationId": "set_user_status",
+        "security": [
+          {
+            "OAuth2PasswordBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "user_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/PydanticObjectId"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AccountStatusUpdate"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UserOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/stats": {
+      "get": {
+        "tags": [
+          "statistics"
+        ],
+        "summary": "Items per category per month, return rate, busiest buildings, reporting delay (officer)",
+        "description": "By the item's date, both ends included. Default: the last 12 calendar months.",
+        "operationId": "get_statistics",
+        "security": [
+          {
+            "OAuth2PasswordBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "dateFrom",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Datefrom"
+            }
+          },
+          {
+            "name": "dateTo",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Dateto"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Statistics"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
     }
   },
   "components": {
     "schemas": {
+      "AccountStatusUpdate": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "active",
+              "disabled"
+            ],
+            "title": "Status"
+          },
+          "currentStatus": {
+            "$ref": "#/components/schemas/UserStatus"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "status",
+          "currentStatus"
+        ],
+        "title": "AccountStatusUpdate",
+        "description": "disabled blocks the account at once; active re-enables it. currentStatus as for RoleUpdate."
+      },
       "ArchiveRequest": {
         "properties": {
           "note": {
@@ -2275,6 +2626,24 @@
         ],
         "title": "Body_upload_item_photos"
       },
+      "BuildingCount": {
+        "properties": {
+          "building": {
+            "type": "string",
+            "title": "Building"
+          },
+          "lost": {
+            "type": "integer",
+            "title": "Lost"
+          }
+        },
+        "type": "object",
+        "required": [
+          "building",
+          "lost"
+        ],
+        "title": "BuildingCount"
+      },
       "Category": {
         "properties": {
           "_id": {
@@ -2349,6 +2718,37 @@
           "name"
         ],
         "title": "CategoryCreate"
+      },
+      "CategoryMonth": {
+        "properties": {
+          "month": {
+            "type": "string",
+            "title": "Month",
+            "examples": [
+              "2026-11"
+            ]
+          },
+          "category": {
+            "type": "string",
+            "title": "Category"
+          },
+          "lost": {
+            "type": "integer",
+            "title": "Lost"
+          },
+          "found": {
+            "type": "integer",
+            "title": "Found"
+          }
+        },
+        "type": "object",
+        "required": [
+          "month",
+          "category",
+          "lost",
+          "found"
+        ],
+        "title": "CategoryMonth"
       },
       "CategoryUpdate": {
         "properties": {
@@ -2685,6 +3085,47 @@
         ],
         "title": "ClaimantOut",
         "description": "Contact details, shown only to officers for the handover (\u00a75.1)."
+      },
+      "DelayBucket": {
+        "properties": {
+          "label": {
+            "type": "string",
+            "title": "Label"
+          },
+          "minDays": {
+            "type": "integer",
+            "title": "Mindays"
+          },
+          "maxDays": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Maxdays",
+            "description": "Exclusive; null for the last bucket"
+          },
+          "lost": {
+            "type": "integer",
+            "title": "Lost"
+          },
+          "found": {
+            "type": "integer",
+            "title": "Found"
+          }
+        },
+        "type": "object",
+        "required": [
+          "label",
+          "minDays",
+          "maxDays",
+          "lost",
+          "found"
+        ],
+        "title": "DelayBucket"
       },
       "HTTPValidationError": {
         "properties": {
@@ -3780,6 +4221,67 @@
         ],
         "title": "ResendRequest"
       },
+      "ReturnRate": {
+        "properties": {
+          "found": {
+            "type": "integer",
+            "title": "Found"
+          },
+          "returned": {
+            "type": "integer",
+            "title": "Returned"
+          },
+          "rate": {
+            "type": "number",
+            "title": "Rate",
+            "description": "returned / found, 0 to 1"
+          },
+          "byMonth": {
+            "items": {
+              "$ref": "#/components/schemas/ReturnRateMonth"
+            },
+            "type": "array",
+            "title": "Bymonth"
+          }
+        },
+        "type": "object",
+        "required": [
+          "found",
+          "returned",
+          "rate",
+          "byMonth"
+        ],
+        "title": "ReturnRate"
+      },
+      "ReturnRateMonth": {
+        "properties": {
+          "month": {
+            "type": "string",
+            "title": "Month"
+          },
+          "found": {
+            "type": "integer",
+            "title": "Found"
+          },
+          "returned": {
+            "type": "integer",
+            "title": "Returned"
+          },
+          "rate": {
+            "type": "number",
+            "title": "Rate",
+            "description": "returned / found, 0 to 1"
+          }
+        },
+        "type": "object",
+        "required": [
+          "month",
+          "found",
+          "returned",
+          "rate"
+        ],
+        "title": "ReturnRateMonth"
+      },
       "ReviewNote": {
         "properties": {
           "note": {
@@ -3807,6 +4309,74 @@
           "admin"
         ],
         "title": "Role"
+      },
+      "RoleUpdate": {
+        "properties": {
+          "role": {
+            "$ref": "#/components/schemas/Role"
+          },
+          "currentRole": {
+            "$ref": "#/components/schemas/Role"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "role",
+          "currentRole"
+        ],
+        "title": "RoleUpdate",
+        "description": "currentRole is the role the admin saw; if it changed since, the update is a 409."
+      },
+      "Statistics": {
+        "properties": {
+          "dateFrom": {
+            "type": "string",
+            "format": "date",
+            "title": "Datefrom"
+          },
+          "dateTo": {
+            "type": "string",
+            "format": "date",
+            "title": "Dateto"
+          },
+          "itemsPerCategoryMonth": {
+            "items": {
+              "$ref": "#/components/schemas/CategoryMonth"
+            },
+            "type": "array",
+            "title": "Itemspercategorymonth"
+          },
+          "returnRate": {
+            "$ref": "#/components/schemas/ReturnRate"
+          },
+          "busiestBuildings": {
+            "items": {
+              "$ref": "#/components/schemas/BuildingCount"
+            },
+            "type": "array",
+            "title": "Busiestbuildings",
+            "description": "Lost reports per building, top 10"
+          },
+          "reportingDelay": {
+            "items": {
+              "$ref": "#/components/schemas/DelayBucket"
+            },
+            "type": "array",
+            "title": "Reportingdelay",
+            "description": "Days from the item's date to its report"
+          }
+        },
+        "type": "object",
+        "required": [
+          "dateFrom",
+          "dateTo",
+          "itemsPerCategoryMonth",
+          "returnRate",
+          "busiestBuildings",
+          "reportingDelay"
+        ],
+        "title": "Statistics"
       },
       "StatusChange": {
         "properties": {
@@ -3926,6 +4496,37 @@
         ],
         "title": "UserOut",
         "description": "What the API returns for a user. passwordHash, googleSub and the\nverification token are not fields here, so they can never be sent."
+      },
+      "UserPage": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/UserOut"
+            },
+            "type": "array",
+            "title": "Items"
+          },
+          "total": {
+            "type": "integer",
+            "title": "Total"
+          },
+          "page": {
+            "type": "integer",
+            "title": "Page"
+          },
+          "pageSize": {
+            "type": "integer",
+            "title": "Pagesize"
+          }
+        },
+        "type": "object",
+        "required": [
+          "items",
+          "total",
+          "page",
+          "pageSize"
+        ],
+        "title": "UserPage"
       },
       "UserStatus": {
         "type": "string",

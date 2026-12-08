@@ -67,8 +67,9 @@ async def test_correct_answers_go_to_officer_queue(client, make_user, found):
 async def test_third_wrong_answer_locks_the_claim(client, make_user, found):
     user, officer = await make_user(), await make_user(Role.officer)
     first = await claim(client, user, found, WRONG)
-    assert first.status_code == 400 and "2 attempt(s) left" in first.json()["detail"]
-    assert (await claim(client, user, found, WRONG)).status_code == 400
+    assert first.status_code == 400 and "2 attempts left" in first.json()["detail"]
+    second = await claim(client, user, found, WRONG)
+    assert second.status_code == 400 and "1 attempt left" in second.json()["detail"]
     third = await claim(client, user, found, WRONG)
     assert third.status_code == 403 and "locked" in third.json()["detail"]
 
@@ -151,3 +152,19 @@ async def test_mine_and_withdraw(client, make_user, found):
     response = await client.post(url, headers=auth(user))
     assert response.status_code == 200 and response.json()["status"] == "withdrawn"
     assert (await client.post(url, headers=auth(user))).status_code == 409
+
+
+async def test_mine_filtered_by_item(client, make_user, found):
+    """The claim page asks for the user's claim on one item, e.g. to show the lock."""
+    user = await make_user()
+    finder = await make_user(Role.officer)
+    other_item = await report(client, finder, TWO_QUESTIONS | {"title": "Another wallet"})
+    await claim(client, user, other_item, RIGHT)
+    assert (await claim(client, user, found, WRONG)).status_code == 400
+
+    mine = (await client.get("/api/claims/mine", params={"itemId": found["id"]}, headers=auth(user))).json()
+    assert mine["total"] == 1
+    only = mine["items"][0]
+    assert only["itemId"] == found["id"] and only["failedAttempts"] == 1 and only["answers"] == []
+    assert (await client.get("/api/claims/mine", headers=auth(user))).json()["total"] == 2
+    assert (await client.get("/api/claims/mine", params={"itemId": "nope"}, headers=auth(user))).status_code == 422

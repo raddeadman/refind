@@ -1,5 +1,8 @@
+import logging
 from contextlib import asynccontextmanager
 
+from apscheduler.schedulers.asyncio import AsyncIOScheduler
+from apscheduler.triggers.cron import CronTrigger
 from fastapi import FastAPI, Request
 from fastapi.routing import APIRoute
 from fastapi.middleware.cors import CORSMiddleware
@@ -10,16 +13,37 @@ from starlette.middleware.sessions import SessionMiddleware
 from . import db
 from .config import get_settings
 from .errors import ServiceError
-from .routers import auth, categories, claims, health, items, matches
-from .services import rate_limit
+from .routers import auth, categories, claims, health, items, matches, stats, users
+from .services import item_service, rate_limit
+
+log = logging.getLogger("refind")
+
+
+async def archive_stale_job() -> None:
+    """Daily job (§4.5). Errors are logged, never raised: the next run tries again."""
+    try:
+        count = await item_service.archive_stale()
+        log.info("archive_stale: archived %d item(s)", count)
+    except Exception:
+        log.exception("archive_stale failed")
 
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     settings = get_settings()
     await db.connect(settings.app_uri, settings.mongo_db)
-    # TODO(M4/§4.5): start APScheduler here for item_service.archive_stale() at 03:00.
+    scheduler = None
+    if settings.enable_scheduler:
+        # 03:00 server time, once a day, never two runs at once. Jobs are kept
+        # in memory, so a night the API was down is simply caught up by the
+        # next run (archive_stale takes everything older than 60 days).
+        scheduler = AsyncIOScheduler()
+        scheduler.add_job(archive_stale_job, CronTrigger(hour=3, minute=0), id="archive_stale",
+                          max_instances=1, coalesce=True, misfire_grace_time=3600, replace_existing=True)
+        scheduler.start()
     yield
+    if scheduler is not None:
+        scheduler.shutdown(wait=False)
     rate_limit.close()
     await db.disconnect()
 
@@ -74,6 +98,8 @@ def create_app() -> FastAPI:
     app.include_router(matches.notifications_router)
     app.include_router(claims.router)
     app.include_router(claims.questions_router)
+    app.include_router(users.router)
+    app.include_router(stats.router)
     return app
 
 
