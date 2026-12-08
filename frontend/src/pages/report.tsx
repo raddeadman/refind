@@ -320,7 +320,7 @@ export function ReportPage() {
                   <Input
                     id="heldAt"
                     maxLength={100}
-                    placeholder="e.g. Security office, Building 5"
+                    placeholder="e.g. Security office"
                     value={form.heldAt}
                     onChange={set('heldAt')}
                   />

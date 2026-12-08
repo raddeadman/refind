@@ -26,15 +26,15 @@ async def data(make_user):
     for code in ("wallets", "phones"):
         await Category(code=code, name=code.title()).insert()
     u = await make_user()
-    # October: 2 lost wallets (Library), 1 lost phone (Cafeteria), 3 found wallets (1 returned)
+    # October: 2 lost wallets (Library), 1 lost phone (Building A), 3 found wallets (1 returned)
     await add(u, delay=timedelta(hours=2))
     await add(u, delay=timedelta(days=1, hours=3))
-    await add(u, category="phones", building="Cafeteria", delay=timedelta(days=3))
+    await add(u, category="phones", building="Building A", delay=timedelta(days=3))
     await add(u, type="found", delay=timedelta(hours=1))
     await add(u, type="found", status=ItemStatus.returned, delay=timedelta(days=10))
     await add(u, type="found", status=ItemStatus.matched, delay=timedelta(days=40))
-    # November: 1 lost phone (Cafeteria) on the last day of the range, 1 found phone returned
-    await add(u, category="phones", building="Cafeteria", day=date(2026, 11, 30), delay=timedelta(minutes=5))
+    # November: 1 lost phone (Building A) on the last day of the range, 1 found phone returned
+    await add(u, category="phones", building="Building A", day=date(2026, 11, 30), delay=timedelta(minutes=5))
     await add(u, type="found", category="phones", day=date(2026, 11, 2), status=ItemStatus.returned)
     # Outside the range: ignored everywhere
     await add(u, day=date(2026, 8, 31))
@@ -70,7 +70,7 @@ async def test_report(client, make_user, data):
     assert [(m["month"], m["found"], m["returned"], m["rate"]) for m in rate["byMonth"]] == [
         ("2026-10", 3, 1, 0.3333), ("2026-11", 1, 1, 1.0)]
 
-    assert body["busiestBuildings"] == [{"building": "Cafeteria", "lost": 2}, {"building": "Library", "lost": 2}]
+    assert body["busiestBuildings"] == [{"building": "Building A", "lost": 2}, {"building": "Library", "lost": 2}]
 
     delay = {b["label"]: (b["minDays"], b["maxDays"], b["lost"], b["found"]) for b in body["reportingDelay"]}
     assert delay == {
