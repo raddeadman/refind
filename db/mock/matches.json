@@ -1,444 +1,445 @@
 [
   {
     "_id": {
-      "$oid": "6ae5ff69bbc67cdfa7936952"
+      "$oid": "6b185cbe49f1157c56c8b6f4"
     },
     "lostItemId": {
-      "$oid": "6ae5ff65bbc67cdfa7936868"
+      "$oid": "6b185cbd49f1157c56c8b572"
     },
     "foundItemId": {
-      "$oid": "6ae5ff65bbc67cdfa7936885"
-    },
-    "score": 60,
-    "reasons": [
-      "same category",
-      "same building (Building 3)",
-      "same colour (white)",
-      "dates 7 day(s) apart"
-    ],
-    "status": "confirmed",
-    "createdAt": {
-      "$date": "2026-10-19T13:08:51.274Z"
-    }
-  },
-  {
-    "_id": {
-      "$oid": "6ae5ff69bbc67cdfa7936955"
-    },
-    "lostItemId": {
-      "$oid": "6ae5ff64bbc67cdfa79367d4"
-    },
-    "foundItemId": {
-      "$oid": "6ae5ff64bbc67cdfa79367ed"
-    },
-    "score": 74,
-    "reasons": [
-      "same category",
-      "same building (Building 2)",
-      "same colour (blue)",
-      "dates 2 day(s) apart"
-    ],
-    "status": "confirmed",
-    "createdAt": {
-      "$date": "2026-09-16T15:22:51.274Z"
-    }
-  },
-  {
-    "_id": {
-      "$oid": "6ae5ff69bbc67cdfa7936958"
-    },
-    "lostItemId": {
-      "$oid": "6ae5ff64bbc67cdfa79367e2"
-    },
-    "foundItemId": {
-      "$oid": "6ae5ff68bbc67cdfa793691f"
-    },
-    "score": 74,
-    "reasons": [
-      "same category",
-      "same building (Main Auditorium)",
-      "same colour (white)",
-      "dates 2 day(s) apart"
-    ],
-    "status": "confirmed",
-    "createdAt": {
-      "$date": "2026-09-19T06:30:51.274Z"
-    }
-  },
-  {
-    "_id": {
-      "$oid": "6ae5ff69bbc67cdfa793695a"
-    },
-    "lostItemId": {
-      "$oid": "6ae5ff68bbc67cdfa79368f4"
-    },
-    "foundItemId": {
-      "$oid": "6ae5ff67bbc67cdfa79368ad"
-    },
-    "score": 63,
-    "reasons": [
-      "same category",
-      "same colour (white)",
-      "same brand (Samsung)",
-      "dates 4 day(s) apart"
-    ],
-    "status": "confirmed",
-    "createdAt": {
-      "$date": "2026-10-29T09:20:51.274Z"
-    }
-  },
-  {
-    "_id": {
-      "$oid": "6ae5ff69bbc67cdfa793695c"
-    },
-    "lostItemId": {
-      "$oid": "6ae5ff65bbc67cdfa7936840"
-    },
-    "foundItemId": {
-      "$oid": "6ae5ff64bbc67cdfa7936809"
-    },
-    "score": 68,
-    "reasons": [
-      "same category",
-      "same building (Sports Complex)",
-      "same colour (white)",
-      "dates 4 day(s) apart"
-    ],
-    "status": "confirmed",
-    "createdAt": {
-      "$date": "2026-10-25T06:23:51.274Z"
-    }
-  },
-  {
-    "_id": {
-      "$oid": "6ae5ff69bbc67cdfa793695e"
-    },
-    "lostItemId": {
-      "$oid": "6ae5ff69bbc67cdfa7936934"
-    },
-    "foundItemId": {
-      "$oid": "6ae5ff66bbc67cdfa7936887"
-    },
-    "score": 65,
-    "reasons": [
-      "same category",
-      "same building (Engineering Building)",
-      "same colour (silver)",
-      "dates 5 day(s) apart"
-    ],
-    "status": "confirmed",
-    "createdAt": {
-      "$date": "2026-10-23T00:15:51.274Z"
-    }
-  },
-  {
-    "_id": {
-      "$oid": "6ae5ff69bbc67cdfa7936960"
-    },
-    "lostItemId": {
-      "$oid": "6ae5ff65bbc67cdfa793684c"
-    },
-    "foundItemId": {
-      "$oid": "6ae5ff64bbc67cdfa7936815"
-    },
-    "score": 74,
-    "reasons": [
-      "same category",
-      "same building (Cafeteria)",
-      "same colour (grey)",
-      "dates 2 day(s) apart"
-    ],
-    "status": "suggested",
-    "createdAt": {
-      "$date": "2026-09-22T14:39:51.274Z"
-    }
-  },
-  {
-    "_id": {
-      "$oid": "6ae5ff69bbc67cdfa7936962"
-    },
-    "lostItemId": {
-      "$oid": "6ae5ff65bbc67cdfa793687c"
-    },
-    "foundItemId": {
-      "$oid": "6ae5ff62bbc67cdfa793676b"
-    },
-    "score": 77,
-    "reasons": [
-      "same category",
-      "same building (Main Auditorium)",
-      "same colour (pink)",
-      "dates 1 day(s) apart"
-    ],
-    "status": "suggested",
-    "createdAt": {
-      "$date": "2026-09-13T15:00:51.274Z"
-    }
-  },
-  {
-    "_id": {
-      "$oid": "6ae5ff69bbc67cdfa7936964"
-    },
-    "lostItemId": {
-      "$oid": "6ae5ff63bbc67cdfa7936794"
-    },
-    "foundItemId": {
-      "$oid": "6ae5ff65bbc67cdfa793686b"
-    },
-    "score": 74,
-    "reasons": [
-      "same category",
-      "same building (Cafeteria)",
-      "same colour (red)",
-      "dates 2 day(s) apart"
-    ],
-    "status": "suggested",
-    "createdAt": {
-      "$date": "2026-10-31T14:46:51.274Z"
-    }
-  },
-  {
-    "_id": {
-      "$oid": "6ae5ff69bbc67cdfa7936966"
-    },
-    "lostItemId": {
-      "$oid": "6ae5ff65bbc67cdfa7936852"
-    },
-    "foundItemId": {
-      "$oid": "6ae5ff65bbc67cdfa793686d"
-    },
-    "score": 81,
-    "reasons": [
-      "same category",
-      "same building (Engineering Building)",
-      "same colour (black)",
-      "same brand (Hydro Flask)",
-      "dates 3 day(s) apart"
-    ],
-    "status": "suggested",
-    "createdAt": {
-      "$date": "2026-10-04T02:39:51.274Z"
-    }
-  },
-  {
-    "_id": {
-      "$oid": "6ae5ff69bbc67cdfa7936968"
-    },
-    "lostItemId": {
-      "$oid": "6ae5ff68bbc67cdfa7936916"
-    },
-    "foundItemId": {
-      "$oid": "6ae5ff62bbc67cdfa793676d"
-    },
-    "score": 60,
-    "reasons": [
-      "same category",
-      "same building (Engineering Building)",
-      "same colour (red)",
-      "dates 7 day(s) apart"
-    ],
-    "status": "suggested",
-    "createdAt": {
-      "$date": "2026-09-27T10:27:51.274Z"
-    }
-  },
-  {
-    "_id": {
-      "$oid": "6ae5ff69bbc67cdfa793696a"
-    },
-    "lostItemId": {
-      "$oid": "6ae5ff65bbc67cdfa7936870"
-    },
-    "foundItemId": {
-      "$oid": "6ae5ff65bbc67cdfa7936857"
-    },
-    "score": 87,
-    "reasons": [
-      "same category",
-      "same building (Science Building)",
-      "same colour (pink)",
-      "same brand (Pandora)",
-      "dates 1 day(s) apart"
-    ],
-    "status": "suggested",
-    "createdAt": {
-      "$date": "2026-10-05T19:48:51.274Z"
-    }
-  },
-  {
-    "_id": {
-      "$oid": "6ae5ff69bbc67cdfa793696b"
-    },
-    "lostItemId": {
-      "$oid": "6ae5ff64bbc67cdfa79367c6"
-    },
-    "foundItemId": {
-      "$oid": "6ae5ff64bbc67cdfa79367d9"
-    },
-    "score": 65,
-    "reasons": [
-      "same category",
-      "same building (Sports Complex)",
-      "same colour (brown)",
-      "dates 5 day(s) apart"
-    ],
-    "status": "suggested",
-    "createdAt": {
-      "$date": "2026-10-23T05:04:51.274Z"
-    }
-  },
-  {
-    "_id": {
-      "$oid": "6ae5ff69bbc67cdfa793696c"
-    },
-    "lostItemId": {
-      "$oid": "6ae5ff61bbc67cdfa7936758"
-    },
-    "foundItemId": {
-      "$oid": "6ae5ff5fbbc67cdfa793672d"
-    },
-    "score": 68,
-    "reasons": [
-      "same category",
-      "same building (Building 4)",
-      "same colour (blue)",
-      "dates 4 day(s) apart"
-    ],
-    "status": "suggested",
-    "createdAt": {
-      "$date": "2026-09-30T05:43:51.274Z"
-    }
-  },
-  {
-    "_id": {
-      "$oid": "6ae5ff69bbc67cdfa793696d"
-    },
-    "lostItemId": {
-      "$oid": "6ae5ff66bbc67cdfa793688e"
-    },
-    "foundItemId": {
-      "$oid": "6ae5ff68bbc67cdfa7936901"
-    },
-    "score": 77,
-    "reasons": [
-      "same category",
-      "same building (Main Auditorium)",
-      "same colour (yellow)",
-      "dates 1 day(s) apart"
-    ],
-    "status": "suggested",
-    "createdAt": {
-      "$date": "2026-10-09T02:09:51.274Z"
-    }
-  },
-  {
-    "_id": {
-      "$oid": "6ae5ff69bbc67cdfa793696e"
-    },
-    "lostItemId": {
-      "$oid": "6ae5ff64bbc67cdfa79367d0"
-    },
-    "foundItemId": {
-      "$oid": "6ae5ff63bbc67cdfa79367b5"
-    },
-    "score": 62,
-    "reasons": [
-      "same category",
-      "same building (Building 5)",
-      "same colour (black)",
-      "dates 6 day(s) apart"
-    ],
-    "status": "suggested",
-    "createdAt": {
-      "$date": "2026-10-07T14:11:51.274Z"
-    }
-  },
-  {
-    "_id": {
-      "$oid": "6ae5ff69bbc67cdfa793696f"
-    },
-    "lostItemId": {
-      "$oid": "6ae5ff64bbc67cdfa7936822"
-    },
-    "foundItemId": {
-      "$oid": "6ae5ff67bbc67cdfa79368ab"
-    },
-    "score": 65,
-    "reasons": [
-      "same category",
-      "same building (Main Auditorium)",
-      "same colour (grey)",
-      "dates 5 day(s) apart"
-    ],
-    "status": "dismissed",
-    "createdAt": {
-      "$date": "2026-10-31T07:49:51.274Z"
-    }
-  },
-  {
-    "_id": {
-      "$oid": "6ae5ff69bbc67cdfa7936970"
-    },
-    "lostItemId": {
-      "$oid": "6ae5ff67bbc67cdfa79368cc"
-    },
-    "foundItemId": {
-      "$oid": "6ae5ff64bbc67cdfa7936825"
-    },
-    "score": 68,
-    "reasons": [
-      "same category",
-      "same building (Parking Area)",
-      "same colour (pink)",
-      "dates 4 day(s) apart"
-    ],
-    "status": "dismissed",
-    "createdAt": {
-      "$date": "2026-10-22T11:18:51.274Z"
-    }
-  },
-  {
-    "_id": {
-      "$oid": "6ae5ff69bbc67cdfa7936971"
-    },
-    "lostItemId": {
-      "$oid": "6ae5ff64bbc67cdfa79367e4"
-    },
-    "foundItemId": {
-      "$oid": "6ae5ff65bbc67cdfa793683d"
-    },
-    "score": 80,
-    "reasons": [
-      "same category",
-      "same building (Cafeteria)",
-      "same colour (white)",
-      "dates 0 day(s) apart"
-    ],
-    "status": "dismissed",
-    "createdAt": {
-      "$date": "2026-10-26T01:19:51.274Z"
-    }
-  },
-  {
-    "_id": {
-      "$oid": "6ae5ff69bbc67cdfa7936972"
-    },
-    "lostItemId": {
-      "$oid": "6ae5ff65bbc67cdfa793682a"
-    },
-    "foundItemId": {
-      "$oid": "6ae5ff62bbc67cdfa7936767"
+      "$oid": "6b185cbd49f1157c56c8b57b"
     },
     "score": 71,
     "reasons": [
       "same category",
-      "same building (Cafeteria)",
-      "same colour (silver)",
+      "same building (Student Commons)",
+      "same colour (brown)",
       "dates 3 day(s) apart"
+    ],
+    "status": "confirmed",
+    "createdAt": {
+      "$date": "2026-11-22T01:34:37.986Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b185cbe49f1157c56c8b6f7"
+    },
+    "lostItemId": {
+      "$oid": "6b185cbd49f1157c56c8b650"
+    },
+    "foundItemId": {
+      "$oid": "6b185cbd49f1157c56c8b6af"
+    },
+    "score": 77,
+    "reasons": [
+      "same category",
+      "same building (Building D)",
+      "same colour (black)",
+      "dates 1 day(s) apart"
+    ],
+    "status": "confirmed",
+    "createdAt": {
+      "$date": "2026-10-22T01:34:37.986Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b185cbe49f1157c56c8b6fa"
+    },
+    "lostItemId": {
+      "$oid": "6b185cbd49f1157c56c8b590"
+    },
+    "foundItemId": {
+      "$oid": "6b185cbd49f1157c56c8b541"
+    },
+    "score": 74,
+    "reasons": [
+      "same category",
+      "same building (Library)",
+      "same colour (red)",
+      "dates 2 day(s) apart"
+    ],
+    "status": "confirmed",
+    "createdAt": {
+      "$date": "2026-11-24T10:06:37.986Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b185cbe49f1157c56c8b6fc"
+    },
+    "lostItemId": {
+      "$oid": "6b185cbd49f1157c56c8b578"
+    },
+    "foundItemId": {
+      "$oid": "6b185cbd49f1157c56c8b5f5"
+    },
+    "score": 68,
+    "reasons": [
+      "same category",
+      "same building (Welcome Center)",
+      "same colour (white)",
+      "dates 4 day(s) apart"
+    ],
+    "status": "confirmed",
+    "createdAt": {
+      "$date": "2026-11-30T06:36:37.986Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b185cbe49f1157c56c8b6fe"
+    },
+    "lostItemId": {
+      "$oid": "6b185cbd49f1157c56c8b6b2"
+    },
+    "foundItemId": {
+      "$oid": "6b185cbd49f1157c56c8b5f9"
+    },
+    "score": 77,
+    "reasons": [
+      "same category",
+      "same building (Building E)",
+      "same colour (grey)",
+      "dates 1 day(s) apart"
+    ],
+    "status": "confirmed",
+    "createdAt": {
+      "$date": "2026-12-02T22:19:37.986Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b185cbe49f1157c56c8b700"
+    },
+    "lostItemId": {
+      "$oid": "6b185cbd49f1157c56c8b4f8"
+    },
+    "foundItemId": {
+      "$oid": "6b185cbd49f1157c56c8b53b"
+    },
+    "score": 68,
+    "reasons": [
+      "same category",
+      "same building (Library)",
+      "same colour (red)",
+      "dates 4 day(s) apart"
+    ],
+    "status": "confirmed",
+    "createdAt": {
+      "$date": "2026-12-08T19:38:37.986Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b185cbe49f1157c56c8b702"
+    },
+    "lostItemId": {
+      "$oid": "6b185cbd49f1157c56c8b65c"
+    },
+    "foundItemId": {
+      "$oid": "6b185cbd49f1157c56c8b6db"
+    },
+    "score": 65,
+    "reasons": [
+      "same category",
+      "same building (Building D)",
+      "same colour (pink)",
+      "dates 5 day(s) apart"
+    ],
+    "status": "suggested",
+    "createdAt": {
+      "$date": "2026-11-10T08:31:37.986Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b185cbe49f1157c56c8b704"
+    },
+    "lostItemId": {
+      "$oid": "6b185cbd49f1157c56c8b5e8"
+    },
+    "foundItemId": {
+      "$oid": "6b185cbd49f1157c56c8b5ff"
+    },
+    "score": 72,
+    "reasons": [
+      "same category",
+      "same building (Building C)",
+      "same colour (silver)",
+      "same brand (Nike)",
+      "dates 6 day(s) apart"
+    ],
+    "status": "suggested",
+    "createdAt": {
+      "$date": "2026-10-28T12:32:37.986Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b185cbe49f1157c56c8b706"
+    },
+    "lostItemId": {
+      "$oid": "6b185cbd49f1157c56c8b4a8"
+    },
+    "foundItemId": {
+      "$oid": "6b185cbd49f1157c56c8b4db"
+    },
+    "score": 71,
+    "reasons": [
+      "same category",
+      "same building (Building A)",
+      "same colour (green)",
+      "dates 3 day(s) apart"
+    ],
+    "status": "suggested",
+    "createdAt": {
+      "$date": "2026-12-08T06:28:37.986Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b185cbe49f1157c56c8b708"
+    },
+    "lostItemId": {
+      "$oid": "6b185cbd49f1157c56c8b522"
+    },
+    "foundItemId": {
+      "$oid": "6b185cbd49f1157c56c8b545"
+    },
+    "score": 60,
+    "reasons": [
+      "same category",
+      "same building (Building A)",
+      "same colour (pink)",
+      "dates 7 day(s) apart"
+    ],
+    "status": "suggested",
+    "createdAt": {
+      "$date": "2026-11-03T01:08:37.986Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b185cbe49f1157c56c8b70a"
+    },
+    "lostItemId": {
+      "$oid": "6b185cbd49f1157c56c8b6ca"
+    },
+    "foundItemId": {
+      "$oid": "6b185cbd49f1157c56c8b6e5"
+    },
+    "score": 65,
+    "reasons": [
+      "same category",
+      "same building (Sports Center)",
+      "same colour (grey)",
+      "dates 5 day(s) apart"
+    ],
+    "status": "suggested",
+    "createdAt": {
+      "$date": "2026-11-15T20:09:37.986Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b185cbe49f1157c56c8b70c"
+    },
+    "lostItemId": {
+      "$oid": "6b185cbd49f1157c56c8b6a8"
+    },
+    "foundItemId": {
+      "$oid": "6b185cbd49f1157c56c8b6e1"
+    },
+    "score": 65,
+    "reasons": [
+      "same category",
+      "same building (Sports Center)",
+      "same colour (silver)",
+      "dates 5 day(s) apart"
+    ],
+    "status": "suggested",
+    "createdAt": {
+      "$date": "2026-12-05T07:08:37.986Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b185cbe49f1157c56c8b70d"
+    },
+    "lostItemId": {
+      "$oid": "6b185cbd49f1157c56c8b5d6"
+    },
+    "foundItemId": {
+      "$oid": "6b185cbd49f1157c56c8b697"
+    },
+    "score": 71,
+    "reasons": [
+      "same category",
+      "same building (Student Commons)",
+      "same colour (red)",
+      "dates 3 day(s) apart"
+    ],
+    "status": "suggested",
+    "createdAt": {
+      "$date": "2026-12-02T03:56:37.986Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b185cbe49f1157c56c8b70e"
+    },
+    "lostItemId": {
+      "$oid": "6b185cbd49f1157c56c8b5ca"
+    },
+    "foundItemId": {
+      "$oid": "6b185cbd49f1157c56c8b635"
+    },
+    "score": 68,
+    "reasons": [
+      "same category",
+      "same building (Building A)",
+      "same colour (silver)",
+      "dates 4 day(s) apart"
+    ],
+    "status": "suggested",
+    "createdAt": {
+      "$date": "2026-10-25T11:09:37.986Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b185cbe49f1157c56c8b70f"
+    },
+    "lostItemId": {
+      "$oid": "6b185cbd49f1157c56c8b6e8"
+    },
+    "foundItemId": {
+      "$oid": "6b185cbd49f1157c56c8b653"
+    },
+    "score": 70,
+    "reasons": [
+      "same category",
+      "same building (Student Commons)",
+      "same colour (green)",
+      "same brand (Fossil)",
+      "dates 7 day(s) apart"
+    ],
+    "status": "suggested",
+    "createdAt": {
+      "$date": "2026-11-11T03:35:37.986Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b185cbe49f1157c56c8b710"
+    },
+    "lostItemId": {
+      "$oid": "6b185cbd49f1157c56c8b56a"
+    },
+    "foundItemId": {
+      "$oid": "6b185cbd49f1157c56c8b5db"
+    },
+    "score": 68,
+    "reasons": [
+      "same category",
+      "same building (Student Commons)",
+      "same colour (silver)",
+      "dates 4 day(s) apart"
+    ],
+    "status": "suggested",
+    "createdAt": {
+      "$date": "2026-12-02T22:28:37.986Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b185cbe49f1157c56c8b711"
+    },
+    "lostItemId": {
+      "$oid": "6b185cbd49f1157c56c8b66e"
+    },
+    "foundItemId": {
+      "$oid": "6b185cbd49f1157c56c8b661"
+    },
+    "score": 62,
+    "reasons": [
+      "same category",
+      "same building (Building B)",
+      "same colour (brown)",
+      "dates 6 day(s) apart"
     ],
     "status": "dismissed",
     "createdAt": {
-      "$date": "2026-09-17T06:37:51.274Z"
+      "$date": "2026-12-03T13:26:37.986Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b185cbe49f1157c56c8b712"
+    },
+    "lostItemId": {
+      "$oid": "6b185cbd49f1157c56c8b63e"
+    },
+    "foundItemId": {
+      "$oid": "6b185cbd49f1157c56c8b675"
+    },
+    "score": 75,
+    "reasons": [
+      "same category",
+      "same building (Building B)",
+      "same colour (black)",
+      "same brand (Jansport)",
+      "dates 5 day(s) apart"
+    ],
+    "status": "dismissed",
+    "createdAt": {
+      "$date": "2026-11-01T14:48:37.986Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b185cbe49f1157c56c8b713"
+    },
+    "lostItemId": {
+      "$oid": "6b185cbd49f1157c56c8b60e"
+    },
+    "foundItemId": {
+      "$oid": "6b185cbd49f1157c56c8b5c7"
+    },
+    "score": 65,
+    "reasons": [
+      "same category",
+      "same building (Sports Center)",
+      "same colour (blue)",
+      "dates 5 day(s) apart"
+    ],
+    "status": "dismissed",
+    "createdAt": {
+      "$date": "2026-11-26T09:56:37.986Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b185cbe49f1157c56c8b714"
+    },
+    "lostItemId": {
+      "$oid": "6b185cbd49f1157c56c8b4fc"
+    },
+    "foundItemId": {
+      "$oid": "6b185cbd49f1157c56c8b56d"
+    },
+    "score": 65,
+    "reasons": [
+      "same category",
+      "same building (Building A)",
+      "same colour (pink)",
+      "dates 5 day(s) apart"
+    ],
+    "status": "dismissed",
+    "createdAt": {
+      "$date": "2026-11-26T23:20:37.986Z"
     }
   }
 ]

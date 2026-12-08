@@ -4,8 +4,8 @@ db.items.insertMany([found, lost])
 {
   acknowledged: true,
   insertedIds: {
-    '0': ObjectId('6ae6119f11bcfd8b1c2258ef'),
-    '1': ObjectId('6ae6119f11bcfd8b1c2258f0')
+    '0': ObjectId('6b185d0c26f13745341f158b'),
+    '1': ObjectId('6b185d0c26f13745341f158c')
   }
 }
 
@@ -13,14 +13,14 @@ db.items.insertMany([found, lost])
 db.itemSecrets.insertOne({ itemId, verification: [{ question, answerHash }] })
 {
   acknowledged: true,
-  insertedId: ObjectId('6ae611a011bcfd8b1c2258f1')
+  insertedId: ObjectId('6b185d0d26f13745341f158d')
 }
 
 === C3 matches.updateOne upsert + $setOnInsert - how the matching engine saves a candidate ===
 db.matches.updateOne({ lostItemId, foundItemId }, { $setOnInsert: {...} }, { upsert: true })
 {
   acknowledged: true,
-  insertedId: ObjectId('6ae6119fc3ca258de25a1dc1'),
+  insertedId: ObjectId('6b185d0e04f9e4f704950b91'),
   matchedCount: 0,
   modifiedCount: 0,
   upsertedCount: 1
@@ -40,23 +40,23 @@ db.matches.updateOne({ lostItemId, foundItemId }, { $setOnInsert: {...} }, { ups
 db.claims.insertOne({ itemId, claimantId: DBRef('users', id), matchId, answers, status: 'pending' })
 {
   acknowledged: true,
-  insertedId: ObjectId('6ae611a111bcfd8b1c2258f2')
+  insertedId: ObjectId('6b185d0e26f13745341f158e')
 }
 
 === C5 notifications.insertOne - new_match alert with its dedupeKey ===
 db.notifications.insertOne({ userId, type: 'new_match', dedupeKey: 'new_match:<matchId>:<userId>' })
 {
   acknowledged: true,
-  insertedId: ObjectId('6ae611a111bcfd8b1c2258f3')
+  insertedId: ObjectId('6b185d0e26f13745341f158f')
 }
 
 === C6 the same alert again - rejected by the unique dedupeKey index ===
 db.notifications.insertOne({ ...same dedupeKey })
-Rejected by MongoDB: MongoServerError (code 11000) - E11000 duplicate key error collection: refind.notifications index: dedupeKey_unique dup key: { dedupeKey: "new_match:6ae6119fc3ca258de25a1dc1:6ae5ff59bbc67cdfa7936669" }
+Rejected by MongoDB: MongoServerError (code 11000) - E11000 duplicate key error collection: refind.notifications index: dedupeKey_unique dup key: { dedupeKey: "new_match:6b185d0e04f9e4f704950b91:6b185cbb49f1157c56c8b40b" }
 
 === C7 a second claim by the same user on the same item - rejected by { itemId, claimantId } unique ===
 db.claims.insertOne({ itemId, claimantId: <same user> })
-Rejected by MongoDB: MongoServerError (code 11000) - E11000 duplicate key error collection: refind.claims index: item_claimant_unique dup key: { itemId: ObjectId('6ae6119f11bcfd8b1c2258ef'), claimantId: { $ref: "users", $id: ObjectId('6ae5ff59bbc67cdfa7936669') } }
+Rejected by MongoDB: MongoServerError (code 11000) - E11000 duplicate key error collection: refind.claims index: item_claimant_unique dup key: { itemId: ObjectId('6b185d0c26f13745341f158b'), claimantId: { $ref: "users", $id: ObjectId('6b185cbb49f1157c56c8b40b') } }
 
 === C8 an item in an unknown building - rejected by the $jsonSchema validator ===
 db.items.insertOne({ ..., location: { building: 'Mars' } })
@@ -66,47 +66,65 @@ Rejected by MongoDB: MongoServerError (code 121) - Document failed validation
 db.items.find({ type: 'found', category: 'wallets', status: { $in: ['open','matched'] }, 'location.building': 'Library' }, { title: 1, date: 1, status: 1 }).sort({ date: -1 }).limit(5)
 [
   {
-    _id: ObjectId('6ae6119f11bcfd8b1c2258ef'),
+    _id: ObjectId('6b185d0c26f13745341f158b'),
     title: 'Black wallet',
     location: {
       building: 'Library'
     },
-    date: ISODate('2026-10-30T00:00:00.000Z'),
+    date: ISODate('2026-12-07T00:00:00.000Z'),
+    status: 'open'
+  },
+  {
+    _id: ObjectId('6b185cbd49f1157c56c8b613'),
+    title: 'Yellow purse',
+    location: {
+      building: 'Library'
+    },
+    date: ISODate('2026-11-17T00:00:00.000Z'),
+    status: 'open'
+  },
+  {
+    _id: ObjectId('6b185cbd49f1157c56c8b6c1'),
+    title: 'Silver wallet',
+    location: {
+      building: 'Library'
+    },
+    date: ISODate('2026-11-17T00:00:00.000Z'),
     status: 'open'
   }
 ]
 
 === R2 find on an embedded field + date range - items found in the last 7 days on the ground floor ===
 db.items.find({ type: 'found', 'location.floor': 'Ground floor', date: { $gte: <7 days ago> } }).count()
-5
+7
 
 === R3 $text keyword search - 'black wallet', ranked by text score ===
 db.items.find({ $text: { $search: 'black wallet' } }, { score: { $meta: 'textScore' } }).sort({ score: { $meta: 'textScore' } }).limit(5)
 [
   {
-    _id: ObjectId('6ae5ff64bbc67cdfa79367cb'),
+    _id: ObjectId('6b185cbd49f1157c56c8b64b'),
     title: 'Black wallet',
     score: 8.125
   },
   {
-    _id: ObjectId('6ae6119f11bcfd8b1c2258ef'),
+    _id: ObjectId('6b185d0c26f13745341f158b'),
     title: 'Black wallet',
     score: 8.125
   },
   {
-    _id: ObjectId('6ae6119f11bcfd8b1c2258f0'),
-    title: 'Wallet',
-    score: 5.5
+    _id: ObjectId('6b185cbd49f1157c56c8b56b'),
+    title: 'Black wallet',
+    score: 8.125
   },
   {
-    _id: ObjectId('6ae5ff61bbc67cdfa7936749'),
-    title: 'Black earbuds',
-    score: 4.375
+    _id: ObjectId('6b185cbd49f1157c56c8b616'),
+    title: 'Black wallet',
+    score: 8.125
   },
   {
-    _id: ObjectId('6ae5ff68bbc67cdfa7936931'),
-    title: 'Black MacBook',
-    score: 4.375
+    _id: ObjectId('6b185cbd49f1157c56c8b4ea'),
+    title: 'Black wallet',
+    score: 8.1
   }
 ]
 
@@ -114,46 +132,46 @@ db.items.find({ $text: { $search: 'black wallet' } }, { score: { $meta: 'textSco
 db.claims.find({ status: 'pending' }).sort({ submittedAt: 1 })
 [
   {
-    _id: ObjectId('6ae5ff69bbc67cdfa7936963'),
-    itemId: ObjectId('6ae5ff62bbc67cdfa793676b'),
+    _id: ObjectId('6b185cbe49f1157c56c8b705'),
+    itemId: ObjectId('6b185cbd49f1157c56c8b5ff'),
     status: 'pending',
-    submittedAt: ISODate('2026-09-13T19:46:51.274Z')
+    submittedAt: ISODate('2026-10-29T00:15:37.986Z')
   },
   {
-    _id: ObjectId('6ae5ff69bbc67cdfa7936961'),
-    itemId: ObjectId('6ae5ff64bbc67cdfa7936815'),
+    _id: ObjectId('6b185cbe49f1157c56c8b709'),
+    itemId: ObjectId('6b185cbd49f1157c56c8b545'),
     status: 'pending',
-    submittedAt: ISODate('2026-09-22T17:44:51.274Z')
+    submittedAt: ISODate('2026-11-03T08:27:37.986Z')
   },
   {
-    _id: ObjectId('6ae5ff69bbc67cdfa7936969'),
-    itemId: ObjectId('6ae5ff62bbc67cdfa793676d'),
+    _id: ObjectId('6b185cbe49f1157c56c8b703'),
+    itemId: ObjectId('6b185cbd49f1157c56c8b6db'),
     status: 'pending',
-    submittedAt: ISODate('2026-09-28T01:31:51.274Z')
+    submittedAt: ISODate('2026-11-11T01:41:37.986Z')
   },
   {
-    _id: ObjectId('6ae5ff69bbc67cdfa7936967'),
-    itemId: ObjectId('6ae5ff65bbc67cdfa793686d'),
+    _id: ObjectId('6b185cbe49f1157c56c8b70b'),
+    itemId: ObjectId('6b185cbd49f1157c56c8b6e5'),
     status: 'pending',
-    submittedAt: ISODate('2026-10-04T16:47:51.274Z')
+    submittedAt: ISODate('2026-11-16T13:37:37.986Z')
   },
   {
-    _id: ObjectId('6ae5ff69bbc67cdfa7936973'),
-    itemId: ObjectId('6ae5ff5bbbc67cdfa79366fb'),
+    _id: ObjectId('6b185cbe49f1157c56c8b715'),
+    itemId: ObjectId('6b185cbd49f1157c56c8b49d'),
     status: 'pending',
-    submittedAt: ISODate('2026-10-18T04:47:51.274Z')
+    submittedAt: ISODate('2026-11-25T09:39:37.986Z')
   },
   {
-    _id: ObjectId('6ae5ff69bbc67cdfa7936965'),
-    itemId: ObjectId('6ae5ff65bbc67cdfa793686b'),
+    _id: ObjectId('6b185cbe49f1157c56c8b707'),
+    itemId: ObjectId('6b185cbd49f1157c56c8b4db'),
     status: 'pending',
-    submittedAt: ISODate('2026-10-31T14:46:51.274Z')
+    submittedAt: ISODate('2026-12-08T11:49:37.986Z')
   },
   {
-    _id: ObjectId('6ae611a111bcfd8b1c2258f2'),
-    itemId: ObjectId('6ae6119f11bcfd8b1c2258ef'),
+    _id: ObjectId('6b185d0e26f13745341f158e'),
+    itemId: ObjectId('6b185d0c26f13745341f158b'),
     status: 'pending',
-    submittedAt: ISODate('2026-10-31T16:04:46.196Z')
+    submittedAt: ISODate('2026-12-08T19:39:55.275Z')
   }
 ]
 
@@ -161,7 +179,7 @@ db.claims.find({ status: 'pending' }).sort({ submittedAt: 1 })
 db.claims.aggregate([{ $match: { _id } }, { $lookup: items }, { $lookup: users }, { $project }])
 [
   {
-    _id: ObjectId('6ae611a111bcfd8b1c2258f2'),
+    _id: ObjectId('6b185d0e26f13745341f158e'),
     status: 'pending',
     item: [
       {
@@ -174,7 +192,7 @@ db.claims.aggregate([{ $match: { _id } }, { $lookup: items }, { $lookup: users }
     claimant: [
       {
         name: 'Sara Al Khalifa',
-        email: 'student001@university.edu'
+        email: 'student001@aubh.edu.bh'
       }
     ]
   }
@@ -258,24 +276,24 @@ db.claims.updateOne({ _id: claimId, status: 'pending' }, { $set: { status: 'appr
 
 === U7 a second confirmed match for the same found item - rejected by the partial unique index ===
 db.matches.insertOne({ lostItemId: <another>, foundItemId, status: 'confirmed' }) after confirming the first
-Rejected by MongoDB: MongoServerError (code 11000) - E11000 duplicate key error collection: refind.matches index: found_confirmed_unique dup key: { foundItemId: ObjectId('6ae6119f11bcfd8b1c2258ef') }
+Rejected by MongoDB: MongoServerError (code 11000) - E11000 duplicate key error collection: refind.matches index: found_confirmed_unique dup key: { foundItemId: ObjectId('6b185d0c26f13745341f158b') }
 
 === U8 the item after the updates ===
 db.items.findOne({ _id: foundId }, { status: 1, version: 1, description: 1, statusHistory: 1 })
 {
-  _id: ObjectId('6ae6119f11bcfd8b1c2258ef'),
+  _id: ObjectId('6b185d0c26f13745341f158b'),
   description: 'crud-demo: brown leather wallet',
   status: 'matched',
   version: 3,
   statusHistory: [
     {
       status: 'open',
-      at: ISODate('2026-10-31T16:04:46.196Z'),
-      by: ObjectId('6ae5ff59bbc67cdfa7936665')
+      at: ISODate('2026-12-08T19:39:55.275Z'),
+      by: ObjectId('6b185cbb49f1157c56c8b407')
     },
     {
       status: 'matched',
-      at: ISODate('2026-10-31T16:04:46.196Z'),
+      at: ISODate('2026-12-08T19:39:55.275Z'),
       by: null
     }
   ]

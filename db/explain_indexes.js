@@ -40,7 +40,7 @@ const queries = [
     // 45 days, not 60, because the seed spreads items over the last 50 days.
     filter: { status: visible, date: { $lt: daysAgo(45) } } },
   { name: "Login by email", index: "email_unique", coll: "users",
-    filter: { email: "student001@university.edu" } },
+    filter: { email: "student001@aubh.edu.bh" } },
   { name: "GET /items/{id}/questions", index: "itemId_unique", coll: "itemSecrets",
     filter: { itemId: foundItem } },
   { name: "GET /matches/mine (lost side)", index: "pair_unique", coll: "matches",

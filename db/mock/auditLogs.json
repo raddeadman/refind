@@ -1,1230 +1,1107 @@
 [
   {
     "_id": {
-      "$oid": "6ae5ff6cbbc67cdfa7936ac1"
+      "$oid": "6b185cd949f1157c56c8b863"
     },
     "actorId": null,
     "action": "match.create",
     "targetCollection": "matches",
     "targetId": {
-      "$oid": "6ae5ff69bbc67cdfa7936952"
-    },
-    "changes": {
-      "score": 60
-    },
-    "ip": null,
-    "timestamp": {
-      "$date": "2026-10-19T13:08:51.274Z"
-    }
-  },
-  {
-    "_id": {
-      "$oid": "6ae5ff6cbbc67cdfa7936ac2"
-    },
-    "actorId": {
-      "$oid": "6ae5ff59bbc67cdfa79366ce"
-    },
-    "action": "claim.submit",
-    "targetCollection": "claims",
-    "targetId": {
-      "$oid": "6ae5ff69bbc67cdfa7936953"
-    },
-    "changes": {
-      "itemId": "6ae5ff65bbc67cdfa7936885"
-    },
-    "ip": "10.0.0.1",
-    "timestamp": {
-      "$date": "2026-10-20T00:15:51.274Z"
-    }
-  },
-  {
-    "_id": {
-      "$oid": "6ae5ff6cbbc67cdfa7936ac3"
-    },
-    "actorId": {
-      "$oid": "6ae5ff59bbc67cdfa7936668"
-    },
-    "action": "claim.approve",
-    "targetCollection": "claims",
-    "targetId": {
-      "$oid": "6ae5ff69bbc67cdfa7936953"
-    },
-    "changes": {
-      "status": [
-        "pending",
-        "approved"
-      ],
-      "matchId": "6ae5ff69bbc67cdfa7936952"
-    },
-    "ip": "10.0.0.1",
-    "timestamp": {
-      "$date": "2026-10-20T16:13:51.274Z"
-    }
-  },
-  {
-    "_id": {
-      "$oid": "6ae5ff6cbbc67cdfa7936ac4"
-    },
-    "actorId": {
-      "$oid": "6ae5ff59bbc67cdfa7936668"
-    },
-    "action": "item.status",
-    "targetCollection": "items",
-    "targetId": {
-      "$oid": "6ae5ff65bbc67cdfa7936868"
-    },
-    "changes": {
-      "status": [
-        "matched",
-        "claimed"
-      ]
-    },
-    "ip": "10.0.0.1",
-    "timestamp": {
-      "$date": "2026-10-20T16:13:51.274Z"
-    }
-  },
-  {
-    "_id": {
-      "$oid": "6ae5ff6cbbc67cdfa7936ac5"
-    },
-    "actorId": {
-      "$oid": "6ae5ff59bbc67cdfa7936668"
-    },
-    "action": "item.status",
-    "targetCollection": "items",
-    "targetId": {
-      "$oid": "6ae5ff65bbc67cdfa7936885"
-    },
-    "changes": {
-      "status": [
-        "matched",
-        "claimed"
-      ]
-    },
-    "ip": "10.0.0.1",
-    "timestamp": {
-      "$date": "2026-10-20T16:13:51.274Z"
-    }
-  },
-  {
-    "_id": {
-      "$oid": "6ae5ff6cbbc67cdfa7936ac6"
-    },
-    "actorId": {
-      "$oid": "6ae5ff59bbc67cdfa7936669"
-    },
-    "action": "claim.submit",
-    "targetCollection": "claims",
-    "targetId": {
-      "$oid": "6ae5ff69bbc67cdfa7936954"
-    },
-    "changes": {
-      "itemId": "6ae5ff65bbc67cdfa7936885"
-    },
-    "ip": "10.0.0.1",
-    "timestamp": {
-      "$date": "2026-10-19T20:21:51.274Z"
-    }
-  },
-  {
-    "_id": {
-      "$oid": "6ae5ff6cbbc67cdfa7936ac7"
-    },
-    "actorId": {
-      "$oid": "6ae5ff59bbc67cdfa7936668"
-    },
-    "action": "claim.reject",
-    "targetCollection": "claims",
-    "targetId": {
-      "$oid": "6ae5ff69bbc67cdfa7936954"
-    },
-    "changes": {
-      "status": [
-        "pending",
-        "rejected"
-      ]
-    },
-    "ip": "10.0.0.1",
-    "timestamp": {
-      "$date": "2026-10-20T16:13:51.274Z"
-    }
-  },
-  {
-    "_id": {
-      "$oid": "6ae5ff6cbbc67cdfa7936ac8"
-    },
-    "actorId": {
-      "$oid": "6ae5ff59bbc67cdfa7936668"
-    },
-    "action": "claim.handover",
-    "targetCollection": "claims",
-    "targetId": {
-      "$oid": "6ae5ff69bbc67cdfa7936953"
-    },
-    "changes": {
-      "idChecked": true
-    },
-    "ip": "10.0.0.1",
-    "timestamp": {
-      "$date": "2026-10-22T08:31:51.274Z"
-    }
-  },
-  {
-    "_id": {
-      "$oid": "6ae5ff6cbbc67cdfa7936ac9"
-    },
-    "actorId": null,
-    "action": "match.create",
-    "targetCollection": "matches",
-    "targetId": {
-      "$oid": "6ae5ff69bbc67cdfa7936955"
-    },
-    "changes": {
-      "score": 74
-    },
-    "ip": null,
-    "timestamp": {
-      "$date": "2026-09-16T15:22:51.274Z"
-    }
-  },
-  {
-    "_id": {
-      "$oid": "6ae5ff6cbbc67cdfa7936aca"
-    },
-    "actorId": {
-      "$oid": "6ae5ff59bbc67cdfa793667b"
-    },
-    "action": "claim.submit",
-    "targetCollection": "claims",
-    "targetId": {
-      "$oid": "6ae5ff69bbc67cdfa7936956"
-    },
-    "changes": {
-      "itemId": "6ae5ff64bbc67cdfa79367ed"
-    },
-    "ip": "10.0.0.1",
-    "timestamp": {
-      "$date": "2026-09-17T04:39:51.274Z"
-    }
-  },
-  {
-    "_id": {
-      "$oid": "6ae5ff6cbbc67cdfa7936acb"
-    },
-    "actorId": {
-      "$oid": "6ae5ff59bbc67cdfa7936668"
-    },
-    "action": "claim.approve",
-    "targetCollection": "claims",
-    "targetId": {
-      "$oid": "6ae5ff69bbc67cdfa7936956"
-    },
-    "changes": {
-      "status": [
-        "pending",
-        "approved"
-      ],
-      "matchId": "6ae5ff69bbc67cdfa7936955"
-    },
-    "ip": "10.0.0.1",
-    "timestamp": {
-      "$date": "2026-09-17T09:22:51.274Z"
-    }
-  },
-  {
-    "_id": {
-      "$oid": "6ae5ff6cbbc67cdfa7936acc"
-    },
-    "actorId": {
-      "$oid": "6ae5ff59bbc67cdfa7936668"
-    },
-    "action": "item.status",
-    "targetCollection": "items",
-    "targetId": {
-      "$oid": "6ae5ff64bbc67cdfa79367d4"
-    },
-    "changes": {
-      "status": [
-        "matched",
-        "claimed"
-      ]
-    },
-    "ip": "10.0.0.1",
-    "timestamp": {
-      "$date": "2026-09-17T09:22:51.274Z"
-    }
-  },
-  {
-    "_id": {
-      "$oid": "6ae5ff6cbbc67cdfa7936acd"
-    },
-    "actorId": {
-      "$oid": "6ae5ff59bbc67cdfa7936668"
-    },
-    "action": "item.status",
-    "targetCollection": "items",
-    "targetId": {
-      "$oid": "6ae5ff64bbc67cdfa79367ed"
-    },
-    "changes": {
-      "status": [
-        "matched",
-        "claimed"
-      ]
-    },
-    "ip": "10.0.0.1",
-    "timestamp": {
-      "$date": "2026-09-17T09:22:51.274Z"
-    }
-  },
-  {
-    "_id": {
-      "$oid": "6ae5ff6cbbc67cdfa7936ace"
-    },
-    "actorId": {
-      "$oid": "6ae5ff59bbc67cdfa7936669"
-    },
-    "action": "claim.submit",
-    "targetCollection": "claims",
-    "targetId": {
-      "$oid": "6ae5ff69bbc67cdfa7936957"
-    },
-    "changes": {
-      "itemId": "6ae5ff64bbc67cdfa79367ed"
-    },
-    "ip": "10.0.0.1",
-    "timestamp": {
-      "$date": "2026-09-16T18:18:51.274Z"
-    }
-  },
-  {
-    "_id": {
-      "$oid": "6ae5ff6cbbc67cdfa7936acf"
-    },
-    "actorId": {
-      "$oid": "6ae5ff59bbc67cdfa7936668"
-    },
-    "action": "claim.reject",
-    "targetCollection": "claims",
-    "targetId": {
-      "$oid": "6ae5ff69bbc67cdfa7936957"
-    },
-    "changes": {
-      "status": [
-        "pending",
-        "rejected"
-      ]
-    },
-    "ip": "10.0.0.1",
-    "timestamp": {
-      "$date": "2026-09-17T09:22:51.274Z"
-    }
-  },
-  {
-    "_id": {
-      "$oid": "6ae5ff6cbbc67cdfa7936ad0"
-    },
-    "actorId": {
-      "$oid": "6ae5ff59bbc67cdfa7936668"
-    },
-    "action": "claim.handover",
-    "targetCollection": "claims",
-    "targetId": {
-      "$oid": "6ae5ff69bbc67cdfa7936956"
-    },
-    "changes": {
-      "idChecked": true
-    },
-    "ip": "10.0.0.1",
-    "timestamp": {
-      "$date": "2026-09-17T19:43:51.274Z"
-    }
-  },
-  {
-    "_id": {
-      "$oid": "6ae5ff6cbbc67cdfa7936ad1"
-    },
-    "actorId": null,
-    "action": "match.create",
-    "targetCollection": "matches",
-    "targetId": {
-      "$oid": "6ae5ff69bbc67cdfa7936958"
-    },
-    "changes": {
-      "score": 74
-    },
-    "ip": null,
-    "timestamp": {
-      "$date": "2026-09-19T06:30:51.274Z"
-    }
-  },
-  {
-    "_id": {
-      "$oid": "6ae5ff6cbbc67cdfa7936ad2"
-    },
-    "actorId": {
-      "$oid": "6ae5ff59bbc67cdfa79366e1"
-    },
-    "action": "claim.submit",
-    "targetCollection": "claims",
-    "targetId": {
-      "$oid": "6ae5ff69bbc67cdfa7936959"
-    },
-    "changes": {
-      "itemId": "6ae5ff68bbc67cdfa793691f"
-    },
-    "ip": "10.0.0.1",
-    "timestamp": {
-      "$date": "2026-09-19T18:05:51.274Z"
-    }
-  },
-  {
-    "_id": {
-      "$oid": "6ae5ff6cbbc67cdfa7936ad3"
-    },
-    "actorId": {
-      "$oid": "6ae5ff59bbc67cdfa7936666"
-    },
-    "action": "claim.approve",
-    "targetCollection": "claims",
-    "targetId": {
-      "$oid": "6ae5ff69bbc67cdfa7936959"
-    },
-    "changes": {
-      "status": [
-        "pending",
-        "approved"
-      ],
-      "matchId": "6ae5ff69bbc67cdfa7936958"
-    },
-    "ip": "10.0.0.1",
-    "timestamp": {
-      "$date": "2026-09-20T08:54:51.274Z"
-    }
-  },
-  {
-    "_id": {
-      "$oid": "6ae5ff6cbbc67cdfa7936ad4"
-    },
-    "actorId": {
-      "$oid": "6ae5ff59bbc67cdfa7936666"
-    },
-    "action": "item.status",
-    "targetCollection": "items",
-    "targetId": {
-      "$oid": "6ae5ff64bbc67cdfa79367e2"
-    },
-    "changes": {
-      "status": [
-        "matched",
-        "claimed"
-      ]
-    },
-    "ip": "10.0.0.1",
-    "timestamp": {
-      "$date": "2026-09-20T08:54:51.274Z"
-    }
-  },
-  {
-    "_id": {
-      "$oid": "6ae5ff6cbbc67cdfa7936ad5"
-    },
-    "actorId": {
-      "$oid": "6ae5ff59bbc67cdfa7936666"
-    },
-    "action": "item.status",
-    "targetCollection": "items",
-    "targetId": {
-      "$oid": "6ae5ff68bbc67cdfa793691f"
-    },
-    "changes": {
-      "status": [
-        "matched",
-        "claimed"
-      ]
-    },
-    "ip": "10.0.0.1",
-    "timestamp": {
-      "$date": "2026-09-20T08:54:51.274Z"
-    }
-  },
-  {
-    "_id": {
-      "$oid": "6ae5ff6cbbc67cdfa7936ad6"
-    },
-    "actorId": {
-      "$oid": "6ae5ff59bbc67cdfa7936666"
-    },
-    "action": "claim.handover",
-    "targetCollection": "claims",
-    "targetId": {
-      "$oid": "6ae5ff69bbc67cdfa7936959"
-    },
-    "changes": {
-      "idChecked": true
-    },
-    "ip": "10.0.0.1",
-    "timestamp": {
-      "$date": "2026-09-20T22:38:51.274Z"
-    }
-  },
-  {
-    "_id": {
-      "$oid": "6ae5ff6cbbc67cdfa7936ad7"
-    },
-    "actorId": null,
-    "action": "match.create",
-    "targetCollection": "matches",
-    "targetId": {
-      "$oid": "6ae5ff69bbc67cdfa793695a"
-    },
-    "changes": {
-      "score": 63
-    },
-    "ip": null,
-    "timestamp": {
-      "$date": "2026-10-29T09:20:51.274Z"
-    }
-  },
-  {
-    "_id": {
-      "$oid": "6ae5ff6cbbc67cdfa7936ad8"
-    },
-    "actorId": {
-      "$oid": "6ae5ff59bbc67cdfa79366d3"
-    },
-    "action": "claim.submit",
-    "targetCollection": "claims",
-    "targetId": {
-      "$oid": "6ae5ff69bbc67cdfa793695b"
-    },
-    "changes": {
-      "itemId": "6ae5ff67bbc67cdfa79368ad"
-    },
-    "ip": "10.0.0.1",
-    "timestamp": {
-      "$date": "2026-10-29T19:50:51.274Z"
-    }
-  },
-  {
-    "_id": {
-      "$oid": "6ae5ff6cbbc67cdfa7936ad9"
-    },
-    "actorId": {
-      "$oid": "6ae5ff59bbc67cdfa7936666"
-    },
-    "action": "claim.approve",
-    "targetCollection": "claims",
-    "targetId": {
-      "$oid": "6ae5ff69bbc67cdfa793695b"
-    },
-    "changes": {
-      "status": [
-        "pending",
-        "approved"
-      ],
-      "matchId": "6ae5ff69bbc67cdfa793695a"
-    },
-    "ip": "10.0.0.1",
-    "timestamp": {
-      "$date": "2026-10-30T17:55:51.274Z"
-    }
-  },
-  {
-    "_id": {
-      "$oid": "6ae5ff6cbbc67cdfa7936ada"
-    },
-    "actorId": {
-      "$oid": "6ae5ff59bbc67cdfa7936666"
-    },
-    "action": "item.status",
-    "targetCollection": "items",
-    "targetId": {
-      "$oid": "6ae5ff68bbc67cdfa79368f4"
-    },
-    "changes": {
-      "status": [
-        "matched",
-        "claimed"
-      ]
-    },
-    "ip": "10.0.0.1",
-    "timestamp": {
-      "$date": "2026-10-30T17:55:51.274Z"
-    }
-  },
-  {
-    "_id": {
-      "$oid": "6ae5ff6cbbc67cdfa7936adb"
-    },
-    "actorId": {
-      "$oid": "6ae5ff59bbc67cdfa7936666"
-    },
-    "action": "item.status",
-    "targetCollection": "items",
-    "targetId": {
-      "$oid": "6ae5ff67bbc67cdfa79368ad"
-    },
-    "changes": {
-      "status": [
-        "matched",
-        "claimed"
-      ]
-    },
-    "ip": "10.0.0.1",
-    "timestamp": {
-      "$date": "2026-10-30T17:55:51.274Z"
-    }
-  },
-  {
-    "_id": {
-      "$oid": "6ae5ff6cbbc67cdfa7936adc"
-    },
-    "actorId": null,
-    "action": "match.create",
-    "targetCollection": "matches",
-    "targetId": {
-      "$oid": "6ae5ff69bbc67cdfa793695c"
-    },
-    "changes": {
-      "score": 68
-    },
-    "ip": null,
-    "timestamp": {
-      "$date": "2026-10-25T06:23:51.274Z"
-    }
-  },
-  {
-    "_id": {
-      "$oid": "6ae5ff6cbbc67cdfa7936add"
-    },
-    "actorId": {
-      "$oid": "6ae5ff59bbc67cdfa79366a7"
-    },
-    "action": "claim.submit",
-    "targetCollection": "claims",
-    "targetId": {
-      "$oid": "6ae5ff69bbc67cdfa793695d"
-    },
-    "changes": {
-      "itemId": "6ae5ff64bbc67cdfa7936809"
-    },
-    "ip": "10.0.0.1",
-    "timestamp": {
-      "$date": "2026-10-25T13:04:51.274Z"
-    }
-  },
-  {
-    "_id": {
-      "$oid": "6ae5ff6cbbc67cdfa7936ade"
-    },
-    "actorId": {
-      "$oid": "6ae5ff59bbc67cdfa7936666"
-    },
-    "action": "claim.approve",
-    "targetCollection": "claims",
-    "targetId": {
-      "$oid": "6ae5ff69bbc67cdfa793695d"
-    },
-    "changes": {
-      "status": [
-        "pending",
-        "approved"
-      ],
-      "matchId": "6ae5ff69bbc67cdfa793695c"
-    },
-    "ip": "10.0.0.1",
-    "timestamp": {
-      "$date": "2026-10-26T06:50:51.274Z"
-    }
-  },
-  {
-    "_id": {
-      "$oid": "6ae5ff6cbbc67cdfa7936adf"
-    },
-    "actorId": {
-      "$oid": "6ae5ff59bbc67cdfa7936666"
-    },
-    "action": "item.status",
-    "targetCollection": "items",
-    "targetId": {
-      "$oid": "6ae5ff65bbc67cdfa7936840"
-    },
-    "changes": {
-      "status": [
-        "matched",
-        "claimed"
-      ]
-    },
-    "ip": "10.0.0.1",
-    "timestamp": {
-      "$date": "2026-10-26T06:50:51.274Z"
-    }
-  },
-  {
-    "_id": {
-      "$oid": "6ae5ff6cbbc67cdfa7936ae0"
-    },
-    "actorId": {
-      "$oid": "6ae5ff59bbc67cdfa7936666"
-    },
-    "action": "item.status",
-    "targetCollection": "items",
-    "targetId": {
-      "$oid": "6ae5ff64bbc67cdfa7936809"
-    },
-    "changes": {
-      "status": [
-        "matched",
-        "claimed"
-      ]
-    },
-    "ip": "10.0.0.1",
-    "timestamp": {
-      "$date": "2026-10-26T06:50:51.274Z"
-    }
-  },
-  {
-    "_id": {
-      "$oid": "6ae5ff6cbbc67cdfa7936ae1"
-    },
-    "actorId": null,
-    "action": "match.create",
-    "targetCollection": "matches",
-    "targetId": {
-      "$oid": "6ae5ff69bbc67cdfa793695e"
-    },
-    "changes": {
-      "score": 65
-    },
-    "ip": null,
-    "timestamp": {
-      "$date": "2026-10-23T00:15:51.274Z"
-    }
-  },
-  {
-    "_id": {
-      "$oid": "6ae5ff6cbbc67cdfa7936ae2"
-    },
-    "actorId": {
-      "$oid": "6ae5ff59bbc67cdfa7936689"
-    },
-    "action": "claim.submit",
-    "targetCollection": "claims",
-    "targetId": {
-      "$oid": "6ae5ff69bbc67cdfa793695f"
-    },
-    "changes": {
-      "itemId": "6ae5ff66bbc67cdfa7936887"
-    },
-    "ip": "10.0.0.1",
-    "timestamp": {
-      "$date": "2026-10-23T21:59:51.274Z"
-    }
-  },
-  {
-    "_id": {
-      "$oid": "6ae5ff6cbbc67cdfa7936ae3"
-    },
-    "actorId": {
-      "$oid": "6ae5ff59bbc67cdfa7936667"
-    },
-    "action": "claim.approve",
-    "targetCollection": "claims",
-    "targetId": {
-      "$oid": "6ae5ff69bbc67cdfa793695f"
-    },
-    "changes": {
-      "status": [
-        "pending",
-        "approved"
-      ],
-      "matchId": "6ae5ff69bbc67cdfa793695e"
-    },
-    "ip": "10.0.0.1",
-    "timestamp": {
-      "$date": "2026-10-24T03:45:51.274Z"
-    }
-  },
-  {
-    "_id": {
-      "$oid": "6ae5ff6cbbc67cdfa7936ae4"
-    },
-    "actorId": {
-      "$oid": "6ae5ff59bbc67cdfa7936667"
-    },
-    "action": "item.status",
-    "targetCollection": "items",
-    "targetId": {
-      "$oid": "6ae5ff69bbc67cdfa7936934"
-    },
-    "changes": {
-      "status": [
-        "matched",
-        "claimed"
-      ]
-    },
-    "ip": "10.0.0.1",
-    "timestamp": {
-      "$date": "2026-10-24T03:45:51.274Z"
-    }
-  },
-  {
-    "_id": {
-      "$oid": "6ae5ff6cbbc67cdfa7936ae5"
-    },
-    "actorId": {
-      "$oid": "6ae5ff59bbc67cdfa7936667"
-    },
-    "action": "item.status",
-    "targetCollection": "items",
-    "targetId": {
-      "$oid": "6ae5ff66bbc67cdfa7936887"
-    },
-    "changes": {
-      "status": [
-        "matched",
-        "claimed"
-      ]
-    },
-    "ip": "10.0.0.1",
-    "timestamp": {
-      "$date": "2026-10-24T03:45:51.274Z"
-    }
-  },
-  {
-    "_id": {
-      "$oid": "6ae5ff6cbbc67cdfa7936ae6"
-    },
-    "actorId": null,
-    "action": "match.create",
-    "targetCollection": "matches",
-    "targetId": {
-      "$oid": "6ae5ff69bbc67cdfa7936960"
-    },
-    "changes": {
-      "score": 74
-    },
-    "ip": null,
-    "timestamp": {
-      "$date": "2026-09-22T14:39:51.274Z"
-    }
-  },
-  {
-    "_id": {
-      "$oid": "6ae5ff6cbbc67cdfa7936ae7"
-    },
-    "actorId": {
-      "$oid": "6ae5ff59bbc67cdfa79366ac"
-    },
-    "action": "claim.submit",
-    "targetCollection": "claims",
-    "targetId": {
-      "$oid": "6ae5ff69bbc67cdfa7936961"
-    },
-    "changes": {
-      "itemId": "6ae5ff64bbc67cdfa7936815"
-    },
-    "ip": "10.0.0.1",
-    "timestamp": {
-      "$date": "2026-09-22T17:44:51.274Z"
-    }
-  },
-  {
-    "_id": {
-      "$oid": "6ae5ff6cbbc67cdfa7936ae8"
-    },
-    "actorId": null,
-    "action": "match.create",
-    "targetCollection": "matches",
-    "targetId": {
-      "$oid": "6ae5ff69bbc67cdfa7936962"
-    },
-    "changes": {
-      "score": 77
-    },
-    "ip": null,
-    "timestamp": {
-      "$date": "2026-09-13T15:00:51.274Z"
-    }
-  },
-  {
-    "_id": {
-      "$oid": "6ae5ff6cbbc67cdfa7936ae9"
-    },
-    "actorId": {
-      "$oid": "6ae5ff59bbc67cdfa79366df"
-    },
-    "action": "claim.submit",
-    "targetCollection": "claims",
-    "targetId": {
-      "$oid": "6ae5ff69bbc67cdfa7936963"
-    },
-    "changes": {
-      "itemId": "6ae5ff62bbc67cdfa793676b"
-    },
-    "ip": "10.0.0.1",
-    "timestamp": {
-      "$date": "2026-09-13T19:46:51.274Z"
-    }
-  },
-  {
-    "_id": {
-      "$oid": "6ae5ff6cbbc67cdfa7936aea"
-    },
-    "actorId": null,
-    "action": "match.create",
-    "targetCollection": "matches",
-    "targetId": {
-      "$oid": "6ae5ff69bbc67cdfa7936964"
-    },
-    "changes": {
-      "score": 74
-    },
-    "ip": null,
-    "timestamp": {
-      "$date": "2026-10-31T14:46:51.274Z"
-    }
-  },
-  {
-    "_id": {
-      "$oid": "6ae5ff6cbbc67cdfa7936aeb"
-    },
-    "actorId": {
-      "$oid": "6ae5ff59bbc67cdfa79366b8"
-    },
-    "action": "claim.submit",
-    "targetCollection": "claims",
-    "targetId": {
-      "$oid": "6ae5ff69bbc67cdfa7936965"
-    },
-    "changes": {
-      "itemId": "6ae5ff65bbc67cdfa793686b"
-    },
-    "ip": "10.0.0.1",
-    "timestamp": {
-      "$date": "2026-10-31T14:46:51.274Z"
-    }
-  },
-  {
-    "_id": {
-      "$oid": "6ae5ff6cbbc67cdfa7936aec"
-    },
-    "actorId": null,
-    "action": "match.create",
-    "targetCollection": "matches",
-    "targetId": {
-      "$oid": "6ae5ff69bbc67cdfa7936966"
-    },
-    "changes": {
-      "score": 81
-    },
-    "ip": null,
-    "timestamp": {
-      "$date": "2026-10-04T02:39:51.274Z"
-    }
-  },
-  {
-    "_id": {
-      "$oid": "6ae5ff6cbbc67cdfa7936aed"
-    },
-    "actorId": {
-      "$oid": "6ae5ff59bbc67cdfa79366d1"
-    },
-    "action": "claim.submit",
-    "targetCollection": "claims",
-    "targetId": {
-      "$oid": "6ae5ff69bbc67cdfa7936967"
-    },
-    "changes": {
-      "itemId": "6ae5ff65bbc67cdfa793686d"
-    },
-    "ip": "10.0.0.1",
-    "timestamp": {
-      "$date": "2026-10-04T16:47:51.274Z"
-    }
-  },
-  {
-    "_id": {
-      "$oid": "6ae5ff6cbbc67cdfa7936aee"
-    },
-    "actorId": null,
-    "action": "match.create",
-    "targetCollection": "matches",
-    "targetId": {
-      "$oid": "6ae5ff69bbc67cdfa7936968"
-    },
-    "changes": {
-      "score": 60
-    },
-    "ip": null,
-    "timestamp": {
-      "$date": "2026-09-27T10:27:51.274Z"
-    }
-  },
-  {
-    "_id": {
-      "$oid": "6ae5ff6cbbc67cdfa7936aef"
-    },
-    "actorId": {
-      "$oid": "6ae5ff59bbc67cdfa79366b9"
-    },
-    "action": "claim.submit",
-    "targetCollection": "claims",
-    "targetId": {
-      "$oid": "6ae5ff69bbc67cdfa7936969"
-    },
-    "changes": {
-      "itemId": "6ae5ff62bbc67cdfa793676d"
-    },
-    "ip": "10.0.0.1",
-    "timestamp": {
-      "$date": "2026-09-28T01:31:51.274Z"
-    }
-  },
-  {
-    "_id": {
-      "$oid": "6ae5ff6cbbc67cdfa7936af0"
-    },
-    "actorId": null,
-    "action": "match.create",
-    "targetCollection": "matches",
-    "targetId": {
-      "$oid": "6ae5ff69bbc67cdfa793696a"
-    },
-    "changes": {
-      "score": 87
-    },
-    "ip": null,
-    "timestamp": {
-      "$date": "2026-10-05T19:48:51.274Z"
-    }
-  },
-  {
-    "_id": {
-      "$oid": "6ae5ff6cbbc67cdfa7936af1"
-    },
-    "actorId": null,
-    "action": "match.create",
-    "targetCollection": "matches",
-    "targetId": {
-      "$oid": "6ae5ff69bbc67cdfa793696b"
-    },
-    "changes": {
-      "score": 65
-    },
-    "ip": null,
-    "timestamp": {
-      "$date": "2026-10-23T05:04:51.274Z"
-    }
-  },
-  {
-    "_id": {
-      "$oid": "6ae5ff6cbbc67cdfa7936af2"
-    },
-    "actorId": null,
-    "action": "match.create",
-    "targetCollection": "matches",
-    "targetId": {
-      "$oid": "6ae5ff69bbc67cdfa793696c"
-    },
-    "changes": {
-      "score": 68
-    },
-    "ip": null,
-    "timestamp": {
-      "$date": "2026-09-30T05:43:51.274Z"
-    }
-  },
-  {
-    "_id": {
-      "$oid": "6ae5ff6cbbc67cdfa7936af3"
-    },
-    "actorId": null,
-    "action": "match.create",
-    "targetCollection": "matches",
-    "targetId": {
-      "$oid": "6ae5ff69bbc67cdfa793696d"
-    },
-    "changes": {
-      "score": 77
-    },
-    "ip": null,
-    "timestamp": {
-      "$date": "2026-10-09T02:09:51.274Z"
-    }
-  },
-  {
-    "_id": {
-      "$oid": "6ae5ff6cbbc67cdfa7936af4"
-    },
-    "actorId": null,
-    "action": "match.create",
-    "targetCollection": "matches",
-    "targetId": {
-      "$oid": "6ae5ff69bbc67cdfa793696e"
-    },
-    "changes": {
-      "score": 62
-    },
-    "ip": null,
-    "timestamp": {
-      "$date": "2026-10-07T14:11:51.274Z"
-    }
-  },
-  {
-    "_id": {
-      "$oid": "6ae5ff6cbbc67cdfa7936af5"
-    },
-    "actorId": null,
-    "action": "match.create",
-    "targetCollection": "matches",
-    "targetId": {
-      "$oid": "6ae5ff69bbc67cdfa793696f"
-    },
-    "changes": {
-      "score": 65
-    },
-    "ip": null,
-    "timestamp": {
-      "$date": "2026-10-31T07:49:51.274Z"
-    }
-  },
-  {
-    "_id": {
-      "$oid": "6ae5ff6cbbc67cdfa7936af6"
-    },
-    "actorId": {
-      "$oid": "6ae5ff59bbc67cdfa79366cd"
-    },
-    "action": "match.dismiss",
-    "targetCollection": "matches",
-    "targetId": {
-      "$oid": "6ae5ff69bbc67cdfa793696f"
-    },
-    "changes": {
-      "status": [
-        "suggested",
-        "dismissed"
-      ]
-    },
-    "ip": "10.0.0.1",
-    "timestamp": {
-      "$date": "2026-10-31T11:23:51.274Z"
-    }
-  },
-  {
-    "_id": {
-      "$oid": "6ae5ff6cbbc67cdfa7936af7"
-    },
-    "actorId": null,
-    "action": "match.create",
-    "targetCollection": "matches",
-    "targetId": {
-      "$oid": "6ae5ff69bbc67cdfa7936970"
-    },
-    "changes": {
-      "score": 68
-    },
-    "ip": null,
-    "timestamp": {
-      "$date": "2026-10-22T11:18:51.274Z"
-    }
-  },
-  {
-    "_id": {
-      "$oid": "6ae5ff6cbbc67cdfa7936af8"
-    },
-    "actorId": {
-      "$oid": "6ae5ff59bbc67cdfa793667d"
-    },
-    "action": "match.dismiss",
-    "targetCollection": "matches",
-    "targetId": {
-      "$oid": "6ae5ff69bbc67cdfa7936970"
-    },
-    "changes": {
-      "status": [
-        "suggested",
-        "dismissed"
-      ]
-    },
-    "ip": "10.0.0.1",
-    "timestamp": {
-      "$date": "2026-10-23T14:30:51.274Z"
-    }
-  },
-  {
-    "_id": {
-      "$oid": "6ae5ff6cbbc67cdfa7936af9"
-    },
-    "actorId": null,
-    "action": "match.create",
-    "targetCollection": "matches",
-    "targetId": {
-      "$oid": "6ae5ff69bbc67cdfa7936971"
-    },
-    "changes": {
-      "score": 80
-    },
-    "ip": null,
-    "timestamp": {
-      "$date": "2026-10-26T01:19:51.274Z"
-    }
-  },
-  {
-    "_id": {
-      "$oid": "6ae5ff6cbbc67cdfa7936afa"
-    },
-    "actorId": {
-      "$oid": "6ae5ff59bbc67cdfa7936677"
-    },
-    "action": "match.dismiss",
-    "targetCollection": "matches",
-    "targetId": {
-      "$oid": "6ae5ff69bbc67cdfa7936971"
-    },
-    "changes": {
-      "status": [
-        "suggested",
-        "dismissed"
-      ]
-    },
-    "ip": "10.0.0.1",
-    "timestamp": {
-      "$date": "2026-10-27T16:25:51.274Z"
-    }
-  },
-  {
-    "_id": {
-      "$oid": "6ae5ff6cbbc67cdfa7936afb"
-    },
-    "actorId": null,
-    "action": "match.create",
-    "targetCollection": "matches",
-    "targetId": {
-      "$oid": "6ae5ff69bbc67cdfa7936972"
+      "$oid": "6b185cbe49f1157c56c8b6f4"
     },
     "changes": {
       "score": 71
     },
     "ip": null,
     "timestamp": {
-      "$date": "2026-09-17T06:37:51.274Z"
+      "$date": "2026-11-22T01:34:37.986Z"
     }
   },
   {
     "_id": {
-      "$oid": "6ae5ff6cbbc67cdfa7936afc"
+      "$oid": "6b185cd949f1157c56c8b864"
     },
     "actorId": {
-      "$oid": "6ae5ff59bbc67cdfa79366b4"
+      "$oid": "6b185cbb49f1157c56c8b47b"
+    },
+    "action": "claim.submit",
+    "targetCollection": "claims",
+    "targetId": {
+      "$oid": "6b185cbe49f1157c56c8b6f5"
+    },
+    "changes": {
+      "itemId": "6b185cbd49f1157c56c8b57b"
+    },
+    "ip": "10.0.0.1",
+    "timestamp": {
+      "$date": "2026-11-22T15:50:37.986Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b185cd949f1157c56c8b865"
+    },
+    "actorId": {
+      "$oid": "6b185cbb49f1157c56c8b40a"
+    },
+    "action": "claim.approve",
+    "targetCollection": "claims",
+    "targetId": {
+      "$oid": "6b185cbe49f1157c56c8b6f5"
+    },
+    "changes": {
+      "status": [
+        "pending",
+        "approved"
+      ],
+      "matchId": "6b185cbe49f1157c56c8b6f4"
+    },
+    "ip": "10.0.0.1",
+    "timestamp": {
+      "$date": "2026-11-22T23:38:37.986Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b185cd949f1157c56c8b866"
+    },
+    "actorId": {
+      "$oid": "6b185cbb49f1157c56c8b40a"
+    },
+    "action": "item.status",
+    "targetCollection": "items",
+    "targetId": {
+      "$oid": "6b185cbd49f1157c56c8b572"
+    },
+    "changes": {
+      "status": [
+        "matched",
+        "claimed"
+      ]
+    },
+    "ip": "10.0.0.1",
+    "timestamp": {
+      "$date": "2026-11-22T23:38:37.986Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b185cd949f1157c56c8b867"
+    },
+    "actorId": {
+      "$oid": "6b185cbb49f1157c56c8b40a"
+    },
+    "action": "item.status",
+    "targetCollection": "items",
+    "targetId": {
+      "$oid": "6b185cbd49f1157c56c8b57b"
+    },
+    "changes": {
+      "status": [
+        "matched",
+        "claimed"
+      ]
+    },
+    "ip": "10.0.0.1",
+    "timestamp": {
+      "$date": "2026-11-22T23:38:37.986Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b185cd949f1157c56c8b868"
+    },
+    "actorId": {
+      "$oid": "6b185cbb49f1157c56c8b40b"
+    },
+    "action": "claim.submit",
+    "targetCollection": "claims",
+    "targetId": {
+      "$oid": "6b185cbe49f1157c56c8b6f6"
+    },
+    "changes": {
+      "itemId": "6b185cbd49f1157c56c8b57b"
+    },
+    "ip": "10.0.0.1",
+    "timestamp": {
+      "$date": "2026-11-22T09:25:37.986Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b185cd949f1157c56c8b869"
+    },
+    "actorId": {
+      "$oid": "6b185cbb49f1157c56c8b40a"
+    },
+    "action": "claim.reject",
+    "targetCollection": "claims",
+    "targetId": {
+      "$oid": "6b185cbe49f1157c56c8b6f6"
+    },
+    "changes": {
+      "status": [
+        "pending",
+        "rejected"
+      ]
+    },
+    "ip": "10.0.0.1",
+    "timestamp": {
+      "$date": "2026-11-22T23:38:37.986Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b185cd949f1157c56c8b86a"
+    },
+    "actorId": {
+      "$oid": "6b185cbb49f1157c56c8b40a"
+    },
+    "action": "claim.handover",
+    "targetCollection": "claims",
+    "targetId": {
+      "$oid": "6b185cbe49f1157c56c8b6f5"
+    },
+    "changes": {
+      "idChecked": true
+    },
+    "ip": "10.0.0.1",
+    "timestamp": {
+      "$date": "2026-11-23T06:08:37.986Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b185cd949f1157c56c8b86b"
+    },
+    "actorId": null,
+    "action": "match.create",
+    "targetCollection": "matches",
+    "targetId": {
+      "$oid": "6b185cbe49f1157c56c8b6f7"
+    },
+    "changes": {
+      "score": 77
+    },
+    "ip": null,
+    "timestamp": {
+      "$date": "2026-10-22T01:34:37.986Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b185cd949f1157c56c8b86c"
+    },
+    "actorId": {
+      "$oid": "6b185cbb49f1157c56c8b481"
+    },
+    "action": "claim.submit",
+    "targetCollection": "claims",
+    "targetId": {
+      "$oid": "6b185cbe49f1157c56c8b6f8"
+    },
+    "changes": {
+      "itemId": "6b185cbd49f1157c56c8b6af"
+    },
+    "ip": "10.0.0.1",
+    "timestamp": {
+      "$date": "2026-10-22T07:17:37.986Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b185cd949f1157c56c8b86d"
+    },
+    "actorId": {
+      "$oid": "6b185cbb49f1157c56c8b40a"
+    },
+    "action": "claim.approve",
+    "targetCollection": "claims",
+    "targetId": {
+      "$oid": "6b185cbe49f1157c56c8b6f8"
+    },
+    "changes": {
+      "status": [
+        "pending",
+        "approved"
+      ],
+      "matchId": "6b185cbe49f1157c56c8b6f7"
+    },
+    "ip": "10.0.0.1",
+    "timestamp": {
+      "$date": "2026-10-23T06:25:37.986Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b185cd949f1157c56c8b86e"
+    },
+    "actorId": {
+      "$oid": "6b185cbb49f1157c56c8b40a"
+    },
+    "action": "item.status",
+    "targetCollection": "items",
+    "targetId": {
+      "$oid": "6b185cbd49f1157c56c8b650"
+    },
+    "changes": {
+      "status": [
+        "matched",
+        "claimed"
+      ]
+    },
+    "ip": "10.0.0.1",
+    "timestamp": {
+      "$date": "2026-10-23T06:25:37.986Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b185cd949f1157c56c8b86f"
+    },
+    "actorId": {
+      "$oid": "6b185cbb49f1157c56c8b40a"
+    },
+    "action": "item.status",
+    "targetCollection": "items",
+    "targetId": {
+      "$oid": "6b185cbd49f1157c56c8b6af"
+    },
+    "changes": {
+      "status": [
+        "matched",
+        "claimed"
+      ]
+    },
+    "ip": "10.0.0.1",
+    "timestamp": {
+      "$date": "2026-10-23T06:25:37.986Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b185cd949f1157c56c8b870"
+    },
+    "actorId": {
+      "$oid": "6b185cbb49f1157c56c8b40b"
+    },
+    "action": "claim.submit",
+    "targetCollection": "claims",
+    "targetId": {
+      "$oid": "6b185cbe49f1157c56c8b6f9"
+    },
+    "changes": {
+      "itemId": "6b185cbd49f1157c56c8b6af"
+    },
+    "ip": "10.0.0.1",
+    "timestamp": {
+      "$date": "2026-10-22T03:16:37.986Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b185cd949f1157c56c8b871"
+    },
+    "actorId": {
+      "$oid": "6b185cbb49f1157c56c8b40a"
+    },
+    "action": "claim.reject",
+    "targetCollection": "claims",
+    "targetId": {
+      "$oid": "6b185cbe49f1157c56c8b6f9"
+    },
+    "changes": {
+      "status": [
+        "pending",
+        "rejected"
+      ]
+    },
+    "ip": "10.0.0.1",
+    "timestamp": {
+      "$date": "2026-10-23T06:25:37.986Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b185cd949f1157c56c8b872"
+    },
+    "actorId": {
+      "$oid": "6b185cbb49f1157c56c8b40a"
+    },
+    "action": "claim.handover",
+    "targetCollection": "claims",
+    "targetId": {
+      "$oid": "6b185cbe49f1157c56c8b6f8"
+    },
+    "changes": {
+      "idChecked": true
+    },
+    "ip": "10.0.0.1",
+    "timestamp": {
+      "$date": "2026-10-23T13:34:37.986Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b185cd949f1157c56c8b873"
+    },
+    "actorId": null,
+    "action": "match.create",
+    "targetCollection": "matches",
+    "targetId": {
+      "$oid": "6b185cbe49f1157c56c8b6fa"
+    },
+    "changes": {
+      "score": 74
+    },
+    "ip": null,
+    "timestamp": {
+      "$date": "2026-11-24T10:06:37.986Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b185cd949f1157c56c8b874"
+    },
+    "actorId": {
+      "$oid": "6b185cbb49f1157c56c8b490"
+    },
+    "action": "claim.submit",
+    "targetCollection": "claims",
+    "targetId": {
+      "$oid": "6b185cbe49f1157c56c8b6fb"
+    },
+    "changes": {
+      "itemId": "6b185cbd49f1157c56c8b541"
+    },
+    "ip": "10.0.0.1",
+    "timestamp": {
+      "$date": "2026-11-25T03:32:37.986Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b185cd949f1157c56c8b875"
+    },
+    "actorId": {
+      "$oid": "6b185cbb49f1157c56c8b409"
+    },
+    "action": "claim.approve",
+    "targetCollection": "claims",
+    "targetId": {
+      "$oid": "6b185cbe49f1157c56c8b6fb"
+    },
+    "changes": {
+      "status": [
+        "pending",
+        "approved"
+      ],
+      "matchId": "6b185cbe49f1157c56c8b6fa"
+    },
+    "ip": "10.0.0.1",
+    "timestamp": {
+      "$date": "2026-11-25T10:29:37.986Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b185cd949f1157c56c8b876"
+    },
+    "actorId": {
+      "$oid": "6b185cbb49f1157c56c8b409"
+    },
+    "action": "item.status",
+    "targetCollection": "items",
+    "targetId": {
+      "$oid": "6b185cbd49f1157c56c8b590"
+    },
+    "changes": {
+      "status": [
+        "matched",
+        "claimed"
+      ]
+    },
+    "ip": "10.0.0.1",
+    "timestamp": {
+      "$date": "2026-11-25T10:29:37.986Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b185cd949f1157c56c8b877"
+    },
+    "actorId": {
+      "$oid": "6b185cbb49f1157c56c8b409"
+    },
+    "action": "item.status",
+    "targetCollection": "items",
+    "targetId": {
+      "$oid": "6b185cbd49f1157c56c8b541"
+    },
+    "changes": {
+      "status": [
+        "matched",
+        "claimed"
+      ]
+    },
+    "ip": "10.0.0.1",
+    "timestamp": {
+      "$date": "2026-11-25T10:29:37.986Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b185cd949f1157c56c8b878"
+    },
+    "actorId": {
+      "$oid": "6b185cbb49f1157c56c8b409"
+    },
+    "action": "claim.handover",
+    "targetCollection": "claims",
+    "targetId": {
+      "$oid": "6b185cbe49f1157c56c8b6fb"
+    },
+    "changes": {
+      "idChecked": true
+    },
+    "ip": "10.0.0.1",
+    "timestamp": {
+      "$date": "2026-11-26T02:16:37.986Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b185cd949f1157c56c8b879"
+    },
+    "actorId": null,
+    "action": "match.create",
+    "targetCollection": "matches",
+    "targetId": {
+      "$oid": "6b185cbe49f1157c56c8b6fc"
+    },
+    "changes": {
+      "score": 68
+    },
+    "ip": null,
+    "timestamp": {
+      "$date": "2026-11-30T06:36:37.986Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b185cd949f1157c56c8b87a"
+    },
+    "actorId": {
+      "$oid": "6b185cbb49f1157c56c8b457"
+    },
+    "action": "claim.submit",
+    "targetCollection": "claims",
+    "targetId": {
+      "$oid": "6b185cbe49f1157c56c8b6fd"
+    },
+    "changes": {
+      "itemId": "6b185cbd49f1157c56c8b5f5"
+    },
+    "ip": "10.0.0.1",
+    "timestamp": {
+      "$date": "2026-12-01T04:46:37.986Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b185cd949f1157c56c8b87b"
+    },
+    "actorId": {
+      "$oid": "6b185cbb49f1157c56c8b408"
+    },
+    "action": "claim.approve",
+    "targetCollection": "claims",
+    "targetId": {
+      "$oid": "6b185cbe49f1157c56c8b6fd"
+    },
+    "changes": {
+      "status": [
+        "pending",
+        "approved"
+      ],
+      "matchId": "6b185cbe49f1157c56c8b6fc"
+    },
+    "ip": "10.0.0.1",
+    "timestamp": {
+      "$date": "2026-12-02T04:23:37.986Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b185cd949f1157c56c8b87c"
+    },
+    "actorId": {
+      "$oid": "6b185cbb49f1157c56c8b408"
+    },
+    "action": "item.status",
+    "targetCollection": "items",
+    "targetId": {
+      "$oid": "6b185cbd49f1157c56c8b578"
+    },
+    "changes": {
+      "status": [
+        "matched",
+        "claimed"
+      ]
+    },
+    "ip": "10.0.0.1",
+    "timestamp": {
+      "$date": "2026-12-02T04:23:37.986Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b185cd949f1157c56c8b87d"
+    },
+    "actorId": {
+      "$oid": "6b185cbb49f1157c56c8b408"
+    },
+    "action": "item.status",
+    "targetCollection": "items",
+    "targetId": {
+      "$oid": "6b185cbd49f1157c56c8b5f5"
+    },
+    "changes": {
+      "status": [
+        "matched",
+        "claimed"
+      ]
+    },
+    "ip": "10.0.0.1",
+    "timestamp": {
+      "$date": "2026-12-02T04:23:37.986Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b185cd949f1157c56c8b87e"
+    },
+    "actorId": null,
+    "action": "match.create",
+    "targetCollection": "matches",
+    "targetId": {
+      "$oid": "6b185cbe49f1157c56c8b6fe"
+    },
+    "changes": {
+      "score": 77
+    },
+    "ip": null,
+    "timestamp": {
+      "$date": "2026-12-02T22:19:37.986Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b185cd949f1157c56c8b87f"
+    },
+    "actorId": {
+      "$oid": "6b185cbb49f1157c56c8b496"
+    },
+    "action": "claim.submit",
+    "targetCollection": "claims",
+    "targetId": {
+      "$oid": "6b185cbe49f1157c56c8b6ff"
+    },
+    "changes": {
+      "itemId": "6b185cbd49f1157c56c8b5f9"
+    },
+    "ip": "10.0.0.1",
+    "timestamp": {
+      "$date": "2026-12-03T20:17:37.986Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b185cd949f1157c56c8b880"
+    },
+    "actorId": {
+      "$oid": "6b185cbb49f1157c56c8b408"
+    },
+    "action": "claim.approve",
+    "targetCollection": "claims",
+    "targetId": {
+      "$oid": "6b185cbe49f1157c56c8b6ff"
+    },
+    "changes": {
+      "status": [
+        "pending",
+        "approved"
+      ],
+      "matchId": "6b185cbe49f1157c56c8b6fe"
+    },
+    "ip": "10.0.0.1",
+    "timestamp": {
+      "$date": "2026-12-04T17:01:37.986Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b185cd949f1157c56c8b881"
+    },
+    "actorId": {
+      "$oid": "6b185cbb49f1157c56c8b408"
+    },
+    "action": "item.status",
+    "targetCollection": "items",
+    "targetId": {
+      "$oid": "6b185cbd49f1157c56c8b6b2"
+    },
+    "changes": {
+      "status": [
+        "matched",
+        "claimed"
+      ]
+    },
+    "ip": "10.0.0.1",
+    "timestamp": {
+      "$date": "2026-12-04T17:01:37.986Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b185cd949f1157c56c8b882"
+    },
+    "actorId": {
+      "$oid": "6b185cbb49f1157c56c8b408"
+    },
+    "action": "item.status",
+    "targetCollection": "items",
+    "targetId": {
+      "$oid": "6b185cbd49f1157c56c8b5f9"
+    },
+    "changes": {
+      "status": [
+        "matched",
+        "claimed"
+      ]
+    },
+    "ip": "10.0.0.1",
+    "timestamp": {
+      "$date": "2026-12-04T17:01:37.986Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b185cd949f1157c56c8b883"
+    },
+    "actorId": null,
+    "action": "match.create",
+    "targetCollection": "matches",
+    "targetId": {
+      "$oid": "6b185cbe49f1157c56c8b700"
+    },
+    "changes": {
+      "score": 68
+    },
+    "ip": null,
+    "timestamp": {
+      "$date": "2026-12-08T19:38:37.986Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b185cd949f1157c56c8b884"
+    },
+    "actorId": {
+      "$oid": "6b185cbb49f1157c56c8b41b"
+    },
+    "action": "claim.submit",
+    "targetCollection": "claims",
+    "targetId": {
+      "$oid": "6b185cbe49f1157c56c8b701"
+    },
+    "changes": {
+      "itemId": "6b185cbd49f1157c56c8b53b"
+    },
+    "ip": "10.0.0.1",
+    "timestamp": {
+      "$date": "2026-12-08T19:38:37.986Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b185cd949f1157c56c8b885"
+    },
+    "actorId": {
+      "$oid": "6b185cbb49f1157c56c8b408"
+    },
+    "action": "claim.approve",
+    "targetCollection": "claims",
+    "targetId": {
+      "$oid": "6b185cbe49f1157c56c8b701"
+    },
+    "changes": {
+      "status": [
+        "pending",
+        "approved"
+      ],
+      "matchId": "6b185cbe49f1157c56c8b700"
+    },
+    "ip": "10.0.0.1",
+    "timestamp": {
+      "$date": "2026-12-08T19:38:37.986Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b185cd949f1157c56c8b886"
+    },
+    "actorId": {
+      "$oid": "6b185cbb49f1157c56c8b408"
+    },
+    "action": "item.status",
+    "targetCollection": "items",
+    "targetId": {
+      "$oid": "6b185cbd49f1157c56c8b4f8"
+    },
+    "changes": {
+      "status": [
+        "matched",
+        "claimed"
+      ]
+    },
+    "ip": "10.0.0.1",
+    "timestamp": {
+      "$date": "2026-12-08T19:38:37.986Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b185cd949f1157c56c8b887"
+    },
+    "actorId": {
+      "$oid": "6b185cbb49f1157c56c8b408"
+    },
+    "action": "item.status",
+    "targetCollection": "items",
+    "targetId": {
+      "$oid": "6b185cbd49f1157c56c8b53b"
+    },
+    "changes": {
+      "status": [
+        "matched",
+        "claimed"
+      ]
+    },
+    "ip": "10.0.0.1",
+    "timestamp": {
+      "$date": "2026-12-08T19:38:37.986Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b185cd949f1157c56c8b888"
+    },
+    "actorId": null,
+    "action": "match.create",
+    "targetCollection": "matches",
+    "targetId": {
+      "$oid": "6b185cbe49f1157c56c8b702"
+    },
+    "changes": {
+      "score": 65
+    },
+    "ip": null,
+    "timestamp": {
+      "$date": "2026-11-10T08:31:37.986Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b185cd949f1157c56c8b889"
+    },
+    "actorId": {
+      "$oid": "6b185cbb49f1157c56c8b48b"
+    },
+    "action": "claim.submit",
+    "targetCollection": "claims",
+    "targetId": {
+      "$oid": "6b185cbe49f1157c56c8b703"
+    },
+    "changes": {
+      "itemId": "6b185cbd49f1157c56c8b6db"
+    },
+    "ip": "10.0.0.1",
+    "timestamp": {
+      "$date": "2026-11-11T01:41:37.986Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b185cd949f1157c56c8b88a"
+    },
+    "actorId": null,
+    "action": "match.create",
+    "targetCollection": "matches",
+    "targetId": {
+      "$oid": "6b185cbe49f1157c56c8b704"
+    },
+    "changes": {
+      "score": 72
+    },
+    "ip": null,
+    "timestamp": {
+      "$date": "2026-10-28T12:32:37.986Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b185cd949f1157c56c8b88b"
+    },
+    "actorId": {
+      "$oid": "6b185cbb49f1157c56c8b419"
+    },
+    "action": "claim.submit",
+    "targetCollection": "claims",
+    "targetId": {
+      "$oid": "6b185cbe49f1157c56c8b705"
+    },
+    "changes": {
+      "itemId": "6b185cbd49f1157c56c8b5ff"
+    },
+    "ip": "10.0.0.1",
+    "timestamp": {
+      "$date": "2026-10-29T00:15:37.986Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b185cd949f1157c56c8b88c"
+    },
+    "actorId": null,
+    "action": "match.create",
+    "targetCollection": "matches",
+    "targetId": {
+      "$oid": "6b185cbe49f1157c56c8b706"
+    },
+    "changes": {
+      "score": 71
+    },
+    "ip": null,
+    "timestamp": {
+      "$date": "2026-12-08T06:28:37.986Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b185cd949f1157c56c8b88d"
+    },
+    "actorId": {
+      "$oid": "6b185cbb49f1157c56c8b48b"
+    },
+    "action": "claim.submit",
+    "targetCollection": "claims",
+    "targetId": {
+      "$oid": "6b185cbe49f1157c56c8b707"
+    },
+    "changes": {
+      "itemId": "6b185cbd49f1157c56c8b4db"
+    },
+    "ip": "10.0.0.1",
+    "timestamp": {
+      "$date": "2026-12-08T11:49:37.986Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b185cd949f1157c56c8b88e"
+    },
+    "actorId": null,
+    "action": "match.create",
+    "targetCollection": "matches",
+    "targetId": {
+      "$oid": "6b185cbe49f1157c56c8b708"
+    },
+    "changes": {
+      "score": 60
+    },
+    "ip": null,
+    "timestamp": {
+      "$date": "2026-11-03T01:08:37.986Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b185cd949f1157c56c8b88f"
+    },
+    "actorId": {
+      "$oid": "6b185cbb49f1157c56c8b46f"
+    },
+    "action": "claim.submit",
+    "targetCollection": "claims",
+    "targetId": {
+      "$oid": "6b185cbe49f1157c56c8b709"
+    },
+    "changes": {
+      "itemId": "6b185cbd49f1157c56c8b545"
+    },
+    "ip": "10.0.0.1",
+    "timestamp": {
+      "$date": "2026-11-03T08:27:37.986Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b185cd949f1157c56c8b890"
+    },
+    "actorId": null,
+    "action": "match.create",
+    "targetCollection": "matches",
+    "targetId": {
+      "$oid": "6b185cbe49f1157c56c8b70a"
+    },
+    "changes": {
+      "score": 65
+    },
+    "ip": null,
+    "timestamp": {
+      "$date": "2026-11-15T20:09:37.986Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b185cd949f1157c56c8b891"
+    },
+    "actorId": {
+      "$oid": "6b185cbb49f1157c56c8b44f"
+    },
+    "action": "claim.submit",
+    "targetCollection": "claims",
+    "targetId": {
+      "$oid": "6b185cbe49f1157c56c8b70b"
+    },
+    "changes": {
+      "itemId": "6b185cbd49f1157c56c8b6e5"
+    },
+    "ip": "10.0.0.1",
+    "timestamp": {
+      "$date": "2026-11-16T13:37:37.986Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b185cd949f1157c56c8b892"
+    },
+    "actorId": null,
+    "action": "match.create",
+    "targetCollection": "matches",
+    "targetId": {
+      "$oid": "6b185cbe49f1157c56c8b70c"
+    },
+    "changes": {
+      "score": 65
+    },
+    "ip": null,
+    "timestamp": {
+      "$date": "2026-12-05T07:08:37.986Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b185cd949f1157c56c8b893"
+    },
+    "actorId": null,
+    "action": "match.create",
+    "targetCollection": "matches",
+    "targetId": {
+      "$oid": "6b185cbe49f1157c56c8b70d"
+    },
+    "changes": {
+      "score": 71
+    },
+    "ip": null,
+    "timestamp": {
+      "$date": "2026-12-02T03:56:37.986Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b185cd949f1157c56c8b894"
+    },
+    "actorId": null,
+    "action": "match.create",
+    "targetCollection": "matches",
+    "targetId": {
+      "$oid": "6b185cbe49f1157c56c8b70e"
+    },
+    "changes": {
+      "score": 68
+    },
+    "ip": null,
+    "timestamp": {
+      "$date": "2026-10-25T11:09:37.986Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b185cd949f1157c56c8b895"
+    },
+    "actorId": null,
+    "action": "match.create",
+    "targetCollection": "matches",
+    "targetId": {
+      "$oid": "6b185cbe49f1157c56c8b70f"
+    },
+    "changes": {
+      "score": 70
+    },
+    "ip": null,
+    "timestamp": {
+      "$date": "2026-11-11T03:35:37.986Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b185cd949f1157c56c8b896"
+    },
+    "actorId": null,
+    "action": "match.create",
+    "targetCollection": "matches",
+    "targetId": {
+      "$oid": "6b185cbe49f1157c56c8b710"
+    },
+    "changes": {
+      "score": 68
+    },
+    "ip": null,
+    "timestamp": {
+      "$date": "2026-12-02T22:28:37.986Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b185cd949f1157c56c8b897"
+    },
+    "actorId": null,
+    "action": "match.create",
+    "targetCollection": "matches",
+    "targetId": {
+      "$oid": "6b185cbe49f1157c56c8b711"
+    },
+    "changes": {
+      "score": 62
+    },
+    "ip": null,
+    "timestamp": {
+      "$date": "2026-12-03T13:26:37.986Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b185cd949f1157c56c8b898"
+    },
+    "actorId": {
+      "$oid": "6b185cbb49f1157c56c8b429"
     },
     "action": "match.dismiss",
     "targetCollection": "matches",
     "targetId": {
-      "$oid": "6ae5ff69bbc67cdfa7936972"
+      "$oid": "6b185cbe49f1157c56c8b711"
     },
     "changes": {
       "status": [
@@ -1234,98 +1111,221 @@
     },
     "ip": "10.0.0.1",
     "timestamp": {
-      "$date": "2026-09-17T17:47:51.274Z"
+      "$date": "2026-12-03T17:00:37.986Z"
     }
   },
   {
     "_id": {
-      "$oid": "6ae5ff6cbbc67cdfa7936afd"
+      "$oid": "6b185cd949f1157c56c8b899"
+    },
+    "actorId": null,
+    "action": "match.create",
+    "targetCollection": "matches",
+    "targetId": {
+      "$oid": "6b185cbe49f1157c56c8b712"
+    },
+    "changes": {
+      "score": 75
+    },
+    "ip": null,
+    "timestamp": {
+      "$date": "2026-11-01T14:48:37.986Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b185cd949f1157c56c8b89a"
     },
     "actorId": {
-      "$oid": "6ae5ff59bbc67cdfa79366b9"
+      "$oid": "6b185cbb49f1157c56c8b439"
+    },
+    "action": "match.dismiss",
+    "targetCollection": "matches",
+    "targetId": {
+      "$oid": "6b185cbe49f1157c56c8b712"
+    },
+    "changes": {
+      "status": [
+        "suggested",
+        "dismissed"
+      ]
+    },
+    "ip": "10.0.0.1",
+    "timestamp": {
+      "$date": "2026-11-02T18:00:37.986Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b185cd949f1157c56c8b89b"
+    },
+    "actorId": null,
+    "action": "match.create",
+    "targetCollection": "matches",
+    "targetId": {
+      "$oid": "6b185cbe49f1157c56c8b713"
+    },
+    "changes": {
+      "score": 65
+    },
+    "ip": null,
+    "timestamp": {
+      "$date": "2026-11-26T09:56:37.986Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b185cd949f1157c56c8b89c"
+    },
+    "actorId": {
+      "$oid": "6b185cbb49f1157c56c8b418"
+    },
+    "action": "match.dismiss",
+    "targetCollection": "matches",
+    "targetId": {
+      "$oid": "6b185cbe49f1157c56c8b713"
+    },
+    "changes": {
+      "status": [
+        "suggested",
+        "dismissed"
+      ]
+    },
+    "ip": "10.0.0.1",
+    "timestamp": {
+      "$date": "2026-11-28T01:02:37.986Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b185cd949f1157c56c8b89d"
+    },
+    "actorId": null,
+    "action": "match.create",
+    "targetCollection": "matches",
+    "targetId": {
+      "$oid": "6b185cbe49f1157c56c8b714"
+    },
+    "changes": {
+      "score": 65
+    },
+    "ip": null,
+    "timestamp": {
+      "$date": "2026-11-26T23:20:37.986Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b185cd949f1157c56c8b89e"
+    },
+    "actorId": {
+      "$oid": "6b185cbb49f1157c56c8b40d"
+    },
+    "action": "match.dismiss",
+    "targetCollection": "matches",
+    "targetId": {
+      "$oid": "6b185cbe49f1157c56c8b714"
+    },
+    "changes": {
+      "status": [
+        "suggested",
+        "dismissed"
+      ]
+    },
+    "ip": "10.0.0.1",
+    "timestamp": {
+      "$date": "2026-11-27T10:30:37.986Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b185cd949f1157c56c8b89f"
+    },
+    "actorId": {
+      "$oid": "6b185cbb49f1157c56c8b45b"
     },
     "action": "claim.submit",
     "targetCollection": "claims",
     "targetId": {
-      "$oid": "6ae5ff69bbc67cdfa7936973"
+      "$oid": "6b185cbe49f1157c56c8b715"
     },
     "changes": {
-      "itemId": "6ae5ff5bbbc67cdfa79366fb"
+      "itemId": "6b185cbd49f1157c56c8b49d"
     },
     "ip": "10.0.0.1",
     "timestamp": {
-      "$date": "2026-10-18T04:47:51.274Z"
+      "$date": "2026-11-25T09:39:37.986Z"
     }
   },
   {
     "_id": {
-      "$oid": "6ae5ff6cbbc67cdfa7936afe"
+      "$oid": "6b185cd949f1157c56c8b8a0"
     },
     "actorId": {
-      "$oid": "6ae5ff59bbc67cdfa79366ac"
+      "$oid": "6b185cbb49f1157c56c8b44e"
     },
     "action": "claim.submit",
     "targetCollection": "claims",
     "targetId": {
-      "$oid": "6ae5ff69bbc67cdfa7936974"
+      "$oid": "6b185cbe49f1157c56c8b716"
     },
     "changes": {
-      "itemId": "6ae5ff5bbbc67cdfa79366fd"
+      "itemId": "6b185cbd49f1157c56c8b49f"
     },
     "ip": "10.0.0.1",
     "timestamp": {
-      "$date": "2026-09-24T06:05:51.274Z"
+      "$date": "2026-10-28T20:35:37.986Z"
     }
   },
   {
     "_id": {
-      "$oid": "6ae5ff6cbbc67cdfa7936aff"
+      "$oid": "6b185cd949f1157c56c8b8a1"
     },
     "actorId": null,
     "action": "claim.lock",
     "targetCollection": "claims",
     "targetId": {
-      "$oid": "6ae5ff69bbc67cdfa7936974"
+      "$oid": "6b185cbe49f1157c56c8b716"
     },
     "changes": {
       "failedAttempts": 3
     },
     "ip": null,
     "timestamp": {
-      "$date": "2026-09-24T06:39:51.274Z"
+      "$date": "2026-10-28T21:09:37.986Z"
     }
   },
   {
     "_id": {
-      "$oid": "6ae5ff6cbbc67cdfa7936b00"
+      "$oid": "6b185cd949f1157c56c8b8a2"
     },
     "actorId": {
-      "$oid": "6ae5ff59bbc67cdfa79366cf"
+      "$oid": "6b185cbb49f1157c56c8b471"
     },
     "action": "claim.submit",
     "targetCollection": "claims",
     "targetId": {
-      "$oid": "6ae5ff69bbc67cdfa7936975"
+      "$oid": "6b185cbe49f1157c56c8b717"
     },
     "changes": {
-      "itemId": "6ae5ff5bbbc67cdfa79366ff"
+      "itemId": "6b185cbd49f1157c56c8b4a1"
     },
     "ip": "10.0.0.1",
     "timestamp": {
-      "$date": "2026-09-17T15:15:51.274Z"
+      "$date": "2026-10-25T20:07:37.986Z"
     }
   },
   {
     "_id": {
-      "$oid": "6ae5ff6cbbc67cdfa7936b01"
+      "$oid": "6b185cd949f1157c56c8b8a3"
     },
     "actorId": {
-      "$oid": "6ae5ff59bbc67cdfa79366cf"
+      "$oid": "6b185cbb49f1157c56c8b471"
     },
     "action": "claim.withdraw",
     "targetCollection": "claims",
     "targetId": {
-      "$oid": "6ae5ff69bbc67cdfa7936975"
+      "$oid": "6b185cbe49f1157c56c8b717"
     },
     "changes": {
       "status": [
@@ -1335,20 +1335,20 @@
     },
     "ip": "10.0.0.1",
     "timestamp": {
-      "$date": "2026-09-17T23:44:51.274Z"
+      "$date": "2026-10-26T04:36:37.986Z"
     }
   },
   {
     "_id": {
-      "$oid": "6ae5ff6cbbc67cdfa7936b02"
+      "$oid": "6b185cd949f1157c56c8b8a4"
     },
     "actorId": {
-      "$oid": "6ae5ff59bbc67cdfa793669f"
+      "$oid": "6b185cbb49f1157c56c8b441"
     },
     "action": "user.verify_email",
     "targetCollection": "users",
     "targetId": {
-      "$oid": "6ae5ff59bbc67cdfa793669f"
+      "$oid": "6b185cbb49f1157c56c8b441"
     },
     "changes": {
       "status": [
@@ -1358,20 +1358,20 @@
     },
     "ip": "10.0.0.1",
     "timestamp": {
-      "$date": "2026-10-31T14:46:49.437Z"
+      "$date": "2026-12-08T19:38:35.189Z"
     }
   },
   {
     "_id": {
-      "$oid": "6ae5ff6cbbc67cdfa7936b03"
+      "$oid": "6b185cd949f1157c56c8b8a5"
     },
     "actorId": {
-      "$oid": "6ae5ff59bbc67cdfa79366f9"
+      "$oid": "6b185cbb49f1157c56c8b49b"
     },
     "action": "user.verify_email",
     "targetCollection": "users",
     "targetId": {
-      "$oid": "6ae5ff59bbc67cdfa79366f9"
+      "$oid": "6b185cbb49f1157c56c8b49b"
     },
     "changes": {
       "status": [
@@ -1381,20 +1381,20 @@
     },
     "ip": "10.0.0.1",
     "timestamp": {
-      "$date": "2026-10-31T14:46:49.441Z"
+      "$date": "2026-12-08T19:38:35.193Z"
     }
   },
   {
     "_id": {
-      "$oid": "6ae5ff6cbbc67cdfa7936b04"
+      "$oid": "6b185cd949f1157c56c8b8a6"
     },
     "actorId": {
-      "$oid": "6ae5ff59bbc67cdfa79366ec"
+      "$oid": "6b185cbb49f1157c56c8b48e"
     },
     "action": "user.verify_email",
     "targetCollection": "users",
     "targetId": {
-      "$oid": "6ae5ff59bbc67cdfa79366ec"
+      "$oid": "6b185cbb49f1157c56c8b48e"
     },
     "changes": {
       "status": [
@@ -1404,20 +1404,20 @@
     },
     "ip": "10.0.0.1",
     "timestamp": {
-      "$date": "2026-10-31T14:46:49.441Z"
+      "$date": "2026-12-08T19:38:35.192Z"
     }
   },
   {
     "_id": {
-      "$oid": "6ae5ff6cbbc67cdfa7936b05"
+      "$oid": "6b185cd949f1157c56c8b8a7"
     },
     "actorId": {
-      "$oid": "6ae5ff59bbc67cdfa79366a8"
+      "$oid": "6b185cbb49f1157c56c8b44a"
     },
     "action": "user.verify_email",
     "targetCollection": "users",
     "targetId": {
-      "$oid": "6ae5ff59bbc67cdfa79366a8"
+      "$oid": "6b185cbb49f1157c56c8b44a"
     },
     "changes": {
       "status": [
@@ -1427,20 +1427,20 @@
     },
     "ip": "10.0.0.1",
     "timestamp": {
-      "$date": "2026-10-31T14:46:49.438Z"
+      "$date": "2026-12-08T19:38:35.189Z"
     }
   },
   {
     "_id": {
-      "$oid": "6ae5ff6cbbc67cdfa7936b06"
+      "$oid": "6b185cd949f1157c56c8b8a8"
     },
     "actorId": {
-      "$oid": "6ae5ff59bbc67cdfa7936674"
+      "$oid": "6b185cbb49f1157c56c8b416"
     },
     "action": "user.verify_email",
     "targetCollection": "users",
     "targetId": {
-      "$oid": "6ae5ff59bbc67cdfa7936674"
+      "$oid": "6b185cbb49f1157c56c8b416"
     },
     "changes": {
       "status": [
@@ -1450,7 +1450,7 @@
     },
     "ip": "10.0.0.1",
     "timestamp": {
-      "$date": "2026-10-31T14:46:49.436Z"
+      "$date": "2026-12-08T19:38:35.187Z"
     }
   }
 ]
