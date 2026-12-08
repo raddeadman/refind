@@ -97,7 +97,7 @@ async def test_resaving_creates_no_new_match_or_alert(client, make_user):
     [
         {"category": "phones"},  # different category
         {"date": day(9)},  # more than 7 days apart
-        {"location": {"building": "Cafeteria"}, "attributes": {}, "approxTime": None},  # too little in common
+        {"location": {"building": "Building A"}, "attributes": {}, "approxTime": None},  # too little in common
     ],
 )
 async def test_no_match_when_not_alike(client, make_user, change):

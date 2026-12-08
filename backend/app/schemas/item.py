@@ -52,7 +52,7 @@ class _ItemFields(StrictModel):
     location: LocationIn
     date: Date = Field(description="Day the item was lost or found (YYYY-MM-DD).")
     approxTime: str | None = Field(default=None, pattern=APPROX_TIME_PATTERN, examples=["14:30"])
-    heldAt: str | None = Field(default=None, max_length=100, examples=["Security office, Building 5"])
+    heldAt: str | None = Field(default=None, max_length=100, examples=["Security office"])
 
 
 class ItemCreate(_ItemFields):

@@ -170,7 +170,7 @@ def make_item(item_type: ItemType, reporter: User, now: datetime) -> Item:
         approxTime=happened.strftime("%H:%M") if has_time else None,
         timeSubmitted=submitted,
         reporterId=reporter.id,
-        heldAt="Security office, Building 5" if found else None,
+        heldAt="Security office" if found else None,
         statusHistory=[StatusChange(status=ItemStatus.open, at=submitted, by=reporter.id)],
     )
 

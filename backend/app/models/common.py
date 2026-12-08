@@ -64,23 +64,16 @@ class NotificationType(StrEnum):
 
 
 # Fixed list of campus buildings (location.building is chosen from it, §3).
-# TODO(team): replace with the real campus building names before seeding.
 BUILDINGS: tuple[str, ...] = (
+    "Building A",
+    "Building B",
+    "Building C",
+    "Building D",
+    "Building E",
+    "Welcome Center",
     "Library",
-    "Building 1",
-    "Building 2",
-    "Building 3",
-    "Building 4",
-    "Building 5",
-    "Engineering Building",
-    "Science Building",
-    "Business School",
-    "Student Center",
-    "Cafeteria",
-    "Sports Complex",
-    "Main Auditorium",
-    "Administration Building",
-    "Parking Area",
+    "Sports Center",
+    "Student Commons",
 )
 
 # date + approxTime are what the reporter saw on a campus clock, so they are

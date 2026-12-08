@@ -10,19 +10,13 @@ export type LocationBuilding = typeof LocationBuilding[keyof typeof LocationBuil
 
 
 export const LocationBuilding = {
+  Building_A: 'Building A',
+  Building_B: 'Building B',
+  Building_C: 'Building C',
+  Building_D: 'Building D',
+  Building_E: 'Building E',
+  Welcome_Center: 'Welcome Center',
   Library: 'Library',
-  Building_1: 'Building 1',
-  Building_2: 'Building 2',
-  Building_3: 'Building 3',
-  Building_4: 'Building 4',
-  Building_5: 'Building 5',
-  Engineering_Building: 'Engineering Building',
-  Science_Building: 'Science Building',
-  Business_School: 'Business School',
-  Student_Center: 'Student Center',
-  Cafeteria: 'Cafeteria',
-  Sports_Complex: 'Sports Complex',
-  Main_Auditorium: 'Main Auditorium',
-  Administration_Building: 'Administration Building',
-  Parking_Area: 'Parking Area',
+  Sports_Center: 'Sports Center',
+  Student_Commons: 'Student Commons',
 } as const;
