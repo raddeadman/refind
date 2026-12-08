@@ -161,7 +161,7 @@ async def test_search_filters(client, make_user):
     await report(client, user)
     await report(client, user, FOUND | {"title": "iPhone 13", "category": "phones",
                                         "attributes": {"brand": "Apple"}, "description": "Blue case",
-                                        "location": {"building": "Cafeteria"}})
+                                        "location": {"building": "Building A"}})
 
     async def titles(query: str) -> list[str]:
         response = await client.get(f"/api/items?{query}", headers=auth(user))

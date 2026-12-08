@@ -71,4 +71,4 @@ frontend/src/
 - Raise `NotFound` / `Conflict` / `Forbidden` from `app.errors`; a `DuplicateKeyError` becomes 409 automatically.
 - Front end never calls fetch() directly – use the generated hooks; regenerate with `npm run api`.
 - Tests empty collections with `delete_many`, never `drop` (dropping removes the validator).
-- Building names are in `models/common.py` (`BUILDINGS`) – replace with the real campus list.
+- Building names are in `models/common.py` (`BUILDINGS`); the database validator uses the same list, so run `scripts.setup_db` after changing it.

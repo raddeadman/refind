@@ -542,21 +542,15 @@
               "anyOf": [
                 {
                   "enum": [
+                    "Building A",
+                    "Building B",
+                    "Building C",
+                    "Building D",
+                    "Building E",
+                    "Welcome Center",
                     "Library",
-                    "Building 1",
-                    "Building 2",
-                    "Building 3",
-                    "Building 4",
-                    "Building 5",
-                    "Engineering Building",
-                    "Science Building",
-                    "Business School",
-                    "Student Center",
-                    "Cafeteria",
-                    "Sports Complex",
-                    "Main Auditorium",
-                    "Administration Building",
-                    "Parking Area"
+                    "Sports Center",
+                    "Student Commons"
                   ],
                   "type": "string"
                 },
@@ -3261,7 +3255,7 @@
             ],
             "title": "Heldat",
             "examples": [
-              "Security office, Building 5"
+              "Security office"
             ]
           },
           "type": {
@@ -3698,21 +3692,15 @@
           "building": {
             "type": "string",
             "enum": [
+              "Building A",
+              "Building B",
+              "Building C",
+              "Building D",
+              "Building E",
+              "Welcome Center",
               "Library",
-              "Building 1",
-              "Building 2",
-              "Building 3",
-              "Building 4",
-              "Building 5",
-              "Engineering Building",
-              "Science Building",
-              "Business School",
-              "Student Center",
-              "Cafeteria",
-              "Sports Complex",
-              "Main Auditorium",
-              "Administration Building",
-              "Parking Area"
+              "Sports Center",
+              "Student Commons"
             ],
             "title": "Building"
           },
@@ -3764,21 +3752,15 @@
           "building": {
             "type": "string",
             "enum": [
+              "Building A",
+              "Building B",
+              "Building C",
+              "Building D",
+              "Building E",
+              "Welcome Center",
               "Library",
-              "Building 1",
-              "Building 2",
-              "Building 3",
-              "Building 4",
-              "Building 5",
-              "Engineering Building",
-              "Science Building",
-              "Business School",
-              "Student Center",
-              "Cafeteria",
-              "Sports Complex",
-              "Main Auditorium",
-              "Administration Building",
-              "Parking Area"
+              "Sports Center",
+              "Student Commons"
             ],
             "title": "Building"
           },
@@ -3831,21 +3813,15 @@
           "building": {
             "type": "string",
             "enum": [
+              "Building A",
+              "Building B",
+              "Building C",
+              "Building D",
+              "Building E",
+              "Welcome Center",
               "Library",
-              "Building 1",
-              "Building 2",
-              "Building 3",
-              "Building 4",
-              "Building 5",
-              "Engineering Building",
-              "Science Building",
-              "Business School",
-              "Student Center",
-              "Cafeteria",
-              "Sports Complex",
-              "Main Auditorium",
-              "Administration Building",
-              "Parking Area"
+              "Sports Center",
+              "Student Commons"
             ],
             "title": "Building"
           }
