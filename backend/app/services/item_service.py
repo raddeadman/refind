@@ -228,6 +228,14 @@ async def update(item_id: PydanticObjectId, data: ItemUpdate, user: User) -> Ite
     return item
 
 
+async def _delete_secret(item_id: PydanticObjectId, session: AsyncClientSession) -> bool:
+    """Archiving is final (no way back to open), so nobody can claim the item
+    again: its verification answers and serial number hash are deleted in the
+    same transaction (§4.1 itemSecrets "Delete"). True if a lost/found item had one."""
+    result = await ItemSecret.get_pymongo_collection().delete_one({"itemId": item_id}, session=session)
+    return result.deleted_count == 1
+
+
 async def archive(item_id: PydanticObjectId, user: User, note: str | None = None) -> Item:
     """Reporter withdraws the report, or an officer archives it (open/matched -> archived)."""
 
@@ -247,8 +255,10 @@ async def archive(item_id: PydanticObjectId, user: User, note: str | None = None
             },
             session=session,
         )
+        deleted = await _delete_secret(item.id, session)
         await audit_service.log(
-            user.id, "item.archive", "items", item.id, {"from": previous.value, "note": note}, session=session
+            user.id, "item.archive", "items", item.id,
+            {"from": previous.value, "note": note, "secretDeleted": deleted}, session=session,
         )
         return await get_item(item_id, session)
 
@@ -300,8 +310,10 @@ async def archive_stale(now: datetime | None = None) -> int:
             if result.modified_count == 0:
                 lost_race.append(doc["_id"])
                 continue
+            deleted = await _delete_secret(doc["_id"], session)
             await audit_service.log(None, "item.archive_stale", "items", doc["_id"],
-                                    {"from": doc["status"], "olderThanDays": STALE_AFTER_DAYS}, session=session)
+                                    {"from": doc["status"], "olderThanDays": STALE_AFTER_DAYS,
+                                     "secretDeleted": deleted}, session=session)
             archived += 1
         return archived, lost_race if batch else None
 
