@@ -2088,6 +2088,60 @@
             }
           }
         }
+      },
+      "put": {
+        "tags": [
+          "claims"
+        ],
+        "summary": "Replace a found item's verification questions (officer, 409 once anyone has claimed it)",
+        "operationId": "replace_item_questions",
+        "security": [
+          {
+            "OAuth2PasswordBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "item_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/PydanticObjectId"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/QuestionsUpdate"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Questions"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
       }
     },
     "/api/users/me": {
@@ -4239,6 +4293,26 @@
           "questions"
         ],
         "title": "Questions"
+      },
+      "QuestionsUpdate": {
+        "properties": {
+          "verification": {
+            "items": {
+              "$ref": "#/components/schemas/VerificationIn"
+            },
+            "type": "array",
+            "maxItems": 5,
+            "minItems": 1,
+            "title": "Verification"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "verification"
+        ],
+        "title": "QuestionsUpdate",
+        "description": "Replace a found item's verification questions (officer, while nobody has claimed it).\nEvery answer is given again: the old ones are only stored as hashes."
       },
       "RegisterRequest": {
         "properties": {

@@ -34,6 +34,7 @@ import type {
   ListMyClaimsParams,
   PydanticObjectId,
   Questions,
+  QuestionsUpdate,
   ReviewNote
 } from '../model';
 
@@ -1125,3 +1126,108 @@ export function useGetItemQuestions<TData = Awaited<ReturnType<typeof getItemQue
 
 
 
+export type replaceItemQuestionsResponse200 = {
+  data: Questions
+  status: 200
+}
+
+export type replaceItemQuestionsResponse422 = {
+  data: HTTPValidationError
+  status: 422
+}
+
+export type replaceItemQuestionsResponseSuccess = (replaceItemQuestionsResponse200) & {
+  headers: Headers;
+};
+export type replaceItemQuestionsResponseError = (replaceItemQuestionsResponse422) & {
+  headers: Headers;
+};
+
+export const getReplaceItemQuestionsUrl = (itemId: PydanticObjectId,) => {
+
+
+
+
+  return `/api/items/${itemId}/questions`
+}
+
+/**
+ * @summary Replace a found item's verification questions (officer, 409 once anyone has claimed it)
+ */
+export const replaceItemQuestions = async (itemId: PydanticObjectId,
+    questionsUpdate: QuestionsUpdate, options?: Parameters<typeof apiFetch>[1]): Promise<replaceItemQuestionsResponseSuccess> => {
+
+    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
+    if (!h) return {};
+    if (h instanceof Headers) return Object.fromEntries(h.entries());
+    if (Symbol.iterator in h) {
+      return Object.fromEntries(
+        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
+      );
+    }
+    const headers: Record<string, string | readonly string[]> = {};
+    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
+      if (value !== undefined) headers[name] = value;
+    }
+    return headers;
+  };
+return apiFetch<replaceItemQuestionsResponseSuccess>(getReplaceItemQuestionsUrl(itemId),
+  {
+    ...options,
+    method: 'PUT',
+    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
+    body: JSON.stringify(questionsUpdate)
+  }
+);}
+
+
+
+
+
+export const getReplaceItemQuestionsMutationKey = () => ['replaceItemQuestions'] as const;
+
+export const getReplaceItemQuestionsMutationOptions = <TError = HTTPValidationError,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof replaceItemQuestions>>, TError,ReplaceItemQuestionsMutationVariables, TContext>, request?: SecondParameter<typeof apiFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof replaceItemQuestions>>, TError,ReplaceItemQuestionsMutationVariables, TContext> => {
+
+const mutationKey = getReplaceItemQuestionsMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof replaceItemQuestions>>, ReplaceItemQuestionsMutationVariables> = (props) => {
+          const {itemId,data} = props ?? {};
+
+          return  replaceItemQuestions(itemId,data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type ReplaceItemQuestionsMutationResult = NonNullable<Awaited<ReturnType<typeof replaceItemQuestions>>>
+    export type ReplaceItemQuestionsMutationBody = QuestionsUpdate
+    export type ReplaceItemQuestionsMutationError = HTTPValidationError
+    export type ReplaceItemQuestionsMutationVariables = {itemId: PydanticObjectId;data: QuestionsUpdate}
+
+    /**
+ * @summary Replace a found item's verification questions (officer, 409 once anyone has claimed it)
+ */
+export const useReplaceItemQuestions = <TError = HTTPValidationError,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof replaceItemQuestions>>, TError,ReplaceItemQuestionsMutationVariables, TContext>, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof replaceItemQuestions>>,
+        TError,
+        ReplaceItemQuestionsMutationVariables,
+        TContext
+      > => {
+      return useMutation(getReplaceItemQuestionsMutationOptions(options), queryClient);
+    }
