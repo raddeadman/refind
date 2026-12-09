@@ -7,7 +7,7 @@ from fastapi import APIRouter, Query, status
 
 from ..deps import ActiveUser, CurrentUser, OfficerUser
 from ..models.common import ClaimStatus
-from ..schemas.claim import ClaimCreate, ClaimOut, ClaimPage, HandoverIn, Questions, ReviewNote
+from ..schemas.claim import ClaimCreate, ClaimOut, ClaimPage, HandoverIn, Questions, QuestionsUpdate, ReviewNote
 from ..services import claim_service
 
 router = APIRouter(prefix="/api/claims", tags=["claims"])
@@ -21,6 +21,12 @@ PageSize = Annotated[int, Query(ge=1, le=50)]
                       summary="Verification questions for a found item (to start a claim)")
 async def get_item_questions(item_id: PydanticObjectId, user: ActiveUser) -> Questions:
     return await claim_service.questions_for(item_id, user)
+
+
+@questions_router.put("/{item_id}/questions", response_model=Questions,
+                      summary="Replace a found item's verification questions (officer, 409 once anyone has claimed it)")
+async def replace_item_questions(item_id: PydanticObjectId, data: QuestionsUpdate, officer: OfficerUser) -> Questions:
+    return await claim_service.replace_questions(item_id, data, officer)
 
 
 @router.post("", response_model=ClaimOut, status_code=status.HTTP_201_CREATED,

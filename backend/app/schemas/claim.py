@@ -8,7 +8,7 @@ from pydantic import BaseModel, Field
 from ..models import ClaimAnswer, Handover
 from ..models.common import ClaimStatus
 from .base import StrictModel
-from .item import ItemView
+from .item import ItemView, VerificationIn
 
 # ---------------------------------------------------------------- requests
 
@@ -36,6 +36,13 @@ class ReviewNote(StrictModel):
 class Questions(BaseModel):
     itemId: PydanticObjectId
     questions: list[str]
+
+
+class QuestionsUpdate(StrictModel):
+    """Replace a found item's verification questions (officer, while nobody has claimed it).
+    Every answer is given again: the old ones are only stored as hashes."""
+
+    verification: list[VerificationIn] = Field(min_length=1, max_length=5)
 
 
 class ClaimantOut(BaseModel):
