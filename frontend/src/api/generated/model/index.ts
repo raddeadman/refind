@@ -66,6 +66,8 @@ export * from './notificationPage';
 export * from './notificationType';
 export * from './profile';
 export * from './profilePreferredContact';
+export * from './profileUpdate';
+export * from './profileUpdatePreferredContact';
 export * from './providers';
 export * from './pydanticObjectId';
 export * from './questions';

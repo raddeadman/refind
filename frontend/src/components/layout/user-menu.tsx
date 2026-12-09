@@ -51,6 +51,9 @@ export function UserMenu() {
         </DropdownMenuLabel>
         <DropdownMenuSeparator />
         <DropdownMenuItem asChild>
+          <Link to="/profile">My profile</Link>
+        </DropdownMenuItem>
+        <DropdownMenuItem asChild>
           <Link to="/my-reports">My reports</Link>
         </DropdownMenuItem>
         <DropdownMenuItem asChild>

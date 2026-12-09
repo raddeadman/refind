@@ -16,6 +16,7 @@ import { MatchesPage } from '@/pages/matches'
 import { MyReportsPage } from '@/pages/my-reports'
 import { NotFoundPage } from '@/pages/not-found'
 import { NotificationsPage } from '@/pages/notifications'
+import { ProfilePage } from '@/pages/profile'
 import { RegisterPage } from '@/pages/register'
 import { ReportPage } from '@/pages/report'
 import { SearchPage } from '@/pages/search'
@@ -74,6 +75,10 @@ export const router = createBrowserRouter([
       {
         path: 'matches',
         element: <RequireAuth><MatchesPage /></RequireAuth>,
+      },
+      {
+        path: 'profile',
+        element: <RequireAuth><ProfilePage /></RequireAuth>,
       },
       {
         path: 'notifications',
