@@ -86,8 +86,8 @@ async def _claimable_item(item_id: PydanticObjectId, user: User) -> Item:
 
 async def _secret(item_id: PydanticObjectId) -> ItemSecret:
     secret = await ItemSecret.find_one(ItemSecret.itemId == item_id)
-    if secret is None:  # every found item has one (created with the item)
-        raise Conflict("This item has no verification questions")
+    if secret is None:  # created with every found item; deleted only when it is archived
+        raise Conflict("This item can no longer be claimed")
     return secret
 
 
