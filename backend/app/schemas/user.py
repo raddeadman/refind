@@ -2,7 +2,7 @@ from datetime import datetime
 from typing import Literal
 
 from beanie import PydanticObjectId
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 from ..models import Profile, User
 from ..models.common import Role, UserStatus
@@ -52,3 +52,12 @@ class AccountStatusUpdate(StrictModel):
 
     status: Literal[UserStatus.active, UserStatus.disabled]
     currentStatus: UserStatus
+
+
+class ProfileUpdate(StrictModel):
+    """Edit my own profile. Fields left out are unchanged; phone: null removes the
+    number. Email and student ID are fixed (the handover checks the student ID)."""
+
+    name: str | None = Field(default=None, min_length=1, max_length=100)
+    phone: str | None = Field(default=None, pattern=r"^\+?[0-9 ()-]{7,20}$", examples=["+973 3312 3456"])
+    preferredContact: Literal["email", "phone"] | None = None
