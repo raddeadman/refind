@@ -12,6 +12,7 @@ A claim with status "pending" and no answers yet is a claim whose answers
 were wrong so far: it is not in the officer queue.
 """
 
+import asyncio
 from typing import Any
 
 from beanie import PydanticObjectId
@@ -20,10 +21,10 @@ from pymongo.errors import DuplicateKeyError
 
 from ..db import run_in_transaction
 from ..errors import Conflict, Forbidden, InvalidInput, NotFound, ServiceError, TooManyRequests
-from ..models import Claim, ClaimAnswer, Handover, Item, ItemSecret, Match, StatusChange, User
+from ..models import Claim, ClaimAnswer, Handover, Item, ItemSecret, Match, StatusChange, User, VerificationQuestion
 from ..models.common import ClaimStatus, ItemStatus, ItemType, MatchStatus, NotificationType, Role, utcnow
-from ..schemas.claim import ClaimantOut, ClaimCreate, ClaimOut, ClaimPage, HandoverIn, Questions
-from ..security import verify_secret
+from ..schemas.claim import ClaimantOut, ClaimCreate, ClaimOut, ClaimPage, HandoverIn, Questions, QuestionsUpdate
+from ..security import hash_secret, verify_secret
 from . import audit_service, item_service, matching_service, notification_service
 
 STAFF = {Role.officer, Role.admin}
@@ -99,6 +100,39 @@ async def questions_for(item_id: PydanticObjectId, user: User) -> Questions:
     item = await _claimable_item(item_id, user)
     secret = await _secret(item.id)
     return Questions(itemId=item.id, questions=[q.question for q in secret.verification])
+
+
+async def replace_questions(item_id: PydanticObjectId, data: QuestionsUpdate, officer: User) -> Questions:
+    """An officer replaces a found item's questions before anyone has claimed it (§4.1 itemSecrets).
+
+    Refused (409) once any claim exists for the item, whatever its status: a
+    claimant who already answered (or was locked out) must be judged on the
+    questions they saw. The new answers are hashed like at report time and
+    never returned or audited; the audit entry keeps the question texts only.
+    """
+    questions = [v.question.strip() for v in data.verification]
+    # bcrypt is slow on purpose; hash outside the transaction and off the event loop.
+    hashes = await asyncio.gather(*(asyncio.to_thread(hash_secret, v.answer) for v in data.verification))
+    verification = [VerificationQuestion(question=q, answerHash=h).model_dump() for q, h in zip(questions, hashes)]
+
+    async def txn(session: AsyncClientSession) -> Questions:
+        item = await item_service.get_item(item_id, session)
+        if item.type != ItemType.found:
+            raise NotFound("Item not found")  # lost reports have no questions
+        if item.status not in CLAIMABLE:
+            raise Conflict(f"A {item.status.value} item's questions can no longer change")
+        if await Claim.get_pymongo_collection().count_documents({"itemId": item.id}, limit=1, session=session):
+            raise Conflict("Someone has already claimed this item, so its questions can no longer change")
+        result = await ItemSecret.get_pymongo_collection().update_one(
+            {"itemId": item.id}, {"$set": {"verification": verification}}, session=session
+        )
+        if result.matched_count == 0:
+            raise Conflict("This item has no verification questions")
+        await audit_service.log(officer.id, "itemSecret.replace_questions", "itemSecrets", item.id,
+                                {"questions": questions}, session=session)
+        return Questions(itemId=item.id, questions=questions)
+
+    return await run_in_transaction(txn)
 
 
 # ---------------------------------------------------------------- submit

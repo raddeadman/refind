@@ -69,6 +69,7 @@ export * from './profilePreferredContact';
 export * from './providers';
 export * from './pydanticObjectId';
 export * from './questions';
+export * from './questionsUpdate';
 export * from './registerRequest';
 export * from './resendRequest';
 export * from './returnRate';

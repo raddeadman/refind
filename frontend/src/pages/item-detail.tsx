@@ -17,6 +17,7 @@ import { errorMessage } from '@/api/fetcher'
 import { useListCategories } from '@/api/generated/categories/categories'
 import { getGetItemQueryKey, getListMyItemsQueryKey, useArchiveItem, useGetItem } from '@/api/generated/items/items'
 import type { ItemFull } from '@/api/generated/model'
+import { EditQuestions } from '@/components/edit-questions'
 import { ItemEditForm } from '@/components/item-edit-form'
 import { ItemPhoto } from '@/components/item-photo'
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert'
@@ -193,6 +194,8 @@ export function ItemDetailPage() {
           </CardContent>
         </Card>
       )}
+
+      {staff && item.type === 'found' && active && !editing && <EditQuestions itemId={item.id} />}
 
       {full && full.statusHistory.length > 0 && (
         <Card size="sm">
