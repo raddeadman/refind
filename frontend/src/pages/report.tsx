@@ -21,6 +21,7 @@ import { Field, FieldDescription, FieldGroup, FieldLabel, FieldLegend, FieldSet 
 import { Input } from '@/components/ui/input'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { Textarea } from '@/components/ui/textarea'
+import { WhatHappensNext } from '@/components/what-happens-next'
 import { useAuth } from '@/lib/auth-context'
 import { cn } from '@/lib/utils'
 
@@ -165,13 +166,16 @@ export function ReportPage() {
             possible match turns up.
           </CardDescription>
         </CardHeader>
-        <CardContent className="flex justify-center gap-3">
-          <Button variant="outline" onClick={reset}>
-            Report another
-          </Button>
-          <Button asChild>
-            <Link to="/search">Search found items</Link>
-          </Button>
+        <CardContent className="space-y-4">
+          <WhatHappensNext type={saved.type} itemId={saved.id} />
+          <div className="flex justify-center gap-3">
+            <Button variant="outline" onClick={reset}>
+              Report another
+            </Button>
+            <Button asChild>
+              <Link to="/search">Search found items</Link>
+            </Button>
+          </div>
         </CardContent>
       </Card>
     )
