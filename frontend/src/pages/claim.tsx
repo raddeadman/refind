@@ -45,6 +45,9 @@ export function ClaimPage() {
   const claim = mine.data?.data.items[0]
   // An answered or closed claim needs no questions; a claim with only wrong tries so far does.
   const needsForm = !mine.isPending && (!claim || (claim.status === 'pending' && claim.answers.length === 0))
+  // Once approved, the item is no longer public (GET /items/{id} is 404 for the claimant),
+  // so fall back to the copy of the item that comes with the user's own claim.
+  const summary = item.data?.data ?? claim?.item
 
   return (
     <div className="mx-auto max-w-2xl space-y-6">
@@ -56,28 +59,32 @@ export function ClaimPage() {
         </p>
       </div>
 
-      {item.error ? (
-        <Alert variant="destructive">
-          <AlertTitle>We couldn't load this item</AlertTitle>
-          <AlertDescription>{errorMessage(item.error)}</AlertDescription>
-        </Alert>
-      ) : item.data ? (
+      {summary ? (
         <Card size="sm">
           <CardHeader>
             <CardTitle>
-              <Link to={`/items/${id}`} className="hover:underline">
-                {item.data.data.title}
-              </Link>
+              {item.data ? (
+                <Link to={`/items/${id}`} className="hover:underline">
+                  {summary.title}
+                </Link>
+              ) : (
+                summary.title
+              )}
             </CardTitle>
             <CardDescription className="flex flex-wrap items-center gap-x-3">
               <span className="flex items-center gap-1">
                 <MapPinIcon className="size-3.5" />
-                Found at {item.data.data.location.building}
+                Found at {summary.location.building}
               </span>
-              <span>{formatDate(item.data.data.date)}</span>
+              <span>{formatDate(summary.date)}</span>
             </CardDescription>
           </CardHeader>
         </Card>
+      ) : item.error && !mine.isPending ? (
+        <Alert variant="destructive">
+          <AlertTitle>We couldn't load this item</AlertTitle>
+          <AlertDescription>{errorMessage(item.error)}</AlertDescription>
+        </Alert>
       ) : (
         <Skeleton className="h-20 rounded-xl" />
       )}
