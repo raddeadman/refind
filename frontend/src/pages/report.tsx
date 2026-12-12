@@ -92,11 +92,11 @@ export function ReportPage() {
     const chosen = [...photos]
     for (const file of Array.from(files)) {
       if (!['image/jpeg', 'image/png'].includes(file.type)) {
-        setPhotoError(`${file.name}: only JPEG and PNG photos are allowed`)
+        setPhotoError(`${file.name} isn't a JPEG or PNG. Choose a JPEG or PNG photo instead.`)
       } else if (file.size > MAX_PHOTO_BYTES) {
-        setPhotoError(`${file.name} is larger than 5 MB`)
+        setPhotoError(`${file.name} is larger than 5 MB. Choose a smaller photo.`)
       } else if (chosen.length >= MAX_PHOTOS) {
-        setPhotoError(`At most ${MAX_PHOTOS} photos per item`)
+        setPhotoError(`You can add up to ${MAX_PHOTOS} photos. Remove one to add another.`)
       } else {
         chosen.push(file)
       }
@@ -139,9 +139,10 @@ export function ReportPage() {
       try {
         result = (await uploadPhotos.mutateAsync({ itemId: item.id, data: { files: photos } })).data
       } catch (error) {
-        toast.error(`Report saved, but the photos were not: ${errorMessage(error)}`)
+        toast.error(`Your report is saved, but the photos didn't upload: ${errorMessage(error)}`)
       }
     }
+    toast.success(found ? 'Report saved. Thank you for handing it in.' : "Report saved. We'll let you know if there's a match.")
     setSaved(result)
   }
 
@@ -161,9 +162,9 @@ export function ReportPage() {
           <CheckCircle2Icon className="mx-auto size-10 text-green-600" />
           <CardTitle>Report saved</CardTitle>
           <CardDescription>
-            Your {saved.type} report “{saved.title}” is open
-            {saved.photoIds.length ? ` with ${saved.photoIds.length} photo(s)` : ''}. We will notify you when a
-            possible match turns up.
+            Your {saved.type} report “{saved.title}” is saved
+            {saved.photoIds.length ? ` with ${saved.photoIds.length} photo(s)` : ''}. You don't need to do anything
+            else right now.
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
@@ -183,9 +184,9 @@ export function ReportPage() {
 
   if (user?.status !== 'active') {
     return (
-      <Alert className="mx-auto max-w-lg">
+      <Alert variant="warning" className="mx-auto max-w-lg">
         <AlertTitle>Verify your email first</AlertTitle>
-        <AlertDescription>Open the link we emailed you, then come back to report an item.</AlertDescription>
+        <AlertDescription>Open the link we emailed you, then come back here to report your item.</AlertDescription>
       </Alert>
     )
   }
@@ -196,8 +197,12 @@ export function ReportPage() {
   return (
     <div className="mx-auto max-w-2xl space-y-6">
       <div>
-        <h1 className="text-2xl font-semibold tracking-tight">Report an item</h1>
-        <p className="text-muted-foreground">The more detail you give, the better the automatic matching works.</p>
+        <h1 className="text-2xl font-semibold tracking-tight">{found ? 'Tell us what you found' : 'Tell us what you lost'}</h1>
+        <p className="text-muted-foreground">
+          {found
+            ? 'Thank you for helping. A few details help us get it back to its owner.'
+            : "Take your time. The more detail you give, the better our matching works, and you can edit it later."}
+        </p>
       </div>
 
       <form onSubmit={onSubmit}>
@@ -435,7 +440,20 @@ export function ReportPage() {
             {photoError && <p className="text-sm text-amber-700 dark:text-amber-400">{photoError}</p>}
           </FieldSet>
 
-          <Button type="submit" disabled={busy || !form.category || !form.building}>
+          {(!form.category || !form.building) && (
+            <p className="text-sm text-muted-foreground" id="submit-hint">
+              {!form.category && !form.building
+                ? 'Choose a category and a building so we can look in the right place.'
+                : !form.category
+                  ? 'Choose a category so we can compare similar items.'
+                  : 'Choose a building so we can look nearby.'}
+            </p>
+          )}
+          <Button
+            type="submit"
+            disabled={busy || !form.category || !form.building}
+            aria-describedby={!form.category || !form.building ? 'submit-hint' : undefined}
+          >
             {busy && <Loader2Icon className="animate-spin" />}
             Submit {type} report
           </Button>

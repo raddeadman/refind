@@ -51,14 +51,14 @@ export function ClaimPage() {
       <div>
         <h1 className="text-2xl font-semibold tracking-tight">Claim this item</h1>
         <p className="text-muted-foreground">
-          Answer the finder's questions about the item. An officer checks your answers and the item before handing it
-          over.
+          Answer a few questions only the owner would know. An officer checks your answers before handing the item
+          over, so it only goes back to you.
         </p>
       </div>
 
       {item.error ? (
         <Alert variant="destructive">
-          <AlertTitle>Could not load the item</AlertTitle>
+          <AlertTitle>We couldn't load this item</AlertTitle>
           <AlertDescription>{errorMessage(item.error)}</AlertDescription>
         </Alert>
       ) : item.data ? (
@@ -84,7 +84,7 @@ export function ClaimPage() {
 
       {mine.error ? (
         <Alert variant="destructive">
-          <AlertTitle>Could not load your claims</AlertTitle>
+          <AlertTitle>We couldn't load your claim. Try refreshing the page.</AlertTitle>
           <AlertDescription>{errorMessage(mine.error)}</AlertDescription>
         </Alert>
       ) : null}
@@ -116,7 +116,7 @@ function ClaimForm({ itemId, failedAttempts }: { itemId: string; failedAttempts:
           proofNote: proofNote.trim() || null,
         },
       })
-      toast.success('Claim sent to the Lost & Found office')
+      toast.success('Claim sent. An officer will review it soon.')
     } catch (error) {
       // 400: wrong answers (the message says how many tries are left); 403: now locked.
       if (error instanceof ApiError && error.status === 400) setWrong(errorMessage(error))
@@ -129,7 +129,7 @@ function ClaimForm({ itemId, failedAttempts }: { itemId: string; failedAttempts:
   if (questions.error) {
     return (
       <Alert variant="destructive">
-        <AlertTitle>This item cannot be claimed</AlertTitle>
+        <AlertTitle>This item can't be claimed right now</AlertTitle>
         <AlertDescription>{errorMessage(questions.error)}</AlertDescription>
       </Alert>
     )
@@ -143,10 +143,10 @@ function ClaimForm({ itemId, failedAttempts }: { itemId: string; failedAttempts:
     <Card>
       <form onSubmit={onSubmit}>
         <CardHeader>
-          <CardTitle>Verification questions</CardTitle>
+          <CardTitle>Show us it's yours</CardTitle>
           <CardDescription>
-            Capitals, spaces and punctuation do not matter. {left} of {MAX_ATTEMPTS} attempts left; after the last one
-            the claim is locked until you visit the Lost &amp; Found desk.
+            Capitals, spaces and punctuation don't matter. You have {left} of {MAX_ATTEMPTS} attempts left; if they run
+            out, an officer at the Lost &amp; Found desk can unlock the claim.
           </CardDescription>
         </CardHeader>
         <CardContent className="mt-4 space-y-4">
@@ -200,7 +200,7 @@ function ClaimState({ claim }: { claim: ClaimOut }) {
   const queryClient = useQueryClient()
   const withdraw = useWithdrawClaim({
     mutation: {
-      onSuccess: () => toast.success('Claim withdrawn'),
+      onSuccess: () => toast.success('Claim withdrawn.'),
       onError: (e) => toast.error(errorMessage(e)),
       onSettled: () => queryClient.invalidateQueries({ queryKey: getListMyClaimsQueryKey() }),
     },
