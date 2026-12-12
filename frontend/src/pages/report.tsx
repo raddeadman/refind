@@ -250,6 +250,7 @@ export function ReportPage() {
                     <SelectValue placeholder={categories.isPending ? 'Loading…' : 'Choose a category'} />
                   </SelectTrigger>
                   <SelectContent>
+                    <PlaceholderItem label="Choose a category" />
                     {categories.data?.data.map((c) => (
                       <SelectItem key={c.code} value={c.code}>
                         {c.name}
@@ -288,9 +289,10 @@ export function ReportPage() {
                   <FieldLabel htmlFor="building">Building</FieldLabel>
                   <Select required value={form.building} onValueChange={(v) => setForm((f) => ({ ...f, building: v }))}>
                     <SelectTrigger id="building" className="w-full">
-                      <SelectValue placeholder="Choose" />
+                      <SelectValue placeholder="Choose a building" />
                     </SelectTrigger>
                     <SelectContent>
+                      <PlaceholderItem label="Choose a building" />
                       {BUILDINGS.map((b) => (
                         <SelectItem key={b} value={b}>
                           {b}
@@ -460,5 +462,19 @@ export function ReportPage() {
         </FieldGroup>
       </form>
     </div>
+  )
+}
+
+/**
+ * Radix renders a bare <option value=""> in its hidden native <select> while
+ * nothing is chosen, which fails W3C validation. An item with the empty value
+ * replaces it with a labelled, disabled placeholder option; it is hidden from
+ * the visible list.
+ */
+function PlaceholderItem({ label }: { label: string }) {
+  return (
+    <SelectItem value="" disabled style={{ display: 'none' }}>
+      {label}
+    </SelectItem>
   )
 }

@@ -75,12 +75,12 @@ export function ClaimReviewPage() {
         </p>
       </div>
 
-      <div role="tablist" aria-label="Claim status" className="flex flex-wrap gap-2">
+      <div role="group" aria-label="Filter by claim status" className="flex flex-wrap gap-2">
         {TABS.map((t) => (
           <Button
             key={t.status}
-            role="tab"
-            aria-selected={t.status === status}
+            type="button"
+            aria-pressed={t.status === status}
             variant={t.status === status ? 'default' : 'outline'}
             onClick={() => go({ status: t.status })}
           >
