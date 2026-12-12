@@ -75,7 +75,7 @@ export function MatchesPage() {
                 </Link>
               </>
             ) : (
-              'Lost and found reports that look alike, best score first.'
+              'Found items that look like what you reported, closest first.'
             )}
           </p>
         </div>
@@ -94,7 +94,7 @@ export function MatchesPage() {
 
       {error ? (
         <Alert variant="destructive">
-          <AlertTitle>Could not load matches</AlertTitle>
+          <AlertTitle>We couldn't load your matches. Try refreshing the page.</AlertTitle>
           <AlertDescription>{errorMessage(error)}</AlertDescription>
         </Alert>
       ) : null}
@@ -109,7 +109,7 @@ export function MatchesPage() {
           <CardHeader>
             <CardTitle>No matches {status ? 'with this status' : 'yet'}</CardTitle>
             <CardDescription>
-              We compare every new report with the others and notify you when something looks like yours.
+              We compare every new report with yours and will notify you as soon as something looks like it.
             </CardDescription>
           </CardHeader>
         </Card>
@@ -138,7 +138,7 @@ function MatchCard({ match }: { match: MatchOut }) {
   const dismiss = useUpdateMatch({
     mutation: {
       onSuccess: () => {
-        toast.success('Match dismissed')
+        toast.success("Match dismissed. We'll keep looking.")
         queryClient.invalidateQueries({ queryKey: getListMyMatchesQueryKey() })
       },
       // 409: someone (e.g. an officer) changed it first; reload to show the new state.

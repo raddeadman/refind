@@ -56,7 +56,7 @@ export function MyReportsPage() {
 
       {error ? (
         <Alert variant="destructive">
-          <AlertTitle>Could not load your reports</AlertTitle>
+          <AlertTitle>We couldn't load your reports. Try refreshing the page.</AlertTitle>
           <AlertDescription>{errorMessage(error)}</AlertDescription>
         </Alert>
       ) : null}
@@ -74,8 +74,8 @@ export function MyReportsPage() {
           <CardHeader>
             <CardTitle>No reports yet</CardTitle>
             <CardDescription>
-              Lost something, or handed something in? <Link to="/report">Report it</Link> and we will look for a
-              match.
+              Lost something, or handed something in? <Link to="/report">Report it</Link> and we'll start looking for
+              a match straight away.
             </CardDescription>
           </CardHeader>
         </Card>

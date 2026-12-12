@@ -121,4 +121,8 @@ async def test_pipelines_use_the_index(data, name, covered):
     stages, stats = _plan(explain)
     assert "IXSCAN(type_category_status_date)" in stages and "COLLSCAN" not in stages, stages
     # Covered pipelines read only the index; the others fetch just the items in the range.
-    assert stats["totalDocsExamined"] == (0 if covered else stats["nReturned"]), stages
+    # Compare with the matching items, not nReturned: on MongoDB 7.0 $group runs in the
+    # query engine (SBE), so nReturned counts groups rather than documents.
+    matching = await db.get_db()["items"].count_documents(pipeline[0]["$match"])
+    assert matching > 0
+    assert stats["totalDocsExamined"] == (0 if covered else matching), stages

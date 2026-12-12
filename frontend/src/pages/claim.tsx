@@ -7,7 +7,7 @@
  * the claim until an officer unlocks it at the desk. If the user already has
  * a claim on this item, its state is shown instead of the form.
  */
-import { CheckCircle2Icon, ClockIcon, LockIcon, MapPinIcon, PackageCheckIcon, XCircleIcon } from 'lucide-react'
+import { CheckCircle2Icon, ClockIcon, MapPinIcon, PackageCheckIcon, XCircleIcon } from 'lucide-react'
 import { useState, type FormEvent } from 'react'
 import { Link, useParams } from 'react-router'
 import { toast } from 'sonner'
@@ -23,6 +23,7 @@ import {
 } from '@/api/generated/claims/claims'
 import { useGetItem } from '@/api/generated/items/items'
 import type { ClaimOut } from '@/api/generated/model'
+import { ClaimStatusTracker } from '@/components/claim-status-tracker'
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card'
@@ -44,46 +45,53 @@ export function ClaimPage() {
   const claim = mine.data?.data.items[0]
   // An answered or closed claim needs no questions; a claim with only wrong tries so far does.
   const needsForm = !mine.isPending && (!claim || (claim.status === 'pending' && claim.answers.length === 0))
+  // Once approved, the item is no longer public (GET /items/{id} is 404 for the claimant),
+  // so fall back to the copy of the item that comes with the user's own claim.
+  const summary = item.data?.data ?? claim?.item
 
   return (
     <div className="mx-auto max-w-2xl space-y-6">
       <div>
         <h1 className="text-2xl font-semibold tracking-tight">Claim this item</h1>
         <p className="text-muted-foreground">
-          Answer the finder's questions about the item. An officer checks your answers and the item before handing it
-          over.
+          Answer a few questions only the owner would know. An officer checks your answers before handing the item
+          over, so it only goes back to you.
         </p>
       </div>
 
-      {item.error ? (
-        <Alert variant="destructive">
-          <AlertTitle>Could not load the item</AlertTitle>
-          <AlertDescription>{errorMessage(item.error)}</AlertDescription>
-        </Alert>
-      ) : item.data ? (
+      {summary ? (
         <Card size="sm">
           <CardHeader>
             <CardTitle>
-              <Link to={`/items/${id}`} className="hover:underline">
-                {item.data.data.title}
-              </Link>
+              {item.data ? (
+                <Link to={`/items/${id}`} className="hover:underline">
+                  {summary.title}
+                </Link>
+              ) : (
+                summary.title
+              )}
             </CardTitle>
             <CardDescription className="flex flex-wrap items-center gap-x-3">
               <span className="flex items-center gap-1">
                 <MapPinIcon className="size-3.5" />
-                Found at {item.data.data.location.building}
+                Found at {summary.location.building}
               </span>
-              <span>{formatDate(item.data.data.date)}</span>
+              <span>{formatDate(summary.date)}</span>
             </CardDescription>
           </CardHeader>
         </Card>
+      ) : item.error && !mine.isPending ? (
+        <Alert variant="destructive">
+          <AlertTitle>We couldn't load this item</AlertTitle>
+          <AlertDescription>{errorMessage(item.error)}</AlertDescription>
+        </Alert>
       ) : (
         <Skeleton className="h-20 rounded-xl" />
       )}
 
       {mine.error ? (
         <Alert variant="destructive">
-          <AlertTitle>Could not load your claims</AlertTitle>
+          <AlertTitle>We couldn't load your claim. Try refreshing the page.</AlertTitle>
           <AlertDescription>{errorMessage(mine.error)}</AlertDescription>
         </Alert>
       ) : null}
@@ -115,7 +123,7 @@ function ClaimForm({ itemId, failedAttempts }: { itemId: string; failedAttempts:
           proofNote: proofNote.trim() || null,
         },
       })
-      toast.success('Claim sent to the Lost & Found office')
+      toast.success('Claim sent. An officer will review it soon.')
     } catch (error) {
       // 400: wrong answers (the message says how many tries are left); 403: now locked.
       if (error instanceof ApiError && error.status === 400) setWrong(errorMessage(error))
@@ -128,7 +136,7 @@ function ClaimForm({ itemId, failedAttempts }: { itemId: string; failedAttempts:
   if (questions.error) {
     return (
       <Alert variant="destructive">
-        <AlertTitle>This item cannot be claimed</AlertTitle>
+        <AlertTitle>This item can't be claimed right now</AlertTitle>
         <AlertDescription>{errorMessage(questions.error)}</AlertDescription>
       </Alert>
     )
@@ -142,15 +150,15 @@ function ClaimForm({ itemId, failedAttempts }: { itemId: string; failedAttempts:
     <Card>
       <form onSubmit={onSubmit}>
         <CardHeader>
-          <CardTitle>Verification questions</CardTitle>
+          <CardTitle>Show us it's yours</CardTitle>
           <CardDescription>
-            Capitals, spaces and punctuation do not matter. {left} of {MAX_ATTEMPTS} attempts left; after the last one
-            the claim is locked until you visit the Lost &amp; Found desk.
+            Capitals, spaces and punctuation don't matter. You have {left} of {MAX_ATTEMPTS} attempts left; if they run
+            out, an officer at the Lost &amp; Found desk can unlock the claim.
           </CardDescription>
         </CardHeader>
         <CardContent className="mt-4 space-y-4">
           {wrong && (
-            <Alert variant="destructive">
+            <Alert variant="warning">
               <XCircleIcon />
               <AlertTitle>Not quite</AlertTitle>
               <AlertDescription>{wrong}</AlertDescription>
@@ -193,64 +201,61 @@ function ClaimForm({ itemId, failedAttempts }: { itemId: string; failedAttempts:
   )
 }
 
+type ClaimStateView = { icon: React.ReactNode; title: string; text: string; tone: 'default' | 'warning' | 'success' }
+
 function ClaimState({ claim }: { claim: ClaimOut }) {
   const queryClient = useQueryClient()
   const withdraw = useWithdrawClaim({
     mutation: {
-      onSuccess: () => toast.success('Claim withdrawn'),
+      onSuccess: () => toast.success('Claim withdrawn.'),
       onError: (e) => toast.error(errorMessage(e)),
       onSettled: () => queryClient.invalidateQueries({ queryKey: getListMyClaimsQueryKey() }),
     },
   })
   const heldAt = claim.item.access === 'full' ? claim.item.heldAt : null
 
-  const state = {
-    locked: {
-      icon: <LockIcon />,
-      title: 'Claim locked',
-      text: `The answers were wrong ${claim.failedAttempts} times, so the claim is locked. Bring your university ID to the Lost & Found desk; an officer can check in person and unlock it.`,
-      destructive: true,
-    },
-    pending: {
-      icon: <ClockIcon />,
-      title: 'Waiting for an officer',
-      text: `Your answers were sent on ${formatDate(claim.submittedAt)}. An officer compares them with the item and lets you know.`,
-      destructive: false,
-    },
-    approved: claim.handover
+  // Locked, rejected and withdrawn claims are explained by the tracker's note.
+  const state: ClaimStateView | null =
+    claim.status === 'pending'
       ? {
-          icon: <PackageCheckIcon />,
-          title: 'Collected',
-          text: `You collected this item on ${formatDate(claim.handover.at ?? claim.reviewedAt ?? claim.submittedAt)}.`,
-          destructive: false,
+          icon: <ClockIcon />,
+          title: 'Waiting for an officer',
+          text: `Your answers were sent on ${formatDate(claim.submittedAt)}. An officer will compare them with the item and let you know.`,
+          tone: 'default',
         }
-      : {
-          icon: <CheckCircle2Icon />,
-          title: 'Approved: ready to collect',
-          text: `Bring your university ID to collect it ${heldAt ? `at ${heldAt}` : 'at the Lost & Found desk'}.`,
-          destructive: false,
-        },
-    rejected: {
-      icon: <XCircleIcon />,
-      title: 'Not approved',
-      text: 'An officer did not approve this claim. Your notifications have the reason, if one was given.',
-      destructive: true,
-    },
-    withdrawn: {
-      icon: <XCircleIcon />,
-      title: 'Withdrawn',
-      text: 'You withdrew this claim, so you cannot claim this item again.',
-      destructive: false,
-    },
-  }[claim.status]
+      : claim.status === 'approved' && claim.handover
+        ? {
+            icon: <PackageCheckIcon />,
+            title: 'Collected',
+            text: `You collected this item on ${formatDate(claim.handover.at ?? claim.reviewedAt ?? claim.submittedAt)}.`,
+            tone: 'success',
+          }
+        : claim.status === 'approved'
+          ? {
+              icon: <CheckCircle2Icon />,
+              title: 'Approved: ready to collect',
+              text: `Bring your university ID to collect it ${heldAt ? `at ${heldAt}` : 'at the Lost & Found desk'}.`,
+              tone: 'success',
+            }
+          : null
 
   return (
     <div className="space-y-4">
-      <Alert variant={state.destructive ? 'destructive' : 'default'}>
-        {state.icon}
-        <AlertTitle>{state.title}</AlertTitle>
-        <AlertDescription>{state.text}</AlertDescription>
-      </Alert>
+      <Card size="sm">
+        <CardHeader>
+          <CardTitle>Your claim</CardTitle>
+        </CardHeader>
+        <CardContent>
+          <ClaimStatusTracker status={claim.status} collected={claim.handover !== null} />
+        </CardContent>
+      </Card>
+      {state && (
+        <Alert variant={state.tone}>
+          {state.icon}
+          <AlertTitle>{state.title}</AlertTitle>
+          <AlertDescription>{state.text}</AlertDescription>
+        </Alert>
+      )}
       {claim.answers.length > 0 && (
         <Card size="sm">
           <CardHeader>

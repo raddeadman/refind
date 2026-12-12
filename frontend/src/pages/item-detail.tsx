@@ -39,7 +39,7 @@ export function ItemDetailPage() {
 
   const archive = useArchiveItem({
     mutation: {
-      onSuccess: () => toast.success('Report withdrawn'),
+      onSuccess: () => toast.success('Report withdrawn. You can report it again any time.'),
       onError: (e) => toast.error(errorMessage(e)),
       onSettled: () => {
         queryClient.invalidateQueries({ queryKey: getGetItemQueryKey(id) })
@@ -51,7 +51,7 @@ export function ItemDetailPage() {
   if (error) {
     return (
       <Alert variant="destructive" className="mx-auto max-w-3xl">
-        <AlertTitle>Could not load this item</AlertTitle>
+        <AlertTitle>We couldn't load this item</AlertTitle>
         <AlertDescription>
           {errorMessage(error)} <Link to="/search">Back to search</Link>
         </AlertDescription>
@@ -188,7 +188,7 @@ export function ItemDetailPage() {
               <p className="text-muted-foreground">
                 {user
                   ? 'Details that identify the item are only shown to its reporter and the Lost & Found office.'
-                  : 'Log in to see more details and to claim it.'}
+                  : 'Log in to see more details and claim it if it is yours.'}
               </p>
             )}
           </CardContent>
