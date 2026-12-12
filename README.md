@@ -1,6 +1,6 @@
 # ReFind – Smart Lost & Found Platform
 
-COSC 412 team project (American University of Bahrain). Students report lost and found items, ReFind matches them automatically, and campus security releases each item to its owner after the owner answers private verification questions.
+COSC 412 / COSC 485 team project (American University of Bahrain). Students report lost and found items, ReFind matches them automatically, and campus security releases each item to its owner after the owner answers private verification questions.
 
 - **Database:** MongoDB 7 (local replica set in Docker) or MongoDB Atlas
 - **Back end:** Python 3.12, FastAPI, Beanie (async PyMongo), APScheduler
