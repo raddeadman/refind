@@ -7,7 +7,7 @@
  * the claim until an officer unlocks it at the desk. If the user already has
  * a claim on this item, its state is shown instead of the form.
  */
-import { CheckCircle2Icon, ClockIcon, LockIcon, MapPinIcon, PackageCheckIcon, XCircleIcon } from 'lucide-react'
+import { CheckCircle2Icon, ClockIcon, MapPinIcon, PackageCheckIcon, XCircleIcon } from 'lucide-react'
 import { useState, type FormEvent } from 'react'
 import { Link, useParams } from 'react-router'
 import { toast } from 'sonner'
@@ -23,6 +23,7 @@ import {
 } from '@/api/generated/claims/claims'
 import { useGetItem } from '@/api/generated/items/items'
 import type { ClaimOut } from '@/api/generated/model'
+import { ClaimStatusTracker } from '@/components/claim-status-tracker'
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card'
@@ -206,54 +207,48 @@ function ClaimState({ claim }: { claim: ClaimOut }) {
   })
   const heldAt = claim.item.access === 'full' ? claim.item.heldAt : null
 
-  const states: Record<ClaimOut['status'], ClaimStateView> = {
-    locked: {
-      icon: <LockIcon />,
-      title: 'Claim locked',
-      text: `The answers were wrong ${claim.failedAttempts} times, so the claim is locked. Bring your university ID to the Lost & Found desk; an officer can check in person and unlock it.`,
-      tone: 'warning',
-    },
-    pending: {
-      icon: <ClockIcon />,
-      title: 'Waiting for an officer',
-      text: `Your answers were sent on ${formatDate(claim.submittedAt)}. An officer compares them with the item and lets you know.`,
-      tone: 'default',
-    },
-    approved: claim.handover
+  // Locked, rejected and withdrawn claims are explained by the tracker's note.
+  const state: ClaimStateView | null =
+    claim.status === 'pending'
       ? {
-          icon: <PackageCheckIcon />,
-          title: 'Collected',
-          text: `You collected this item on ${formatDate(claim.handover.at ?? claim.reviewedAt ?? claim.submittedAt)}.`,
-          tone: 'success',
+          icon: <ClockIcon />,
+          title: 'Waiting for an officer',
+          text: `Your answers were sent on ${formatDate(claim.submittedAt)}. An officer will compare them with the item and let you know.`,
+          tone: 'default',
         }
-      : {
-          icon: <CheckCircle2Icon />,
-          title: 'Approved: ready to collect',
-          text: `Bring your university ID to collect it ${heldAt ? `at ${heldAt}` : 'at the Lost & Found desk'}.`,
-          tone: 'success',
-        },
-    rejected: {
-      icon: <XCircleIcon />,
-      title: 'Not approved',
-      text: 'An officer did not approve this claim. Your notifications have the reason, if one was given.',
-      tone: 'default',
-    },
-    withdrawn: {
-      icon: <XCircleIcon />,
-      title: 'Withdrawn',
-      text: 'You withdrew this claim, so you cannot claim this item again.',
-      tone: 'default',
-    },
-  }
-  const state = states[claim.status]
+      : claim.status === 'approved' && claim.handover
+        ? {
+            icon: <PackageCheckIcon />,
+            title: 'Collected',
+            text: `You collected this item on ${formatDate(claim.handover.at ?? claim.reviewedAt ?? claim.submittedAt)}.`,
+            tone: 'success',
+          }
+        : claim.status === 'approved'
+          ? {
+              icon: <CheckCircle2Icon />,
+              title: 'Approved: ready to collect',
+              text: `Bring your university ID to collect it ${heldAt ? `at ${heldAt}` : 'at the Lost & Found desk'}.`,
+              tone: 'success',
+            }
+          : null
 
   return (
     <div className="space-y-4">
-      <Alert variant={state.tone}>
-        {state.icon}
-        <AlertTitle>{state.title}</AlertTitle>
-        <AlertDescription>{state.text}</AlertDescription>
-      </Alert>
+      <Card size="sm">
+        <CardHeader>
+          <CardTitle>Your claim</CardTitle>
+        </CardHeader>
+        <CardContent>
+          <ClaimStatusTracker status={claim.status} collected={claim.handover !== null} />
+        </CardContent>
+      </Card>
+      {state && (
+        <Alert variant={state.tone}>
+          {state.icon}
+          <AlertTitle>{state.title}</AlertTitle>
+          <AlertDescription>{state.text}</AlertDescription>
+        </Alert>
+      )}
       {claim.answers.length > 0 && (
         <Card size="sm">
           <CardHeader>
