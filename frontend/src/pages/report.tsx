@@ -428,7 +428,7 @@ export function ReportPage() {
                 </label>
               )}
             </div>
-            {photoError && <p className="text-sm text-destructive">{photoError}</p>}
+            {photoError && <p className="text-sm text-amber-700 dark:text-amber-400">{photoError}</p>}
           </FieldSet>
 
           <Button type="submit" disabled={busy || !form.category || !form.building}>

@@ -161,7 +161,7 @@ function ClaimCard({ claim }: { claim: ClaimOut }) {
           <Link to={`/items/${claim.itemId}`} className="hover:underline">
             {item.title}
           </Link>
-          {claim.status === 'locked' && <Badge variant="destructive">{claim.failedAttempts} wrong answers</Badge>}
+          {claim.status === 'locked' && <Badge variant="warning">{claim.failedAttempts} wrong answers</Badge>}
           {claim.matchId && claim.status === 'pending' && <Badge variant="secondary">Linked to their lost report</Badge>}
         </CardTitle>
         <CardDescription className="flex flex-wrap items-center gap-x-3">

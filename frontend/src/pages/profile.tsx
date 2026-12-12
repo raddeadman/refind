@@ -100,7 +100,7 @@ function ProfileForm({ user }: { user: UserOut }) {
                     <SelectItem value="phone">Phone</SelectItem>
                   </SelectContent>
                 </Select>
-                <FieldDescription className={phoneMissing ? 'text-destructive' : undefined}>
+                <FieldDescription className={phoneMissing ? 'text-amber-700 dark:text-amber-400' : undefined}>
                   {phoneMissing ? 'Add a phone number to be contacted by phone.' : 'Email and student ID cannot be changed here.'}
                 </FieldDescription>
               </Field>

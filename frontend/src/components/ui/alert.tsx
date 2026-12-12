@@ -10,6 +10,11 @@ const alertVariants = cva(
         default: "bg-card text-card-foreground",
         destructive:
           "bg-card text-destructive *:data-[slot=alert-description]:text-destructive/90 *:[svg]:text-current",
+        // "Needs your action" (e.g. a locked claim): amber, never red.
+        warning:
+          "border-amber-200 bg-amber-50 text-amber-900 *:data-[slot=alert-description]:text-amber-900/90 dark:border-amber-900 dark:bg-amber-950 dark:text-amber-100 dark:*:data-[slot=alert-description]:text-amber-100/90",
+        success:
+          "border-green-200 bg-green-50 text-green-900 *:data-[slot=alert-description]:text-green-900/90 dark:border-green-900 dark:bg-green-950 dark:text-green-100 dark:*:data-[slot=alert-description]:text-green-100/90",
       },
     },
     defaultVariants: {

@@ -150,7 +150,7 @@ function ClaimForm({ itemId, failedAttempts }: { itemId: string; failedAttempts:
         </CardHeader>
         <CardContent className="mt-4 space-y-4">
           {wrong && (
-            <Alert variant="destructive">
+            <Alert variant="warning">
               <XCircleIcon />
               <AlertTitle>Not quite</AlertTitle>
               <AlertDescription>{wrong}</AlertDescription>
@@ -193,6 +193,8 @@ function ClaimForm({ itemId, failedAttempts }: { itemId: string; failedAttempts:
   )
 }
 
+type ClaimStateView = { icon: React.ReactNode; title: string; text: string; tone: 'default' | 'warning' | 'success' }
+
 function ClaimState({ claim }: { claim: ClaimOut }) {
   const queryClient = useQueryClient()
   const withdraw = useWithdrawClaim({
@@ -204,49 +206,50 @@ function ClaimState({ claim }: { claim: ClaimOut }) {
   })
   const heldAt = claim.item.access === 'full' ? claim.item.heldAt : null
 
-  const state = {
+  const states: Record<ClaimOut['status'], ClaimStateView> = {
     locked: {
       icon: <LockIcon />,
       title: 'Claim locked',
       text: `The answers were wrong ${claim.failedAttempts} times, so the claim is locked. Bring your university ID to the Lost & Found desk; an officer can check in person and unlock it.`,
-      destructive: true,
+      tone: 'warning',
     },
     pending: {
       icon: <ClockIcon />,
       title: 'Waiting for an officer',
       text: `Your answers were sent on ${formatDate(claim.submittedAt)}. An officer compares them with the item and lets you know.`,
-      destructive: false,
+      tone: 'default',
     },
     approved: claim.handover
       ? {
           icon: <PackageCheckIcon />,
           title: 'Collected',
           text: `You collected this item on ${formatDate(claim.handover.at ?? claim.reviewedAt ?? claim.submittedAt)}.`,
-          destructive: false,
+          tone: 'success',
         }
       : {
           icon: <CheckCircle2Icon />,
           title: 'Approved: ready to collect',
           text: `Bring your university ID to collect it ${heldAt ? `at ${heldAt}` : 'at the Lost & Found desk'}.`,
-          destructive: false,
+          tone: 'success',
         },
     rejected: {
       icon: <XCircleIcon />,
       title: 'Not approved',
       text: 'An officer did not approve this claim. Your notifications have the reason, if one was given.',
-      destructive: true,
+      tone: 'default',
     },
     withdrawn: {
       icon: <XCircleIcon />,
       title: 'Withdrawn',
       text: 'You withdrew this claim, so you cannot claim this item again.',
-      destructive: false,
+      tone: 'default',
     },
-  }[claim.status]
+  }
+  const state = states[claim.status]
 
   return (
     <div className="space-y-4">
-      <Alert variant={state.destructive ? 'destructive' : 'default'}>
+      <Alert variant={state.tone}>
         {state.icon}
         <AlertTitle>{state.title}</AlertTitle>
         <AlertDescription>{state.text}</AlertDescription>

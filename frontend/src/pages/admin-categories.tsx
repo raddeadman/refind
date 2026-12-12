@@ -187,7 +187,7 @@ function QuestionsField({ id, value, onChange }: { id: string; value: string; on
       <FieldLabel htmlFor={id}>Default verification questions</FieldLabel>
       <Textarea id={id} rows={4} placeholder={'What colour is it?\nWhat is written inside?'} value={value}
                 onChange={(e) => onChange(e.target.value)} />
-      <FieldDescription className={count > MAX_QUESTIONS ? 'text-destructive' : undefined}>
+      <FieldDescription className={count > MAX_QUESTIONS ? 'text-amber-700 dark:text-amber-400' : undefined}>
         One per line, at most {MAX_QUESTIONS} ({count} now).
       </FieldDescription>
     </Field>
