@@ -1833,6 +1833,108 @@
         }
       }
     },
+    "/api/claims/{claim_id}/reveal-photos": {
+      "post": {
+        "tags": [
+          "claims"
+        ],
+        "summary": "See the item's photos after correct answers (logged as claim.photo_reveal)",
+        "operationId": "reveal_claim_photos",
+        "security": [
+          {
+            "OAuth2PasswordBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "claim_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/PydanticObjectId"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ClaimOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/claims/{claim_id}/photo-response": {
+      "post": {
+        "tags": [
+          "claims"
+        ],
+        "summary": "After seeing the photos: \"This is mine\" (mine=true) or \"Not mine\" (withdraws the claim)",
+        "operationId": "respond_to_claim_photos",
+        "security": [
+          {
+            "OAuth2PasswordBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "claim_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/PydanticObjectId"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PhotoResponse"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ClaimOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/claims/{claim_id}/approve": {
       "post": {
         "tags": [
@@ -3041,6 +3143,37 @@
               }
             ]
           },
+          "photoRevealedAt": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Photorevealedat"
+          },
+          "claimantConfirmedAt": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Claimantconfirmedat"
+          },
+          "photoIds": {
+            "items": {
+              "$ref": "#/components/schemas/PydanticObjectId"
+            },
+            "type": "array",
+            "title": "Photoids"
+          },
           "item": {
             "oneOf": [
               {
@@ -4175,6 +4308,21 @@
           "handover_ready"
         ],
         "title": "NotificationType"
+      },
+      "PhotoResponse": {
+        "properties": {
+          "mine": {
+            "type": "boolean",
+            "title": "Mine"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "mine"
+        ],
+        "title": "PhotoResponse",
+        "description": "After seeing the photos: true = \"This is mine\", false = \"Not mine\" (withdraws the claim)."
       },
       "Profile": {
         "properties": {

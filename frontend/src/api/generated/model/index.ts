@@ -64,6 +64,7 @@ export * from './matchStatusUpdateStatus';
 export * from './notificationOut';
 export * from './notificationPage';
 export * from './notificationType';
+export * from './photoResponse';
 export * from './profile';
 export * from './profilePreferredContact';
 export * from './profileUpdate';

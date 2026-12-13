@@ -26,6 +26,12 @@ class HandoverIn(StrictModel):
     idLast4: str = Field(pattern=r"^\d{4}$", examples=["1234"])
 
 
+class PhotoResponse(StrictModel):
+    """After seeing the photos: true = "This is mine", false = "Not mine" (withdraws the claim)."""
+
+    mine: bool
+
+
 class ReviewNote(StrictModel):
     note: str | None = Field(default=None, max_length=300)
 
@@ -67,6 +73,10 @@ class ClaimOut(BaseModel):
     reviewedBy: PydanticObjectId | None
     reviewedAt: datetime | None
     handover: Handover | None
+    photoRevealedAt: datetime | None = None
+    claimantConfirmedAt: datetime | None = None
+    # Filled for officers, and for the claimant once they have revealed the photos.
+    photoIds: list[PydanticObjectId] = Field(default_factory=list)
     item: ItemView
     claimant: ClaimantOut | None = None
 

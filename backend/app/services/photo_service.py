@@ -20,7 +20,7 @@ from pymongo.asynchronous.client_session import AsyncClientSession
 
 from ..db import PHOTO_BUCKET, get_db, run_in_transaction
 from ..errors import Forbidden, InvalidInput, NotFound
-from ..models import Item, User
+from ..models import Claim, Item, User
 from ..models.item import MAX_PHOTOS
 from . import audit_service
 from .item_service import VISIBLE, get_item, has_full_access, is_staff
@@ -115,9 +115,21 @@ async def get_photo(photo_id: PydanticObjectId, user: User) -> Photo:
     metadata = stream.metadata or {}
     item = await Item.get(metadata.get("itemId"))
     # Photos can show names or marks used for verification (§5.1).
-    if item is None or photo_id not in item.photoIds or not has_full_access(item, user):
+    if item is None or photo_id not in item.photoIds:
+        raise NotFound("Photo not found")
+    if not has_full_access(item, user) and not await _revealed_to(item, user):
         raise NotFound("Photo not found")
     return Photo(content=await stream.read(), content_type=metadata.get("contentType", "application/octet-stream"))
+
+
+async def _revealed_to(item: Item, user: User | None) -> bool:
+    """A claimant who answered correctly and chose to see the photos (photo reveal)."""
+    if user is None:
+        return False
+    from .claim_service import can_see_photos  # claim_service imports item_service too
+
+    claim = await Claim.find_one({"itemId": item.id, "claimantId.$id": user.id})
+    return claim is not None and can_see_photos(claim)
 
 
 async def remove_photo(item_id: PydanticObjectId, photo_id: PydanticObjectId, user: User) -> Item:

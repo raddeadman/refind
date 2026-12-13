@@ -163,6 +163,11 @@ function ClaimCard({ claim }: { claim: ClaimOut }) {
           </Link>
           {claim.status === 'locked' && <Badge variant="warning">{claim.failedAttempts} wrong answers</Badge>}
           {claim.matchId && claim.status === 'pending' && <Badge variant="secondary">Linked to their lost report</Badge>}
+          {claim.claimantConfirmedAt ? (
+            <Badge variant="secondary">Saw the photos, says it's theirs</Badge>
+          ) : (
+            claim.photoRevealedAt && <Badge variant="outline">Saw the photos</Badge>
+          )}
         </CardTitle>
         <CardDescription className="flex flex-wrap items-center gap-x-3">
           <span className="flex items-center gap-1">

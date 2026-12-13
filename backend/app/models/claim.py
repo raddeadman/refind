@@ -36,6 +36,10 @@ class Claim(Document):
     reviewedBy: PydanticObjectId | None = None
     reviewedAt: datetime | None = None
     handover: Handover | None = None
+    # Photo reveal (dev): set when a claimant with correct answers first opens
+    # the item's photos, and when they then say the item is theirs.
+    photoRevealedAt: datetime | None = None
+    claimantConfirmedAt: datetime | None = None
 
     class Settings:
         name = "claims"

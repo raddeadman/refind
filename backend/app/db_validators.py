@@ -124,6 +124,8 @@ CLAIMS = {
         "status": _enum(ClaimStatus),
         "failedAttempts": {"bsonType": ["int", "long"], "minimum": 0},
         "submittedAt": DATE,
+        "photoRevealedAt": _nullable("date"),
+        "claimantConfirmedAt": _nullable("date"),
         "handover": {
             "bsonType": ["object", "null"],
             "required": ["at", "officerId", "idChecked", "idLast4"],

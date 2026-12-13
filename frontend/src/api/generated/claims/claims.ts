@@ -32,6 +32,7 @@ import type {
   HandoverIn,
   ListClaimsForReviewParams,
   ListMyClaimsParams,
+  PhotoResponse,
   PydanticObjectId,
   Questions,
   QuestionsUpdate,
@@ -618,6 +619,201 @@ export const useWithdrawClaim = <TError = HTTPValidationError,
         TContext
       > => {
       return useMutation(getWithdrawClaimMutationOptions(options), queryClient);
+    }
+    export type revealClaimPhotosResponse200 = {
+  data: ClaimOut
+  status: 200
+}
+
+export type revealClaimPhotosResponse422 = {
+  data: HTTPValidationError
+  status: 422
+}
+
+export type revealClaimPhotosResponseSuccess = (revealClaimPhotosResponse200) & {
+  headers: Headers;
+};
+export type revealClaimPhotosResponseError = (revealClaimPhotosResponse422) & {
+  headers: Headers;
+};
+
+export const getRevealClaimPhotosUrl = (claimId: PydanticObjectId,) => {
+
+
+
+
+  return `/api/claims/${claimId}/reveal-photos`
+}
+
+/**
+ * @summary See the item's photos after correct answers (logged as claim.photo_reveal)
+ */
+export const revealClaimPhotos = async (claimId: PydanticObjectId, options?: Parameters<typeof apiFetch>[1]): Promise<revealClaimPhotosResponseSuccess> => {
+
+  return apiFetch<revealClaimPhotosResponseSuccess>(getRevealClaimPhotosUrl(claimId),
+  {
+    ...options,
+    method: 'POST'
+
+
+  }
+);}
+
+
+
+
+
+export const getRevealClaimPhotosMutationKey = () => ['revealClaimPhotos'] as const;
+
+export const getRevealClaimPhotosMutationOptions = <TError = HTTPValidationError,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof revealClaimPhotos>>, TError,RevealClaimPhotosMutationVariables, TContext>, request?: SecondParameter<typeof apiFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof revealClaimPhotos>>, TError,RevealClaimPhotosMutationVariables, TContext> => {
+
+const mutationKey = getRevealClaimPhotosMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof revealClaimPhotos>>, RevealClaimPhotosMutationVariables> = (props) => {
+          const {claimId} = props ?? {};
+
+          return  revealClaimPhotos(claimId,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type RevealClaimPhotosMutationResult = NonNullable<Awaited<ReturnType<typeof revealClaimPhotos>>>
+
+    export type RevealClaimPhotosMutationError = HTTPValidationError
+    export type RevealClaimPhotosMutationVariables = {claimId: PydanticObjectId}
+
+    /**
+ * @summary See the item's photos after correct answers (logged as claim.photo_reveal)
+ */
+export const useRevealClaimPhotos = <TError = HTTPValidationError,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof revealClaimPhotos>>, TError,RevealClaimPhotosMutationVariables, TContext>, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof revealClaimPhotos>>,
+        TError,
+        RevealClaimPhotosMutationVariables,
+        TContext
+      > => {
+      return useMutation(getRevealClaimPhotosMutationOptions(options), queryClient);
+    }
+    export type respondToClaimPhotosResponse200 = {
+  data: ClaimOut
+  status: 200
+}
+
+export type respondToClaimPhotosResponse422 = {
+  data: HTTPValidationError
+  status: 422
+}
+
+export type respondToClaimPhotosResponseSuccess = (respondToClaimPhotosResponse200) & {
+  headers: Headers;
+};
+export type respondToClaimPhotosResponseError = (respondToClaimPhotosResponse422) & {
+  headers: Headers;
+};
+
+export const getRespondToClaimPhotosUrl = (claimId: PydanticObjectId,) => {
+
+
+
+
+  return `/api/claims/${claimId}/photo-response`
+}
+
+/**
+ * @summary After seeing the photos: "This is mine" (mine=true) or "Not mine" (withdraws the claim)
+ */
+export const respondToClaimPhotos = async (claimId: PydanticObjectId,
+    photoResponse: PhotoResponse, options?: Parameters<typeof apiFetch>[1]): Promise<respondToClaimPhotosResponseSuccess> => {
+
+    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
+    if (!h) return {};
+    if (h instanceof Headers) return Object.fromEntries(h.entries());
+    if (Symbol.iterator in h) {
+      return Object.fromEntries(
+        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
+      );
+    }
+    const headers: Record<string, string | readonly string[]> = {};
+    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
+      if (value !== undefined) headers[name] = value;
+    }
+    return headers;
+  };
+return apiFetch<respondToClaimPhotosResponseSuccess>(getRespondToClaimPhotosUrl(claimId),
+  {
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
+    body: JSON.stringify(photoResponse)
+  }
+);}
+
+
+
+
+
+export const getRespondToClaimPhotosMutationKey = () => ['respondToClaimPhotos'] as const;
+
+export const getRespondToClaimPhotosMutationOptions = <TError = HTTPValidationError,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof respondToClaimPhotos>>, TError,RespondToClaimPhotosMutationVariables, TContext>, request?: SecondParameter<typeof apiFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof respondToClaimPhotos>>, TError,RespondToClaimPhotosMutationVariables, TContext> => {
+
+const mutationKey = getRespondToClaimPhotosMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof respondToClaimPhotos>>, RespondToClaimPhotosMutationVariables> = (props) => {
+          const {claimId,data} = props ?? {};
+
+          return  respondToClaimPhotos(claimId,data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type RespondToClaimPhotosMutationResult = NonNullable<Awaited<ReturnType<typeof respondToClaimPhotos>>>
+    export type RespondToClaimPhotosMutationBody = PhotoResponse
+    export type RespondToClaimPhotosMutationError = HTTPValidationError
+    export type RespondToClaimPhotosMutationVariables = {claimId: PydanticObjectId;data: PhotoResponse}
+
+    /**
+ * @summary After seeing the photos: "This is mine" (mine=true) or "Not mine" (withdraws the claim)
+ */
+export const useRespondToClaimPhotos = <TError = HTTPValidationError,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof respondToClaimPhotos>>, TError,RespondToClaimPhotosMutationVariables, TContext>, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof respondToClaimPhotos>>,
+        TError,
+        RespondToClaimPhotosMutationVariables,
+        TContext
+      > => {
+      return useMutation(getRespondToClaimPhotosMutationOptions(options), queryClient);
     }
     export type approveClaimResponse200 = {
   data: ClaimOut
