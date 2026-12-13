@@ -26,6 +26,9 @@ export interface ClaimOut {
   reviewedBy: PydanticObjectId | null;
   reviewedAt: string | null;
   handover: Handover | null;
+  photoRevealedAt?: string | null;
+  claimantConfirmedAt?: string | null;
+  photoIds?: PydanticObjectId[];
   item: ItemPublic | ItemMember | ItemFull;
   claimant?: ClaimantOut | null;
 }

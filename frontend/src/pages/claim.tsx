@@ -7,7 +7,7 @@
  * the claim until an officer unlocks it at the desk. If the user already has
  * a claim on this item, its state is shown instead of the form.
  */
-import { CheckCircle2Icon, ClockIcon, MapPinIcon, PackageCheckIcon, XCircleIcon } from 'lucide-react'
+import { CheckCircle2Icon, ClockIcon, EyeIcon, ImageIcon, MapPinIcon, PackageCheckIcon, XCircleIcon } from 'lucide-react'
 import { useState, type FormEvent } from 'react'
 import { Link, useParams } from 'react-router'
 import { toast } from 'sonner'
@@ -19,11 +19,14 @@ import {
   useCreateClaim,
   useGetItemQuestions,
   useListMyClaims,
+  useRespondToClaimPhotos,
+  useRevealClaimPhotos,
   useWithdrawClaim,
 } from '@/api/generated/claims/claims'
 import { useGetItem } from '@/api/generated/items/items'
 import type { ClaimOut } from '@/api/generated/model'
 import { ClaimStatusTracker } from '@/components/claim-status-tracker'
+import { ItemPhoto } from '@/components/item-photo'
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card'
@@ -256,6 +259,9 @@ function ClaimState({ claim }: { claim: ClaimOut }) {
           <AlertDescription>{state.text}</AlertDescription>
         </Alert>
       )}
+      {claim.answers.length > 0 && (claim.status === 'pending' || (claim.photoIds ?? []).length > 0) && (
+        <PhotoReveal claim={claim} />
+      )}
       {claim.answers.length > 0 && (
         <Card size="sm">
           <CardHeader>
@@ -289,5 +295,97 @@ function ClaimState({ claim }: { claim: ClaimOut }) {
         </Card>
       )}
     </div>
+  )
+}
+
+/**
+ * Photo reveal (SRS FR-15, US-19/US-20): after correct answers the claimant may
+ * look at the finder's photos, then say "This is mine" or "Not mine". Looking is
+ * recorded, and "Not mine" withdraws the claim.
+ */
+function PhotoReveal({ claim }: { claim: ClaimOut }) {
+  const queryClient = useQueryClient()
+  const refresh = () => queryClient.invalidateQueries({ queryKey: getListMyClaimsQueryKey() })
+  const reveal = useRevealClaimPhotos({
+    mutation: { onError: (e) => toast.error(errorMessage(e)), onSettled: refresh },
+  })
+  const respond = useRespondToClaimPhotos({
+    mutation: {
+      onSuccess: (r) =>
+        toast.success(r.data.status === 'withdrawn' ? 'Claim withdrawn.' : 'Thanks. The officer will see that you confirmed it.'),
+      onError: (e) => toast.error(errorMessage(e)),
+      onSettled: refresh,
+    },
+  })
+  const busy = reveal.isPending || respond.isPending
+  const title = claim.item.title
+  const photos = claim.photoIds ?? []
+
+  if (!claim.photoRevealedAt) {
+    return (
+      <Card size="sm">
+        <CardHeader>
+          <CardTitle className="flex items-center gap-2">
+            <ImageIcon className="size-4" />
+            See the finder's photos
+          </CardTitle>
+          <CardDescription>
+            Your answers were right, so you can look at the photos to check this really is your item. The Lost &amp;
+            Found desk can see that you looked.
+          </CardDescription>
+        </CardHeader>
+        <CardFooter>
+          <Button disabled={busy} onClick={() => reveal.mutate({ claimId: claim.id })}>
+            <EyeIcon />
+            Show photos
+          </Button>
+        </CardFooter>
+      </Card>
+    )
+  }
+
+  return (
+    <Card size="sm">
+      <CardHeader>
+        <CardTitle>Is this yours?</CardTitle>
+        <CardDescription>
+          {photos.length
+            ? 'These are the photos the finder took.'
+            : 'The finder did not add any photos, so the officer will compare your answers with the item.'}
+        </CardDescription>
+      </CardHeader>
+      {photos.length > 0 && (
+        <CardContent className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+          {photos.map((p, i) => (
+            <ItemPhoto key={p} photoId={p} alt={`${title}, photo ${i + 1}`} className="aspect-square w-full" />
+          ))}
+        </CardContent>
+      )}
+      <CardFooter className="flex-wrap gap-2">
+        {claim.claimantConfirmedAt ? (
+          <p className="flex items-center gap-2 text-sm text-muted-foreground">
+            <CheckCircle2Icon className="size-4" />
+            You confirmed this is yours on {formatDate(claim.claimantConfirmedAt)}.
+          </p>
+        ) : claim.status === 'pending' ? (
+          <>
+            <Button disabled={busy} onClick={() => respond.mutate({ claimId: claim.id, data: { mine: true } })}>
+              This is mine
+            </Button>
+            <Button
+              variant="outline"
+              disabled={busy}
+              onClick={() => {
+                if (window.confirm('Not yours? This withdraws your claim, and you cannot claim this item again.')) {
+                  respond.mutate({ claimId: claim.id, data: { mine: false } })
+                }
+              }}
+            >
+              Not mine
+            </Button>
+          </>
+        ) : null}
+      </CardFooter>
+    </Card>
   )
 }

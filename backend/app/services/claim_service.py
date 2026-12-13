@@ -23,7 +23,8 @@ from ..db import run_in_transaction
 from ..errors import Conflict, Forbidden, InvalidInput, NotFound, ServiceError, TooManyRequests
 from ..models import Claim, ClaimAnswer, Handover, Item, ItemSecret, Match, StatusChange, User, VerificationQuestion
 from ..models.common import ClaimStatus, ItemStatus, ItemType, MatchStatus, NotificationType, Role, utcnow
-from ..schemas.claim import ClaimantOut, ClaimCreate, ClaimOut, ClaimPage, HandoverIn, Questions, QuestionsUpdate
+from ..schemas.claim import (ClaimantOut, ClaimCreate, ClaimOut, ClaimPage, HandoverIn, PhotoResponse, Questions,
+                             QuestionsUpdate)
 from ..security import hash_secret, verify_secret
 from . import audit_service, item_service, matching_service, notification_service
 
@@ -65,12 +66,25 @@ async def to_out(claim: Claim, viewer: User, item: Item | None = None) -> ClaimO
         if user is not None:
             claimant = ClaimantOut(id=user.id, name=user.name, email=user.email, studentId=user.studentId,
                                    phone=user.profile.phone)
+    show_photos = viewer.role in STAFF or (claimant_id(claim) == viewer.id and can_see_photos(claim))
     return ClaimOut(
         **claim.model_dump(include={"id", "itemId", "matchId", "status", "answers", "proofNote", "failedAttempts",
-                                    "submittedAt", "reviewedBy", "reviewedAt", "handover"}),
+                                    "submittedAt", "reviewedBy", "reviewedAt", "handover", "photoRevealedAt",
+                                    "claimantConfirmedAt"}),
+        photoIds=list(item.photoIds) if show_photos else [],
         item=item_service.to_view(item, viewer),
         claimant=claimant,
     )
+
+
+def can_reveal(claim: Claim) -> bool:
+    """Correct answers sent and still waiting for the officer."""
+    return claim.status == ClaimStatus.pending and bool(claim.answers)
+
+
+def can_see_photos(claim: Claim) -> bool:
+    """A claimant sees the photos only after revealing them on a live claim."""
+    return claim.photoRevealedAt is not None and claim.status in (ClaimStatus.pending, ClaimStatus.approved)
 
 
 async def _claimable_item(item_id: PydanticObjectId, user: User) -> Item:
@@ -280,6 +294,62 @@ async def withdraw(claim_id: PydanticObjectId, user: User) -> Claim:
             raise Conflict(f"A {claim.status.value} claim cannot be withdrawn")
         await audit_service.log(user.id, "claim.withdraw", "claims", claim.id,
                                 {"status": [ClaimStatus.pending.value, ClaimStatus.withdrawn.value]}, session=session)
+        return await get_claim(claim.id, session)
+
+    return await run_in_transaction(txn)
+
+
+# ----------------------------------------------------------- photo reveal
+
+
+async def reveal_photos(claim_id: PydanticObjectId, user: User) -> Claim:
+    """The claimant, whose answers were correct, sees the item's photos (SRS FR-15).
+
+    Allowed once the answers are in and the claim is pending; the first
+    reveal is stamped on the claim and written to the audit log as
+    claim.photo_reveal, so staff can see who looked at which photos.
+    """
+
+    async def txn(session: AsyncClientSession) -> Claim:
+        claim = await get_claim(claim_id, session)
+        if claimant_id(claim) != user.id:
+            raise NotFound("Claim not found")
+        if not can_reveal(claim):
+            raise Conflict("Photos are shown only after correct answers, while the claim is waiting for review")
+        if claim.photoRevealedAt is None:
+            await Claim.get_pymongo_collection().update_one(
+                {"_id": claim.id, "photoRevealedAt": None}, {"$set": {"photoRevealedAt": utcnow()}}, session=session
+            )
+            item = await item_service.get_item(claim.itemId, session)
+            await audit_service.log(user.id, "claim.photo_reveal", "claims", claim.id,
+                                    {"itemId": str(claim.itemId), "photos": len(item.photoIds)}, session=session)
+        return await get_claim(claim.id, session)
+
+    return await run_in_transaction(txn)
+
+
+async def respond_to_photos(claim_id: PydanticObjectId, data: PhotoResponse, user: User) -> Claim:
+    """"This is mine" marks the claim confirmed for the officer; "Not mine" withdraws it."""
+
+    async def txn(session: AsyncClientSession) -> Claim:
+        claim = await get_claim(claim_id, session)
+        if claimant_id(claim) != user.id:
+            raise NotFound("Claim not found")
+        if claim.photoRevealedAt is None:
+            raise Conflict("Look at the photos first")
+        guard = {"_id": claim.id, "status": ClaimStatus.pending.value, "claimantConfirmedAt": None}
+        if data.mine:
+            result = await Claim.get_pymongo_collection().update_one(
+                guard, {"$set": {"claimantConfirmedAt": utcnow()}}, session=session)
+            action, detail = "claim.confirm_mine", {}
+        else:
+            result = await Claim.get_pymongo_collection().update_one(
+                guard, {"$set": {"status": ClaimStatus.withdrawn.value}}, session=session)
+            action = "claim.withdraw"
+            detail = {"status": [ClaimStatus.pending.value, ClaimStatus.withdrawn.value], "reason": "not mine"}
+        if result.modified_count == 0:
+            raise Conflict("You have already answered for this claim, or it is no longer waiting for review")
+        await audit_service.log(user.id, action, "claims", claim.id, detail, session=session)
         return await get_claim(claim.id, session)
 
     return await run_in_transaction(txn)

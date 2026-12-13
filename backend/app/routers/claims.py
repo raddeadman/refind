@@ -7,7 +7,8 @@ from fastapi import APIRouter, Query, status
 
 from ..deps import ActiveUser, CurrentUser, OfficerUser
 from ..models.common import ClaimStatus
-from ..schemas.claim import ClaimCreate, ClaimOut, ClaimPage, HandoverIn, Questions, QuestionsUpdate, ReviewNote
+from ..schemas.claim import (ClaimCreate, ClaimOut, ClaimPage, HandoverIn, PhotoResponse, Questions, QuestionsUpdate,
+                             ReviewNote)
 from ..services import claim_service
 
 router = APIRouter(prefix="/api/claims", tags=["claims"])
@@ -56,6 +57,18 @@ async def get_claim(claim_id: PydanticObjectId, user: CurrentUser) -> ClaimOut:
 @router.post("/{claim_id}/withdraw", response_model=ClaimOut, summary="Withdraw my pending claim")
 async def withdraw_claim(claim_id: PydanticObjectId, user: ActiveUser) -> ClaimOut:
     return await claim_service.to_out(await claim_service.withdraw(claim_id, user), user)
+
+
+@router.post("/{claim_id}/reveal-photos", response_model=ClaimOut,
+             summary="See the item's photos after correct answers (logged as claim.photo_reveal)")
+async def reveal_claim_photos(claim_id: PydanticObjectId, user: ActiveUser) -> ClaimOut:
+    return await claim_service.to_out(await claim_service.reveal_photos(claim_id, user), user)
+
+
+@router.post("/{claim_id}/photo-response", response_model=ClaimOut,
+             summary='After seeing the photos: "This is mine" (mine=true) or "Not mine" (withdraws the claim)')
+async def respond_to_claim_photos(claim_id: PydanticObjectId, data: PhotoResponse, user: ActiveUser) -> ClaimOut:
+    return await claim_service.to_out(await claim_service.respond_to_photos(claim_id, data, user), user)
 
 
 @router.post("/{claim_id}/approve", response_model=ClaimOut,
